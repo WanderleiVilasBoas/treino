@@ -215,10 +215,11 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&
 /* armazenamento: navegador + conta do Claude (quando disponível) */
 var CSP=null,CSn=0,CSc=null;
 const SYK=['gt_alunos','gt_cargas','gt_banco','gt_planos','gt_aval','gt_modelo','gt_freq','gt_acesso','gt_anam','gt_fotos'];
+const RENX=[['Leg press unilateral Iso-Lateral (Hammer)','Leg press Iso-Lateral (Hammer)']],rnx=v=>typeof v==='string'?RENX.reduce((a,[o,n])=>a.indexOf(o)<0?a:a.split(o).join(n),v):v;
 const ST=(()=>{let ls=null;try{ls=window.localStorage;ls.setItem('gt_t','1');ls.removeItem('gt_t')}catch(e){ls=null}
  const mem={};
  return{ok:()=>!!ls,
-  getItem:k=>{try{if(ls){const v=ls.getItem(k);if(v!==null)return v}}catch(e){}return k in mem?mem[k]:null},
+  getItem:k=>{try{if(ls){const v=ls.getItem(k);if(v!==null)return rnx(v)}}catch(e){}return k in mem?rnx(mem[k]):null},
   setItem:(k,v)=>{mem[k]=v;try{if(ls)ls.setItem(k,v)}catch(e){}if(CSP&&!CSn&&SYK.includes(k))CSP(k)}}})();
 
 const MU={peito:'Peitoral',costas:'Costas',ombros:'Ombros',biceps:'Bíceps',triceps:'Tríceps',quad:'Quadríceps',post:'Posteriores',gluteo:'Glúteos',pant:'Panturrilhas',abd:'Abdômen'};
@@ -281,7 +282,7 @@ Panturrilha em pé (degrau)|pant|gastrocnêmio, joelho estendido|I|c|1|1||0
 Isometria na parede (wall sit)|quad,gluteo|vastos, sem movimento da articulação|I|c|0|1|+joelho|0
 Leg press 45° (amplitude curta, até 60°)|quad,gluteo|vastos, amplitude reduzida|M|m|0|1|+joelho|0
 Agachamento pêndulo|quad,gluteo|vastos, tensão no alongamento|M|m|1|1|joelho|0
-Leg press unilateral Iso-Lateral (Hammer)|quad,gluteo|vastos e glúteos, um lado por vez|M|h|1|1|joelho|1
+Leg press Iso-Lateral (Hammer)|quad,gluteo|vastos e glúteos|M|h|1|1|joelho|1
 Extensão de quadril (Glute Builder)|gluteo|glúteo máximo, extensão de quadril|I|m|0|1||0
 Abdutora articulada (inclinada)|gluteo|glúteo médio e mínimo|I|m|0|1||0
 Abdução em pé (máquina)|gluteo|glúteo médio, em pé|I|m|0|1||1
@@ -1296,7 +1297,7 @@ const acAv=nome=>(avFix(),(rd(AVK)[nome])||[]).filter(e=>!e.x).map(e=>{const r={
 function acPayload(nome,o){const d=rd(PLK)[nome],al=ld()[nome];
  if(!d){const q={v:1,id:acSlug(nome),nome,rev:Date.now(),tr:acTr(),pend:1,mesos:[]};if(o&&o.aval)q.av=acAv(nome);return acExtra(q,nome,al)}
  const p=d.p,H=d.mesos.map(m=>({c:m.c,ss:m.ss.map(s=>({nm:s.nm,ms:s.ms,it:s.it.map(i=>({...i,x:i.x.map(x=>({e:EX.find(e=>e.n===x.n)||{n:x.n,m:[i.m],f:'',t:'I',e:'l',l:0,u:0},s:x.s,...(x.r?{r:x.r}:{}),...(x.d?{d:x.d}:{}),...(x.g?{g:x.g}:{})}))}))}))}));
- const FX0=FX;FX=p.fixo?1:0;const asm=p.asm!=='0',mesos=H.map(m=>({f:PH[m.c].n,d:PH[m.c].d,ri:[1,2,3,4].map(w=>String(rir(p,m.c,FX?2:w))),ds:m.ss.map(s=>({nm:s.nm,wu:wu(s,p),it:s.it.flatMap((it,ii)=>it.x.map((x,j)=>{const g=[mt(s,ii,j),hl(p,m.c,it),x.g].filter(Boolean).join(' · '),r={m:MU[it.m],n:x.e.n,s:[1,2,3,4].map(w=>sx(x.s,j,w)),r:rpx(p,m.c,x,it),d:x.d||rest(p,x.e.t)};if(g)r.g=g;if(x.e.e==='h')r.h=1;if(asm&&x.e.u)r.u=1;if(x.e.l)r.l='alongado';if(/^https?:\/\//i.test(x.e.vid||''))r.v=x.e.vid;if(/^https:\/\//i.test(x.e.mv||''))r.mv=x.e.mv;if(/^https:\/\//i.test(x.e.img||''))r.im=x.e.img;return r}))}))}));
+ const FX0=FX;FX=p.fixo?1:0;const asm=p.asm!=='0',mesos=H.map(m=>({f:PH[m.c].n,d:PH[m.c].d,ri:[1,2,3,4].map(w=>String(rir(p,m.c,FX?2:w))),ds:m.ss.map(s=>({nm:s.nm,wu:wu(s,p),it:s.it.flatMap((it,ii)=>it.x.map((x,j)=>{const g=[mt(s,ii,j),hl(p,m.c,it),x.g,/Iso-Lateral/.test(x.e.n)&&!(asm&&x.e.u)?'Com os dois lados juntos (Iso-Lateral é o modelo da máquina)':''].filter(Boolean).join(' · '),r={m:MU[it.m],n:x.e.n,s:[1,2,3,4].map(w=>sx(x.s,j,w)),r:rpx(p,m.c,x,it),d:x.d||rest(p,x.e.t)};if(g)r.g=g;if(x.e.e==='h')r.h=1;if(asm&&x.e.u)r.u=1;if(x.e.l)r.l='alongado';if(/^https?:\/\//i.test(x.e.vid||''))r.v=x.e.vid;if(/^https:\/\//i.test(x.e.mv||''))r.mv=x.e.mv;if(/^https:\/\//i.test(x.e.img||''))r.im=x.e.img;return r}))}))}));
  const dh=al&&al.dh||{},K={seg:1,ter:2,qua:3,qui:4,sex:5},wd=Object.keys(dh).map(k=>K[k]).filter(Boolean),hr={};Object.keys(dh).forEach(k=>{if(K[k])hr[K[k]]=dh[k]||''});
  const DN=['dom','seg','ter','qua','qui','sex','sáb'],dias=wd.length?wd.map(x=>DN[x]).join(', '):WK[p.dias]||'',w=wcard(p).split('<h3>Aeróbio</h3>'),cfg=acCfg(),
  pay={v:1,id:acSlug(nome),nome,rev:Date.now(),tr:acTr(),ini:p.ini||'',sem:+p.sem||12,dias,wd:wd.length?wd:acWD[p.dias]||[],hr,obj:OBJ[p.obj]||'',niv:NIV[p.niv]||'',tempo:+p.tempo||0,mesos,gen:acTxt(w[0]),aer:acTxt(w[1]||'')};

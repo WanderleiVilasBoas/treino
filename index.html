@@ -141,7 +141,8 @@ const nf=v=>parseFloat(String(v).replace(',','.'));
 let P=null,S=null,V='treino',SEL=null,CALM=null,EXSEL=null,AVA=null,AVB=null,AVM='pm_cin',AVP=null,RT=null,TI=null,AUTH={n:0};
 const sk=()=>'ga1_'+P.id,save=()=>LS.s(sk(),JSON.stringify(S));
 const newS=()=>({ses:[],cg:{},act:null,sem:null,ini:null,sent:0,tema:null});
-const CG=()=>Object.assign({},P.cg||{},S.cg);
+const RENX=[['Leg press unilateral Iso-Lateral (Hammer)','Leg press Iso-Lateral (Hammer)']];
+const CG=()=>{const o=Object.assign({},P.cg||{},S.cg);for(const k in o)for(const[a,b]of RENX)if(k.endsWith('|'+a)){const n=k.slice(0,-a.length)+b;if(!(n in o))o[n]=o[k];delete o[k]}return o};
 const NS=()=>Math.max(1,Math.min(+P.sem||12,(P.mesos||[]).length*4||12));
 function pos(g){g=Math.max(1,Math.min(NS(),g));return{g,mi:Math.min(P.mesos.length-1,Math.floor((g-1)/4)),w:(g-1)%4+1}}
 function autoSem(){const b=S.ini||P.ini;if(!b)return 1;const n=Math.floor((pd(tdy())-pd(b))/864e5/7)+1;return Math.max(1,Math.min(NS(),n))}
