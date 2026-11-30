@@ -804,7 +804,7 @@ async function csInit(){
  CSbusy=0;
  try{if(ch.includes('gt_alunos')){rf();alList();walUpd()}if(ch.includes('gt_aval'))avH();
   if(ch.includes(BK)){const b=rd(BK);DB.ed=b.ed||{};DB.add=b.add||[];DB.del=b.del||[];eff();rb()}bkUi();hRender()}catch(e){}
- if(bad){syt(sEr,'er');setTimeout(csInit,15000)}else{CSlast=Date.now();sOk();csSnap();if(SBS)sbPull();try{meUi()}catch(e){}}}
+ if(bad){syt(sEr,'er');setTimeout(csInit,15000)}else{CSlast=Date.now();sOk();csSnap();if(SBS){sbPull();clearTimeout(acSyncPub.t);acSyncPub.t=setTimeout(acSyncPub,1500)}try{meUi()}catch(e){}}}
 
 /* ---- edição manual, salvar plano ---- */
 let DED=null,DIRTY=0,GW=0,PSM='',GXS=0,PSA=0;
@@ -1381,6 +1381,9 @@ function acStat(){const e=$('xaPs');if(!e)return;const c=acCfg(),L=acList();if(!
 async function fsave(fn,b){if(window.claude){const dl=await claude.use('downloads');await dl.save({filename:fn,data:b})}else{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}}
 let ACB='',ACX=null,ACE=[];
 function acMark(){if(!ACX)return;const c=acCfg();c.pub=c.pub||{};c.pub.h=ACX.h;c.pub.r=ACX.r;c.pub.t=Date.now();c.u=Date.now();ST.setItem('gt_acesso',JSON.stringify(c));ACX=null;PSA=0;acStat();try{alList()}catch(e){}}
+/* publica sozinho ao abrir/sincronizar se algum treino, avaliação ou carga mudou desde a última publicação */
+async function acSyncPub(){try{if(!SBS||acSyncPub.on)return;const L=acList();if(!L.length)return;const c=acCfg(),H=(c.pub&&c.pub.h)||{};
+ const ch=L.some(n=>{const p=acPayload(n,{aval:true,cargas:true}),q={...p};delete q.rev;return H[n]!==h53(JSON.stringify(q))});if(!ch)return;acSyncPub.on=1;await acPublish()}catch(e){}finally{acSyncPub.on=0}}
 async function acPublish(){const say=t=>{$('xaPm').textContent=t;$('msg').textContent=t},L=acList(),fb=$('xaFb');fb.hidden=true;ACB='';ACX=null;
  if(!L.length){say('Nenhum aluno com acesso ao app. Dê acesso no cadastro do aluno.');return}
  say('Preparando...');$('xaPb').disabled=true;let nT=0,nP=0;
