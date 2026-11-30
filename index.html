@@ -210,13 +210,15 @@ const vProg=()=>`<div class="seg" role="group" aria-label="Progresso"><button da
 function draw(){if(!P)return;const f={treino:vTreino,prog:vProg,aval:vAval,dieta:vDieta,mais:vMais,fin:vFin}[V]||vTreino;$('app').innerHTML=f();if(V==='treino'&&S.act)tickStart();else tickStop();if(V==='prog'&&PV==='evo')evoDraw()}
 
 /* ---------- plano alimentar ---------- */
+const DOP={};
 function vDieta(){const d=P.di,F=[['kc','Calorias','kcal'],['pt','Proteína','g'],['cb','Carboidrato','g'],['gd','Gordura','g'],['ag','Água','L']];
  if(!d||!(d.ref||[]).length&&!d.ob)return`<div class="card"><h2 style="margin-top:0">Plano alimentar</h2><p class="mu">Seu plano alimentar ainda não foi liberado. Assim que o seu treinador montar, ele aparece aqui.</p></div>`;
  const k=F.filter(([x])=>d[x]);
  return`<div class="card"><h2 style="margin-top:0">Plano alimentar</h2>${d.u?`<small class="mu">Atualizado em ${new Date(d.u).toLocaleDateString('pt-BR')}</small>`:''}
  ${k.length?`<div class="dk">${k.map(([x,l,u])=>`<div><small class="mu">${l}</small><b>${esc(d[x])}${/[a-z]/i.test(d[x])?'':' '+u}</b></div>`).join('')}</div>`:''}</div>
- ${(d.ref||[]).map(r=>`<div class="card dr"><div class="row sp" style="margin:0"><h3 style="margin:0">${esc(r.nm)}</h3>${r.h?`<span class="tg">${esc(r.h)}</span>`:''}</div>
-  <ul>${r.it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${(r.sb||[]).length?`<details><summary>Substituições</summary><ul>${r.sb.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}</div>`).join('')}
+ ${(d.ref||[]).map((r,i)=>`<div class="card dr"><div class="row sp" style="margin:0"><h3 style="margin:0">${esc(r.nm)}</h3>${r.h?`<span class="tg">${esc(r.h)}</span>`:''}</div>
+  ${(r.o2||[]).length?`<div class="seg" role="group" aria-label="Opções de ${esc(r.nm)}" style="margin-top:8px">${[0,1].map(v=>`<button data-a="dop" data-i="${i}" data-v="${v}" class="${(DOP[i]||0)===v?'on':''}" aria-pressed="${(DOP[i]||0)===v}">Opção ${v+1}</button>`).join('')}</div>`:''}
+  <ul>${((DOP[i]||0)&&(r.o2||[]).length?r.o2:r.it).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${(r.sb||[]).length?`<details><summary>Substituições</summary><ul>${r.sb.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}</div>`).join('')}
  ${d.ob?`<div class="card"><h3 style="margin-top:0">Orientações</h3><p style="white-space:pre-line;margin:0">${esc(d.ob)}</p></div>`:''}`}
 
 /* ---------- treino ---------- */
@@ -465,7 +467,7 @@ document.addEventListener('input',e=>{if(e.target.id!=='fbc'||!S.act||!S.act.res
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[data-a="mdp"]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();b.click()}});
 addEventListener('click',async e=>{const b=e.target.closest('[data-go],[data-a]');if(!b||!P)return;
  if(b.dataset.go){go(b.dataset.go);return}
-const aa=b.dataset.a;if(aa==='mdp'){const v=b.querySelector('video'),p=b.querySelector('.pz');if(v){if(v.paused){v.play().catch(()=>{});p.textContent='❚❚ Pausar';b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/Toque para \w+/,'Toque para pausar'))}else{v.pause();p.textContent='▶ Tocar';b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/Toque para \w+/,'Toque para tocar'))}}return}if(aa==='avt'){AVT=b.dataset.v;ANF=0;draw();return}if(aa==='goan'){AVT='n';ANF=0;go('aval');return}if(aa==='anf'){ANF=1;draw();scrollTo(0,0);return}if(aa==='anc'){ANF=0;draw();return}if(aa==='ans'){anSave();return}if(aa==='foto'){const i=$('ffi');if(i)i.click();return}if(aa==='tolist'){const e2=document.getElementById('sem');if(e2)e2.scrollIntoView({behavior:'smooth',block:'start'});return}
+const aa=b.dataset.a;if(aa==='dop'){DOP[b.dataset.i]=+b.dataset.v;draw();return}if(aa==='mdp'){const v=b.querySelector('video'),p=b.querySelector('.pz');if(v){if(v.paused){v.play().catch(()=>{});p.textContent='❚❚ Pausar';b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/Toque para \w+/,'Toque para pausar'))}else{v.pause();p.textContent='▶ Tocar';b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/Toque para \w+/,'Toque para tocar'))}}return}if(aa==='avt'){AVT=b.dataset.v;ANF=0;draw();return}if(aa==='goan'){AVT='n';ANF=0;go('aval');return}if(aa==='anf'){ANF=1;draw();scrollTo(0,0);return}if(aa==='anc'){ANF=0;draw();return}if(aa==='ans'){anSave();return}if(aa==='foto'){const i=$('ffi');if(i)i.click();return}if(aa==='tolist'){const e2=document.getElementById('sem');if(e2)e2.scrollIntoView({behavior:'smooth',block:'start'});return}
  const a=b.dataset.a;
  if(a==='sem'){const g=+b.dataset.g;S.sem=g===autoSem()?null:g;save();draw()}
  else if(a==='semauto'){S.sem=null;save();draw()}
