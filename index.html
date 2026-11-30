@@ -147,7 +147,7 @@ function pos(g){g=Math.max(1,Math.min(NS(),g));return{g,mi:Math.min(P.mesos.leng
 function autoSem(){const b=S.ini||P.ini;if(!b)return 1;const n=Math.floor((pd(tdy())-pd(b))/864e5/7)+1;return Math.max(1,Math.min(NS(),n))}
 const semAtual=()=>typeof P.lw==='number'?Math.max(1,Math.min(NS(),P.lw)):autoSem(),naoLib=()=>P.lw===0;
 const toast=(t)=>{const e=$('ts');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)};
-const sesOk=()=>S.ses.filter(x=>!x.x);
+const sesOk=()=>S.ses.filter(x=>!x.x&&!(x.sr===0&&!x.man&&Array.isArray(x.ex)&&!x.ex.length));
 
 /* ---------- login ---------- */
 const fUS=()=>LS.g('ga_user')||'';
@@ -451,7 +451,7 @@ const aa=b.dataset.a;if(aa==='mdp'){const v=b.querySelector('video'),p=b.querySe
  else if(a==='ck')ckSet(+b.dataset.i,+b.dataset.k,b);
  else if(a==='rtx'){RT=null;const r=$('rt');if(r)r.innerHTML=''}
  else if(a==='rtm'){if(RT){RT.end+=(+b.dataset.n)*1000;RT.tot=Math.max(RT.tot,RT.end-Date.now(),1000)}}
- else if(a==='fim')fimSessao();
+ else if(a==='fim'){if(S.act&&!S.act.fin&&!Object.keys(S.act.dn||{}).length){toast('Marque as séries que você fez antes de finalizar. Se não treinou, use Cancelar treino.');return}fimSessao()}
  else if(a==='cancel'){if(confirm('Sair sem registrar este treino? As cargas anotadas continuam salvas.')){S.act=null;RT=null;save();draw()}}
  else if(a==='reiniciar'){if(confirm('Reiniciar este treino? O cronômetro volta a zero e as cargas anotadas neste treino são apagadas.')){const A=S.act;P.mesos[A.mi].ds[A.di].it.forEach(it=>{delete S.cg[exKey(it)]});S.act={di:A.di,mi:A.mi,w:A.w,t0:Date.now(),dn:{}};RT=null;save();draw()}}
  else if(a==='volta'){S.act=null;save();draw()}

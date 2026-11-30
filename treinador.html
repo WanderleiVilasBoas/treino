@@ -1321,7 +1321,7 @@ async function acImport(txt){const m=String(txt||'').match(/GP1\.[A-Za-z0-9_-]{2
  let o;try{o=await acDecP(m[0])}catch(e){throw new Error('O código está incompleto ou corrompido. Peça para o aluno enviar de novo.')}
  const a=ld(),nome=Object.keys(a).find(n=>!a[n].del&&acSlug(n)===o.id);if(!nome)throw new Error('Não achei o aluno deste código ('+String(o.id||'?')+') no cadastro.');
  const c=lgl();c[nome]=c[nome]||{};let nc=0;for(const k in(o.cg||{})){const rows=(o.cg[k]||[]).filter(r=>r&&(r[0]!==''||r[1]!==''));if(rows.length){c[nome][k]=o.cg[k];nc++}}ST.setItem(LK,JSON.stringify(c));
- const q=rd('gt_freq');q[nome]=q[nome]||[];let ns=0;(o.ses||[]).forEach(x=>{const y=q[nome].find(z=>z.id===x.id);if(!y){q[nome].push(x);if(!x.x)ns++}else if((x.u||0)>(y.u||0)){const f0=JSON.stringify(y.fb);Object.assign(y,x);if(JSON.stringify(y.fb)!==f0)delete y.rs}});ST.setItem('gt_freq',JSON.stringify(q));
+ const q=rd('gt_freq');q[nome]=q[nome]||[];let ns=0;(o.ses||[]).filter(x=>!(x&&x.sr===0&&!x.man&&Array.isArray(x.ex)&&!x.ex.length)).forEach(x=>{const y=q[nome].find(z=>z.id===x.id);if(!y){q[nome].push(x);if(!x.x)ns++}else if((x.u||0)>(y.u||0)){const f0=JSON.stringify(y.fb);Object.assign(y,x);if(JSON.stringify(y.fb)!==f0)delete y.rs}});ST.setItem('gt_freq',JSON.stringify(q));
  let ft=0,an=0;if(typeof o.ft==='string'&&/^data:image\/jpeg;base64,/.test(o.ft)&&o.ft.length<200000){const F=rd('gt_fotos')||{};if(F[nome]!==o.ft){F[nome]=o.ft;ST.setItem('gt_fotos',JSON.stringify(F));ft=1}}
  if(o.an&&o.an.id&&o.an.a&&typeof o.an.a==='object'){const A=rd('gt_anam');A[nome]=A[nome]||[];const y=A[nome].find(z=>z.id===o.an.id),cl={};for(const k in o.an.a)if(typeof o.an.a[k]==='string'&&o.an.a[k].trim())cl[k]=o.an.a[k].slice(0,1000);
   if(!y){A[nome].push({id:o.an.id,d:o.an.d||tdy(),a:cl,u:o.an.u||Date.now(),al:1});an=1}else if((o.an.u||0)>(y.u||0)){Object.assign(y,{d:o.an.d||y.d,a:cl,u:o.an.u});an=1}if(an)ST.setItem('gt_anam',JSON.stringify(A))}
@@ -1374,7 +1374,7 @@ async function acPublish(){const say=t=>{$('xaPm').textContent=t;$('msg').textCo
  if(!L.length){say('Nenhum aluno com acesso ao app. Dê acesso no cadastro do aluno.');return}
  say('Preparando...');$('xaPb').disabled=true;let nT=0,nP=0;
  try{const cr={};L.forEach(n=>{cr[n]=acEnsure(n)});const c=acCfg(),H={...((c.pub&&c.pub.h)||{})},R={...((c.pub&&c.pub.r)||{})},ent=[];
-  for(const n of L){const p=acPayload(n,{aval:true}),q={...p};delete q.rev;const sg=h53(JSON.stringify(q));p.rev=(H[n]===sg&&R[n])?R[n]:Date.now();H[n]=sg;R[n]=p.rev;p.pend?nP++:nT++;p.tk=cr[n].tk;ent.push({k:await acLk(cr[n].us),d:await acEnc(p,cr[n].pw,cr[n].sl),h:await sha(cr[n].tk)})}
+  for(const n of L){const p=acPayload(n,{aval:true,cargas:true}),q={...p};delete q.rev;const sg=h53(JSON.stringify(q));p.rev=(H[n]===sg&&R[n])?R[n]:Date.now();H[n]=sg;R[n]=p.rev;p.pend?nP++:nT++;p.tk=cr[n].tk;ent.push({k:await acLk(cr[n].us),d:await acEnc(p,cr[n].pw,cr[n].sl),h:await sha(cr[n].tk)})}
   for(const k of Object.keys(H))if(!L.includes(k)){delete H[k];delete R[k]}
   ACE=ent;ACB=JSON.stringify({v:2,t:Date.now(),a:ent.map(({k,d})=>({k,d}))});ACX={h:H,r:R}}
  catch(e){say('Não foi possível gerar o arquivo ('+(e&&(e.code||e.message)||'erro')+').');$('xaPb').disabled=false;return}
