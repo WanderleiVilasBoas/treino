@@ -246,16 +246,16 @@ function vTreino(){if(P.pend)return vPend();if(S.act&&!S.act.fin&&!(P.mesos[S.ac
  <div class="card hero"><small>${nx<0?'Semana completa! Quer treinar de novo?':'Próximo treino'}</small><h2 style="margin:2px 0">Dia ${ni+1}: ${esc(d.nm)}</h2><small>${d.it.length} exercícios${P.tempo?' · cerca de '+P.tempo+' min':''}</small>
  <div class="row m"><button data-a="ini" data-d="${ni}" style="flex:1">${nx<0?'Treinar de novo':'Começar treino'}</button></div></div>
  ${quick()}
- <div class="card" id="sem"><div class="row sp"><b>Treinos desta semana</b><span class="mu">${fd} de ${n} treinos${w===4?' · <span class="tg">Deload</span>':''}</span></div>
+ <div class="card" id="sem"><div class="row sp"><b>Treinos desta semana</b><span class="mu">${fd} de ${n} treinos${w===4&&!P.fx?' · <span class="tg">Deload</span>':''}</span></div>
  <div class="wd" aria-hidden="true">${me.ds.map((x,i)=>`<span class="${feitos(i)?'on':''}">${feitos(i)?'✓':i+1}</span>`).join('')}</div>
  ${me.ds.map((x,i)=>{const f=feitos(i);return`<details class="dd"><summary><span>Dia ${i+1}: ${esc(x.nm)}</span>${f?'<span class="ok">✓ '+dm(f.d)+'</span>':''}</summary>${x.it.map(it=>`<div class="it"><span>${esc(it.n)}${it.h?'<span class="tg">Hammer</span>':''}</span><small class="mu">${it.s[w-1]} × ${esc(it.r)}</small></div>`).join('')}<div class="row m"><button class="s" data-a="ini" data-d="${i}">${f?'Treinar de novo':'Iniciar este treino'}</button></div></details>`}).join('')}</div>
  ${novos>=2?`<div class="card" style="border-color:var(--ac)"><b>${novos} treinos para mostrar ao seu treinador</b><div class="row m"><button data-a="enviar">Enviar progresso</button></div></div>`:''}
- <div class="card"><b>Semana ${g} de ${NS()}</b><span class="mu"> · ${esc(me.f)}</span><p style="margin:6px 0 0"><small class="mu">${w===4?'Semana de deload: metade das séries e carga cerca de 10% menor.':'Meta: '+esc(me.ri[w-1])+' repetições em reserva nos exercícios principais.'}${P.dias?' Dias sugeridos: '+esc(P.dias)+'.':''}</small></p></div>`}
+ <div class="card"><b>Semana ${g} de ${NS()}</b><span class="mu"> · ${esc(me.f)}</span><p style="margin:6px 0 0"><small class="mu">${w===4&&!P.fx?'Semana de deload: metade das séries e carga cerca de 10% menor.':'Meta: '+esc(me.ri[w-1])+' repetições em reserva nos exercícios principais.'}${P.dias?' Dias sugeridos: '+esc(P.dias)+'.':''}</small></p></div>`}
 function exKey(it){return S.act.mi+'|'+S.act.w+'|'+it.n}
 function bestOld(name,skip){const C=CG();let kg=0,e=0;for(const k in C){const[a,b,...r]=k.split('|');if(r.join('|')!==name||k===skip)continue;(C[k]||[]).forEach(x=>{const q=nf(x&&x[0]),p=nf(x&&x[1]);if(q>0&&p>0){kg=Math.max(kg,q);e=Math.max(e,q*(1+p/30))}})}return{kg,e}}
 const e1=(kg,rp)=>{kg=nf(kg);rp=nf(rp);return kg>0&&rp>0?kg*(1+rp/30):0};
 function prev(name,g){const C=CG();let best=null,bs=-1;for(const k in C){const[a,b,...r]=k.split('|');if(r.join('|')!==name)continue;const sc=a*4+ +b;if(sc<g&&sc>bs){const rows=(C[k]||[]).filter(x=>x&&x[0]!=='');if(rows.length){bs=sc;best=rows}}}return best?{sc:bs,r:best}:null}
-function sug(it,w,pv){if(w===4)return'Deload: use cerca de 10% menos carga que na semana anterior.';const m=String(it.r).match(/\d+/g)||['8','12'],lo=+m[0],hi=+(m[1]||m[0]),rp=pv.r.map(x=>nf(x[1])||0);
+function sug(it,w,pv){if(w===4&&!P.fx)return'Deload: use cerca de 10% menos carga que na semana anterior.';const m=String(it.r).match(/\d+/g)||['8','12'],lo=+m[0],hi=+(m[1]||m[0]),rp=pv.r.map(x=>nf(x[1])||0);
  if(rp.every(x=>x>=hi))return'Bateu o topo da faixa ('+hi+'): suba a carga em 2 a 5%.';if(rp.some(x=>x&&x<lo))return'Ficou abaixo da faixa ('+lo+'): reduza um pouco a carga.';return'Mantenha a carga e tente somar repetições até '+hi+'.'}
 const mdOk=u=>/^https:\/\/[^\s"'<>]+$/i.test(u||'');
 const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
@@ -400,7 +400,7 @@ function vEvo(){const m=exStats(),names=Object.keys(m).sort((a,b)=>a.localeCompa
  <details class="card"><summary>Seus recordes</summary><div class="sc"><table><tr><th>Exercício</th><th class="n">Maior carga</th><th class="n">1RM estimado</th></tr>${names.map(n=>{const a=m[n];return`<tr><td>${esc(n)}</td><td class="n">${fm(Math.max(...a.map(x=>x.kg)))} kg</td><td class="n">${fm(Math.max(...a.map(x=>x.e)))} kg</td></tr>`}).join('')}</table></div><small class="mu">1RM estimado = carga × (1 + repetições ÷ 30). É uma referência, não um teste de carga máxima.</small></details>`}
 function evoDraw(){const m=exStats(),a=m[EXSEL];if(!a||!$('evo'))return;const f=a[0],l=a[a.length-1],d=f.e?((l.e-f.e)/f.e*100):0;
  $('evo').innerHTML=svgLine(a.map(x=>({x:'S'+x.g,v:x.e})),'kg')+`<div class="kpi"><div><b>${fm(l.e)} kg</b><span>1RM estimado, semana ${l.g}</span></div><div><b class="${d>0.5?'up':d<-0.5?'dn':''}">${a.length>1?(d>0?'+':'')+fm(d)+'%':'-'}</b><span>desde a semana ${f.g}</span></div><div><b>${fm(Math.max(...a.map(x=>x.kg)))} kg</b><span>maior carga</span></div></div>
- <div class="sc"><table><tr><th>Semana</th><th class="n">Maior carga</th><th class="n">1RM est.</th></tr>${a.slice().reverse().slice(0,8).map(x=>`<tr><td>${x.g}${x.g%4===0?' (deload)':''}</td><td class="n">${fm(x.kg)} kg</td><td class="n">${fm(x.e)} kg</td></tr>`).join('')}</table></div>`;
+ <div class="sc"><table><tr><th>Semana</th><th class="n">Maior carga</th><th class="n">1RM est.</th></tr>${a.slice().reverse().slice(0,8).map(x=>`<tr><td>${x.g}${x.g%4===0&&!P.fx?' (deload)':''}</td><td class="n">${fm(x.kg)} kg</td><td class="n">${fm(x.e)} kg</td></tr>`).join('')}</table></div>`;
  }
 
 /* ---------- avaliações ---------- */
