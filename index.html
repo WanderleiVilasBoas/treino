@@ -413,7 +413,7 @@ function vAvalF(){const L=(P.av||[]).slice().sort((a,b)=>a.d.localeCompare(b.d))
  const rows=AVR.filter(([k])=>A.r[k]!=null||B.r[k]!=null).map(([k,n,u,g])=>{const a=A.r[k],b=B.r[k],d=a!=null&&b!=null?b-a:null,cls=d==null||Math.abs(d)<1e-9||!g?'':(d*g>0?'up':'dn');return`<tr><td>${n}</td><td class="n">${a==null?'-':fm(a,2)}</td><td class="n">${b==null?'-':fm(b,2)}</td><td class="n ${cls}">${d==null?'-':(d>0?'+':'')+fm(d,2)+(u?' '+u:'')}</td></tr>`}).join('');
  const mt=AVR.filter(([k])=>L.some(x=>x.r[k]!=null)),cur=mt.some(x=>x[0]===AVM)?AVM:mt[0][0],lab=AVR.find(x=>x[0]===cur);
  const pts=L.filter(x=>x.r[cur]!=null).map(x=>({x:dm(x.d),v:x.r[cur]}));
- const F0=L[0],F1=L[L.length-1],ks=[['peso','Peso','kg'],['g','Gordura','%'],['pm_cin','Cintura','cm'],['mm','Massa muscular','kg'],['mlg','Massa magra','kg']].filter(([k])=>F1.r[k]!=null).slice(0,3);
+ const F0=L[0],F1=L[L.length-1],ks=[['peso','Peso','kg'],['g','Gordura','%'],['mlg','Massa magra','kg'],['mm','Massa muscular','kg'],['pm_cin','Cintura','cm']].filter(([k])=>F1.r[k]!=null).slice(0,4);
  const kp=ks.map(([k,n,u])=>{const dv=F0!==F1&&F0.r[k]!=null?F1.r[k]-F0.r[k]:null;return`<div><b>${fm(F1.r[k])}${u?' '+u:''}</b><span>${n}${dv!=null?' · '+(dv>0?'+':'')+fm(dv)+' desde '+dm(F0.d):''}</span></div>`}).join('');
  return`<div class="card"><small class="mu">Última avaliação: ${dfmt(F1.d)}</small><div class="kpi">${kp||'<div><b>-</b><span>Sem medidas</span></div>'}</div></div>
  <details class="card"><summary>Comparar duas datas</summary><div style="margin-top:8px"><div class="row"><label style="flex:1">Antes<select id="ava">${opt(AVA)}</select></label><label style="flex:1">Depois<select id="avb">${opt(AVB)}</select></label></div>
