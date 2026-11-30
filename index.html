@@ -75,7 +75,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .kpi div{background:var(--sf);border-radius:10px;padding:9px 11px}.kpi b{display:block;font-size:22px;line-height:1.15}.kpi span{font-size:12px;color:var(--mu)}
 .up{color:var(--ok)}.dn{color:var(--ng)}
 svg.gr{width:100%;height:auto;display:block}
-.gr text{fill:var(--mu);font-size:10px}.gr .ln{stroke:var(--ac);fill:none;stroke-width:2.2}.gr .pt{fill:var(--ac)}.gr .gd{stroke:var(--bd);stroke-width:1}.gr .bar{fill:var(--ac);opacity:.85}
+.gr text{fill:var(--mu);font-size:10px}.gr .ln{stroke:var(--ac);fill:none;stroke-width:2.2}.gr .ar{fill:var(--ac);opacity:.13;stroke:none}.cmp2{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}.cmp2 svg{width:100%;height:auto;display:block}.cmp2 .cv{font-size:15px;font-weight:800;fill:var(--fg)}.cmp2 .cl{font-size:8.5px;fill:var(--mu)}.cmp2 ul{list-style:none;margin:0;padding:0}.cmp2 li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:5px 0;border-top:1px solid var(--bd);font-size:14px}.cmp2 li:first-child{border-top:0}.cmp2 li i{width:12px;height:12px;border-radius:3px}.cmp2 li small{grid-column:2/-1;color:var(--mu);font-size:12px}.evg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 16px;margin-top:6px}.evg b{font-size:13px}@media(max-width:340px){.cmp2{grid-template-columns:1fr}.cmp2 svg{max-width:150px;margin:auto}}.gr .pt{fill:var(--ac)}.gr .gd{stroke:var(--bd);stroke-width:1}.gr .bar{fill:var(--ac);opacity:.85}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));background:#231a1e;color:#fff;padding:10px 16px;border-radius:10px;z-index:40;max-width:90%;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .login{max-width:420px;margin:24px auto}
 a{color:var(--ac)}.btn{color:var(--on)}.btn.s{color:var(--fg)}
@@ -138,7 +138,7 @@ const fm=(x,d)=>x==null||isNaN(x)?'-':(+x).toFixed(d==null?1:d).replace('.',',')
 const nf=v=>parseFloat(String(v).replace(',','.'));
 
 /* ---------- estado ---------- */
-let P=null,S=null,V='treino',SEL=null,CALM=null,EXSEL=null,AVA=null,AVB=null,AVM='peso',RT=null,TI=null,AUTH={n:0};
+let P=null,S=null,V='treino',SEL=null,CALM=null,EXSEL=null,AVA=null,AVB=null,AVM='pm_cin',AVP=null,RT=null,TI=null,AUTH={n:0};
 const sk=()=>'ga1_'+P.id,save=()=>LS.s(sk(),JSON.stringify(S));
 const newS=()=>({ses:[],cg:{},act:null,sem:null,ini:null,sent:0,tema:null});
 const CG=()=>Object.assign({},P.cg||{},S.cg);
@@ -390,7 +390,7 @@ function exStats(){const C=CG(),m={};for(const k in C){const[a,b,...r]=k.split('
  for(const n in m)m[n].sort((x,y)=>x.g-y.g);return m}
 function svgLine(pts,u){if(!pts.length)return'';const W=320,H=150,L=44,R=14,T=12,B=26,vs=pts.map(q=>q.v),mn=Math.min(...vs),mx=Math.max(...vs),pad=(mx-mn)*.2||Math.max(1,Math.abs(mx)*.05),lo=mn-pad,hi=mx+pad,X=i=>L+(pts.length===1?(W-L-R)/2:i*(W-L-R)/(pts.length-1)),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
  const tk=[lo+pad,(mn+mx)/2,hi-pad],xl=pts.map((q,i)=>(i===0||i===pts.length-1||pts.length<=6)?`<text x="${X(i)}" y="${H-8}" text-anchor="${i===pts.length-1&&pts.length>1?'end':i===0&&pts.length>1?'start':'middle'}">${esc(q.x)}</text>`:'').join('');
- return`<svg class="gr" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de evolução">${tk.map(v=>`<line class="gd" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-5}" y="${Y(v)+3}" text-anchor="end">${fm(v,mx-mn<5?1:0)}</text>`).join('')}<polyline class="ln" points="${pts.map((q,i)=>X(i)+','+Y(q.v)).join(' ')}"/>${pts.map((q,i)=>`<circle class="pt" cx="${X(i)}" cy="${Y(q.v)}" r="3.4"><title>${esc(q.x)}: ${fm(q.v)}${u?' '+u:''}</title></circle>`).join('')}${xl}</svg>`}
+ return`<svg class="gr" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de evolução">${tk.map(v=>`<line class="gd" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-5}" y="${Y(v)+3}" text-anchor="end">${fm(v,mx-mn<5?1:0)}</text>`).join('')}${pts.length>1?`<polygon class="ar" points="${X(0)},${H-B} ${pts.map((q,i)=>X(i)+','+Y(q.v)).join(' ')} ${X(pts.length-1)},${H-B}"/>`:''}<polyline class="ln" points="${pts.map((q,i)=>X(i)+','+Y(q.v)).join(' ')}"/>${pts.map((q,i)=>`<circle class="pt" cx="${X(i)}" cy="${Y(q.v)}" r="3.4"><title>${esc(q.x)}: ${fm(q.v)}${u?' '+u:''}</title></circle>`).join('')}${xl}</svg>`}
 function svgBars(pts){if(!pts.length)return'';const W=320,H=130,L=40,R=8,T=10,B=22,mx=Math.max(...pts.map(q=>q.v))||1,bw=(W-L-R)/pts.length;
  return`<svg class="gr" viewBox="0 0 ${W} ${H}" role="img" aria-label="Volume por semana"><line class="gd" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"/><text x="${L-5}" y="${T+8}" text-anchor="end">${mx>=1000?fm(mx/1000)+' t':fm(mx,0)}</text>${pts.map((q,i)=>{const h=q.v/mx*(H-T-B),x=L+i*bw+bw*.15;return`<rect class="bar" x="${x}" y="${H-B-h}" width="${bw*.7}" height="${h}" rx="2"><title>${esc(q.x)}: ${Math.round(q.v).toLocaleString('pt-BR')}</title></rect><text x="${x+bw*.35}" y="${H-8}" text-anchor="middle">${esc(q.x.replace('S',''))}</text>`}).join('')}</svg>`}
 function vEvo(){const m=exStats(),names=Object.keys(m).sort((a,b)=>a.localeCompare(b,'pt-BR'));
@@ -406,12 +406,20 @@ function evoDraw(){const m=exStats(),a=m[EXSEL];if(!a||!$('evo'))return;const f=
 /* ---------- avaliações ---------- */
 const AVR=[['peso','Peso','kg',0],['imc','IMC','',0],['g','Gordura','%',-1],['mg','Massa gorda','kg',-1],['mlg','Massa livre de gordura','kg',1],['mm','Massa muscular','kg',1],['rcq','RCQ','',-1],['pm_cin','Cintura','cm',-1],['pm_abd','Abdômen','cm',-1],['pm_qua','Quadril','cm',0],['pm_tor','Tórax','cm',0],['pm_omb','Ombro','cm',0],['pm_bd','Braço D','cm',0],['pm_be','Braço E','cm',0],['pm_cd','Coxa D','cm',0],['pm_ce','Coxa E','cm',0],['pm_pd','Panturrilha D','cm',0],['pm_pe','Panturrilha E','cm',0]];
 function vAval(){return`<h1>Avaliações</h1><div class="seg" role="group" aria-label="Tipo de avaliação"><button data-a="avt" data-v="f" class="${AVT==='f'?'on':''}" aria-pressed="${AVT==='f'}">Física</button><button data-a="avt" data-v="n" class="${AVT==='n'?'on':''}" aria-pressed="${AVT==='n'}">Anamnese</button></div>`+(AVT==='n'?vAnam():vAvalF())}
+const CMPC={g:'#e9a23b',m:'#2f9e6b',o:'#8a9099'};
+function compSvg(r){const pe=r.peso,mg=r.mg,mlg=r.mlg,mm=r.mm;if(!(pe>0&&mg!=null&&mlg!=null))return'';
+ const seg=mm!=null&&mm>0&&mm<mlg?[['Massa gorda',mg,CMPC.g],['Massa muscular',mm,CMPC.m],['Ossos, órgãos e água',mlg-mm,CMPC.o]]:[['Massa gorda',mg,CMPC.g],['Massa magra',mlg,CMPC.m]],C=2*Math.PI*38;let off=0;
+ const arcs=seg.map(([n,v,c])=>{const L=Math.max(0,v/pe*C);const a=`<circle cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="15" stroke-dasharray="${L.toFixed(2)} ${(C-L).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 50 50)"/>`;off+=L;return a}).join('');
+ return`<div class="cmp2"><svg viewBox="0 0 100 100" role="img" aria-label="Composição corporal: ${seg.map(([n,v])=>n+' '+fm(v,1)+' quilos').join(', ')}">${arcs}<text x="50" y="50" text-anchor="middle" class="cv">${fm(r.g,1)}%</text><text x="50" y="62" text-anchor="middle" class="cl">gordura</text></svg><ul>${seg.map(([n,v,c])=>`<li><i style="background:${c}"></i><span>${n}</span><b>${fm(v,1)} kg</b><small>${fm(v/pe*100,0)}% do peso</small></li>`).join('')}</ul></div>${mm==null?'<small class="mu">A massa muscular aparece quando a avaliação tiver os diâmetros do punho e do fêmur.</small>':''}`}
+const EVK=[['peso','Peso','kg'],['g','Gordura','%'],['mlg','Massa magra','kg'],['mg','Massa gorda','kg'],['mm','Massa muscular','kg']];
 function vAvalF(){const L=(P.av||[]).slice().sort((a,b)=>a.d.localeCompare(b.d));
  if(!L.length)return`<div class="card"><p class="mu">Quando seu treinador registrar uma avaliação física, ela aparece aqui, com comparações entre as datas.</p></div>`;
  if(!AVA||!L.some(x=>x.d===AVA))AVA=L[0].d;if(!AVB||!L.some(x=>x.d===AVB))AVB=L[L.length-1].d;
  const A=L.find(x=>x.d===AVA),B=L.find(x=>x.d===AVB),opt=(v)=>L.map(x=>`<option value="${x.d}"${x.d===v?' selected':''}>${dfmt(x.d)}</option>`).join('');
  const rows=AVR.filter(([k])=>A.r[k]!=null||B.r[k]!=null).map(([k,n,u,g])=>{const a=A.r[k],b=B.r[k],d=a!=null&&b!=null?b-a:null,cls=d==null||Math.abs(d)<1e-9||!g?'':(d*g>0?'up':'dn');return`<tr><td>${n}</td><td class="n">${a==null?'-':fm(a,2)}</td><td class="n">${b==null?'-':fm(b,2)}</td><td class="n ${cls}">${d==null?'-':(d>0?'+':'')+fm(d,2)+(u?' '+u:'')}</td></tr>`}).join('');
- const mt=AVR.filter(([k])=>L.some(x=>x.r[k]!=null)),cur=mt.some(x=>x[0]===AVM)?AVM:mt[0][0],lab=AVR.find(x=>x[0]===cur);
+ const CP=L.filter(x=>x.r.peso>0&&x.r.mg!=null&&x.r.mlg!=null);if(!AVP||!CP.some(x=>x.d===AVP))AVP=CP.length?CP[CP.length-1].d:null;const CE=CP.find(x=>x.d===AVP);
+ const ev=EVK.filter(([k])=>L.some(x=>x.r[k]!=null)).map(([k,n,u])=>{const p=L.filter(x=>x.r[k]!=null).map(x=>({x:dm(x.d),v:x.r[k]}));return`<div><b>${n} (${u})</b>${svgLine(p,u)}</div>`}).join('');
+ const mt=AVR.filter(([k])=>!EVK.some(e=>e[0]===k)&&k!=='imc'&&L.some(x=>x.r[k]!=null)),cur=mt.some(x=>x[0]===AVM)?AVM:(mt[0]||['peso'])[0],lab=AVR.find(x=>x[0]===cur);
  const pts=L.filter(x=>x.r[cur]!=null).map(x=>({x:dm(x.d),v:x.r[cur]}));
  const F0=L[0],F1=L[L.length-1],ks=[['peso','Peso','kg'],['g','Gordura','%'],['mlg','Massa magra','kg'],['mm','Massa muscular','kg'],['pm_cin','Cintura','cm']].filter(([k])=>F1.r[k]!=null).slice(0,4);
  const kp=ks.map(([k,n,u])=>{const dv=F0!==F1&&F0.r[k]!=null?F1.r[k]-F0.r[k]:null;return`<div><b>${fm(F1.r[k])}${u?' '+u:''}</b><span>${n}${dv!=null?' · '+(dv>0?'+':'')+fm(dv)+' desde '+dm(F0.d):''}</span></div>`}).join('');
@@ -419,7 +427,9 @@ function vAvalF(){const L=(P.av||[]).slice().sort((a,b)=>a.d.localeCompare(b.d))
  <details class="card"><summary>Comparar duas datas</summary><div style="margin-top:8px"><div class="row"><label style="flex:1">Antes<select id="ava">${opt(AVA)}</select></label><label style="flex:1">Depois<select id="avb">${opt(AVB)}</select></label></div>
  <div class="sc" style="margin-top:8px"><table><tr><th>Medida</th><th class="n">${dfmt(AVA)}</th><th class="n">${dfmt(AVB)}</th><th class="n">Diferença</th></tr>${rows||'<tr><td colspan="4" class="mu">Sem medidas nestas datas.</td></tr>'}</table></div>
  <small class="mu">Verde: mudança na direção esperada para gordura, massa magra, massa muscular, cintura e abdômen. As demais medidas aparecem sem cor.</small></div></details>
- <div class="card"><label>Evolução de<select id="avm">${mt.map(([k,n])=>`<option value="${k}"${k===cur?' selected':''}>${n}</option>`).join('')}</select></label>${svgLine(pts,lab[2])}<small class="mu">${pts.length<2?'Precisa de ao menos duas avaliações para mostrar a evolução.':'Valores em '+(lab[2]||'unidades')+'.'}</small></div>
+ ${CE?`<div class="card"><b>Composição corporal</b>${CP.length>1?`<label style="margin-top:6px">Avaliação<select id="avp">${CP.slice().reverse().map(x=>`<option value="${x.d}"${x.d===AVP?' selected':''}>${dfmt(x.d)}</option>`).join('')}</select></label>`:`<small class="mu" style="display:block">${dfmt(CE.d)}</small>`}${compSvg(CE.r)}</div>`:''}
+ ${ev?`<div class="card"><b>Evolução</b><div class="evg">${ev}</div>${L.length<2?'<small class="mu">Com a próxima avaliação, as linhas mostram a evolução.</small>':''}</div>`:''}
+ ${mt.length?`<div class="card"><label>Outras medidas<select id="avm">${mt.map(([k,n])=>`<option value="${k}"${k===cur?' selected':''}>${n}</option>`).join('')}</select></label>${svgLine(pts,lab[2])}<small class="mu">${pts.length<2?'Precisa de ao menos duas avaliações para mostrar a evolução.':'Valores em '+(lab[2]||'unidades')+'.'}</small></div>`:''}
 `}
 
 /* ---------- perfil ---------- */
@@ -471,7 +481,7 @@ const aa=b.dataset.a;if(aa==='mdp'){const v=b.querySelector('video'),p=b.querySe
  else if(a==='inst'){if(BIP){const e=BIP;BIP=null;e.prompt();(e.userChoice||Promise.resolve()).then(c=>{if(c&&c.outcome!=='accepted'){INSH=1;draw()}})}else{INSH=1;draw()}}
  else if(a==='instx'){S.instX=1;save();draw()}});
 document.addEventListener('input',e=>{const t=e.target;if(!P||!S||!S.act||t.dataset.f===undefined)return;setCg(+t.dataset.i,+t.dataset.k,+t.dataset.f,t.value);topUpd()});
-document.addEventListener('change',e=>{const t=e.target;if(!P)return;if(t.id==='fdur'&&S.act&&S.act.res){const v=Math.max(1,Math.min(300,parseInt(t.value,10)||0));const x=S.ses.find(z=>z.id===S.act.res.sid);if(x&&v){x.dur=v;x.u=Date.now();S.act.res.dur=v;save();autoEnv(1500);const kb=document.querySelector('.k4 b');if(kb)kb.textContent=v+' min';toast('Duração corrigida')}return}if(t.id==='ffi'){const f=t.files&&t.files[0];t.value='';if(f)fotoSet(f);return}if(t.id==='exs'){EXSEL=t.value;evoDraw()}else if(t.id==='ava'){AVA=t.value;draw()}else if(t.id==='avb'){AVB=t.value;draw()}else if(t.id==='avm'){AVM=t.value;draw()}});
+document.addEventListener('change',e=>{const t=e.target;if(!P)return;if(t.id==='fdur'&&S.act&&S.act.res){const v=Math.max(1,Math.min(300,parseInt(t.value,10)||0));const x=S.ses.find(z=>z.id===S.act.res.sid);if(x&&v){x.dur=v;x.u=Date.now();S.act.res.dur=v;save();autoEnv(1500);const kb=document.querySelector('.k4 b');if(kb)kb.textContent=v+' min';toast('Duração corrigida')}return}if(t.id==='ffi'){const f=t.files&&t.files[0];t.value='';if(f)fotoSet(f);return}if(t.id==='exs'){EXSEL=t.value;evoDraw()}else if(t.id==='ava'){AVA=t.value;draw()}else if(t.id==='avb'){AVB=t.value;draw()}else if(t.id==='avm'){AVM=t.value;draw()}else if(t.id==='avp'){AVP=t.value;draw()}});
 
 /* ---------- início ---------- */
 (async function init(){
