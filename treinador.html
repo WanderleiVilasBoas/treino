@@ -101,7 +101,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado</h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 30/11 16h40</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div class="tl" id="hT" role="group" aria-label="Pendências"></div>
@@ -461,7 +461,10 @@ const BK='gt_banco',EQ={l:'Livre',m:'Máquina',p:'Polia',c:'Corporal',h:'Hammer'
 const HURL={'Remada Iso-Lateral (Hammer)':L+'eu/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-row','Remada alta Iso-Lateral (Hammer)':L+'hk/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-high-row','Remada baixa Iso-Lateral (Hammer)':'https://lifefitness.com/en-be/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-low-row','Remada D.Y. Iso-Lateral (Hammer)':L+'us/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-d-y-row','Remada T-Bar Iso-Lateral (Hammer)':L+'us/catalog/strength-training/plate-loaded/iso-lateral-t-bar-row'};
 let DB={ed:{},add:[],del:[]},EX,be=null;
 try{Object.assign(DB,JSON.parse(ST.getItem(BK)||'{}'))}catch(e){}
-const eff=()=>{EX=BASE.filter(e=>!DB.del.includes(e.n)).map(e=>({...e,...(DB.ed[e.n]||{})})).concat(DB.add)};eff();
+/* vídeo com os dois lados (mv) e vídeo unilateral (mu): o unilateral só aparece quando o treino pede unilateral */
+const MDU='https://wanderleivilasboas.github.io/treino/midia/',BIL={'Leg press Iso-Lateral (Hammer)':['leg-press','leg-press-unilateral'],'Leg press 45°':['leg-press','leg-press-unilateral'],'Leg press 45° (amplitude curta, até 60°)':['leg-press','leg-press-unilateral'],'Leg press linear (Hammer)':['leg-press','leg-press-unilateral'],'Extensora Iso-Lateral (Hammer)':['cadeira-extensora','extensao-de-perna-unilateral'],'Cadeira extensora':['cadeira-extensora','extensao-de-perna-unilateral']};
+const bil=e=>{const b=BIL[e.n];if(!b)return e;const o={...e};if(!o.mv||/unilateral/.test(o.mv))o.mv=MDU+b[0]+'.mp4';if(!o.mu)o.mu=MDU+b[1]+'.mp4';return o};
+const eff=()=>{EX=BASE.filter(e=>!DB.del.includes(e.n)).map(e=>bil({...e,...(DB.ed[e.n]||{})})).concat(DB.add)};eff();
 const sfx=e=>e.e==='h'?' Hammer Strength':'',YT=e=>'https://www.youtube.com/results?search_query='+encodeURIComponent(e.n+sfx(e)+' execução'),GI=e=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(e.n+sfx(e)),vu=e=>/^https?:\/\//i.test(e.vid||'')?e.vid:YT(e);
 const isMv=u=>/^https:\/\/[^\s"]+\.(mp4|webm)(\?|$)/i.test(u||''),okU=u=>/^(https:\/\/|data:image\/)/i.test(u||'');
 const thumb=e=>`<label class="th" title="Trocar foto, GIF ou vídeo">${isMv(e.mv)?`<video src="${esc(e.mv)}" muted loop autoplay playsinline preload="metadata"></video>`:okU(e.mv)?`<img src="${esc(e.mv)}" alt="" loading="lazy">`:okU(e.img)?`<img src="${esc(e.img)}" alt="" loading="lazy">`:'<span>Sem mídia<br>Adicionar</span>'}<input type="file" accept="image/*,video/mp4,video/webm" hidden onchange="up(${EX.indexOf(e)},this)"></label>`;
