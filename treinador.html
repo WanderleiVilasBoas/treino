@@ -101,7 +101,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 30/11 16h40</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 30/11 17h</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div class="tl" id="hT" role="group" aria-label="Pendências"></div>
@@ -214,7 +214,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* armazenamento: navegador + conta do Claude (quando disponível) */
 var CSP=null,CSn=0,CSc=null;
-const SYK=['gt_alunos','gt_cargas','gt_banco','gt_planos','gt_aval','gt_modelo','gt_freq','gt_acesso','gt_anam','gt_fotos'];
+const SYK=['gt_alunos','gt_cargas','gt_banco','gt_planos','gt_aval','gt_modelo','gt_freq','gt_acesso','gt_anam','gt_fotos','gt_dieta'];
 const RENX=[['Leg press unilateral Iso-Lateral (Hammer)','Leg press Iso-Lateral (Hammer)']],rnx=v=>typeof v==='string'?RENX.reduce((a,[o,n])=>a.indexOf(o)<0?a:a.split(o).join(n),v):v;
 const ST=(()=>{let ls=null;try{ls=window.localStorage;ls.setItem('gt_t','1');ls.removeItem('gt_t')}catch(e){ls=null}
  const mem={};
@@ -773,7 +773,7 @@ async function csPush(k){const s=ST.getItem(k)||'{}',n=Math.max(1,Math.ceil(s.le
  await CSc.doc('m_'+k).set({n,t});CSt[k]=n;CSn=1;ST.setItem('gt_t_'+k,String(t));CSn=0}
 async function csGet(k){const m=await CSc.doc('m_'+k).get();if(!m.exists)return null;const{n,t}=m.data();let s='';for(let i=0;i<n;i++){const d=await CSc.doc('c_'+k+'_'+i).get();if(!d.exists)return null;s+=d.data().s}CSt[k]=n;return{t,o:JSON.parse(s)}}
 function csMerge(k,loc,lt,cl){const c=cl.o,newer=cl.t>lt;
- if(k==='gt_alunos'||k==='gt_planos'){const o={...loc},ts=x=>x&&+(x.u||x.t)||0;for(const n in c){if(!(n in loc))o[n]=c[n];else{const x=ts(c[n]),y=ts(loc[n]);o[n]=x>y?c[n]:y>x?loc[n]:(newer?c[n]:loc[n])}}return o}
+ if(k==='gt_alunos'||k==='gt_planos'||k==='gt_dieta'){const o={...loc},ts=x=>x&&+(x.u||x.t)||0;for(const n in c){if(!(n in loc))o[n]=c[n];else{const x=ts(c[n]),y=ts(loc[n]);o[n]=x>y?c[n]:y>x?loc[n]:(newer?c[n]:loc[n])}}return o}
  if(k==='gt_fotos')return newer?{...loc,...c}:{...c,...loc};
  if(k==='gt_modelo'||k==='gt_acesso')return(c.u||0)>(loc.u||0)?c:loc;
  if(k==='gt_aval'||k==='gt_freq'||k==='gt_anam'){const o={...c};for(const a in loc){const m=new Map();[...(c[a]||[]),...loc[a]].forEach(x=>{const y=m.get(x.id);if(!y||(x.u||0)>=(y.u||0))m.set(x.id,x)});o[a]=[...m.values()]}return o}
@@ -1049,6 +1049,34 @@ function anSave(n){const a=rd(ANK),d=$('anD').value||tdy(),r={};document.querySe
  ST.setItem(ANK,JSON.stringify(a));acRepub(n);ANE=null;ANO=id;afRender();$('afm').textContent='Anamnese salva.'}
 function anRm(n,id,on){const a=rd(ANK),e=(a[n]||[]).find(x=>x.id===id);if(!e)return;if(on)e.x=1;else delete e.x;e.u=Date.now();ST.setItem(ANK,JSON.stringify(a))}
 function anTxt(n){return'Olá, '+n.split(' ')[0]+'! Para eu montar seu treino com segurança, responda por favor:\n\n'+ANQ.map(([t,q])=>t+'\n'+q.map(([,l],i)=>(i+1)+'. '+l).join('\n')).join('\n\n')}
+/* plano alimentar: o treinador monta aqui e o aluno vê na aba Dieta do app */
+const DTK='gt_dieta',DTM=[['Café da manhã','07:00'],['Lanche da manhã','10:00'],['Almoço','12:30'],['Lanche da tarde','16:00'],['Jantar','19:30'],['Ceia','22:00']],DTF=[['kc','Calorias (kcal)'],['pt','Proteína (g)'],['cb','Carboidrato (g)'],['gd','Gordura (g)'],['ag','Água (L)']];
+let DTD=null;
+const dtLines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+function dtPay(n){const d=rd(DTK)[n];if(!d||d.x)return null;const ref=(d.ref||[]).map(r=>({nm:String(r.nm||'').trim()||'Refeição',h:String(r.h||'').trim(),it:dtLines(r.it),sb:dtLines(r.sb)})).filter(r=>r.it.length);
+ const o={ref};DTF.forEach(([k])=>{const v=String(d[k]||'').trim();if(v)o[k]=v});if(String(d.ob||'').trim())o.ob=String(d.ob).trim().slice(0,3000);if(d.u)o.u=d.u;return ref.length||o.ob?o:null}
+function dtRead(){const d=DTD.d;DTF.forEach(([k])=>{const e=$('dt_'+k);if(e)d[k]=e.value});const o=$('dt_ob');if(o)d.ob=o.value;
+ d.ref=[...document.querySelectorAll('#aft .dtm')].map(el=>{const g=k=>el.querySelector('[data-k="'+k+'"]').value;return{nm:g('nm'),h:g('h'),it:g('it'),sb:g('sb')}})}
+function dtTab(n){if(!DTD||DTD.n!==n){const d=JSON.parse(JSON.stringify(rd(DTK)[n]||{}));if(!Array.isArray(d.ref)||!d.ref.length)d.ref=DTM.map(([nm,h])=>({nm,h,it:'',sb:''}));DTD={n,d}}
+ const d=DTD.d,saved=rd(DTK)[n],ac=acList().includes(n);
+ return`<p class="mu" style="margin-top:0">Monte o plano alimentar. O aluno vê na aba Dieta do app${ac?'':' (dê acesso ao app na aba Acesso)'}. Refeições sem alimentos não aparecem para ele.${saved&&saved.u?' Salvo em '+new Date(saved.u).toLocaleDateString('pt-BR')+'.':''}</p>
+ <div class="g" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px">${DTF.map(([k,l])=>`<label>${l}<input id="dt_${k}" inputmode="decimal" value="${esc(d[k]||'')}"></label>`).join('')}</div>
+ ${d.ref.map((r,i)=>`<div class="dtm" style="border:1px solid var(--bd,#ddd);border-radius:10px;padding:10px;margin:10px 0">
+  <div class="row" style="margin:0;gap:8px;align-items:flex-end"><label style="flex:2;min-width:150px">Refeição<input data-k="nm" value="${esc(r.nm||'')}"></label><label style="flex:1;min-width:90px">Horário<input data-k="h" value="${esc(r.h||'')}" placeholder="07:00"></label></div>
+  <label>Alimentos e quantidades (um por linha)<textarea data-k="it" rows="4"${i?'':' placeholder="2 ovos mexidos&#10;1 pão francês&#10;1 fruta (100 g)"'}>${esc(r.it||'')}</textarea></label>
+  <label>Substituições (opcional, uma por linha)<textarea data-k="sb" rows="2"${i?'':' placeholder="Pão francês: 2 fatias de pão integral ou 3 colheres de tapioca"'}>${esc(r.sb||'')}</textarea></label>
+  <div class="row" style="margin:6px 0 0"><button class="btn s" type="button" data-f="dtu" data-i="${i}"${i?'':' disabled'}>Subir</button><button class="btn s" type="button" data-f="dtd" data-i="${i}"${i<d.ref.length-1?'':' disabled'}>Descer</button><button class="btn s" type="button" data-f="dtr" data-i="${i}">Remover refeição</button></div></div>`).join('')}
+ <div class="row"><button class="btn s" type="button" data-f="dta">+ Refeição</button></div>
+ <label>Orientações gerais (opcional)<textarea id="dt_ob" rows="4" placeholder="Beba água ao longo do dia. Evite frituras. Use pouco óleo no preparo.">${esc(d.ob||'')}</textarea></label>
+ <div class="row"><button class="btn" type="button" data-f="dts">Salvar plano alimentar</button>${saved?'<button class="btn s" type="button" data-f="dtx">Apagar plano</button>':''}</div>`}
+function dtAct(n,k,b){if(!DTD||DTD.n!==n)return;dtRead();const d=DTD.d,i=+b.dataset.i;
+ if(k==='dta')d.ref.push({nm:'',h:'',it:'',sb:''});
+ else if(k==='dtr')d.ref.splice(i,1);
+ else if(k==='dtu'&&i>0)[d.ref[i-1],d.ref[i]]=[d.ref[i],d.ref[i-1]];
+ else if(k==='dtd'&&i<d.ref.length-1)[d.ref[i+1],d.ref[i]]=[d.ref[i],d.ref[i+1]];
+ else if(k==='dts'||k==='dtx'){const a=rd(DTK);if(k==='dtx'){if(!confirm('Apagar o plano alimentar de '+n.split(' ')[0]+'?'))return;delete a[n];DTD=null}else{d.u=Date.now();a[n]=JSON.parse(JSON.stringify(d))}
+  ST.setItem(DTK,JSON.stringify(a));acRepub(n);afRender();const m=$('afm');if(m)m.textContent=k==='dtx'?'Plano alimentar apagado.':(acList().includes(n)?'Plano alimentar salvo. Enviando para o app do aluno...':'Plano alimentar salvo. Dê acesso ao app para o aluno ver.');return}
+ afRender()}
 function anTab(n){const all=anl(n),L=all.filter(e=>!e.x),X=all.filter(e=>e.x),s=ld()[n]||{};
  if(ANE){const e=ANE!=='new'&&all.find(x=>x.id===ANE),base=e?e.a:(L[0]?L[0].a:{});
   return`<div class="row" style="margin-top:0"><button class="btn s" data-f="anb" type="button">‹ Cancelar</button></div><h3 style="margin-top:4px">${e?'Editar anamnese':'Nova anamnese'}</h3>${!e&&L[0]?'<small class="mu" style="display:block;margin-bottom:6px">As respostas vieram da última anamnese. Atualize o que mudou.</small>':''}
@@ -1121,7 +1149,7 @@ function pgSet(n,ym,on){const a=ld();if(!a[n])return;const pg=Object.assign({},a
 const FBL={L:'Leve',I:'Ideal',P:'Pesado'};
 function fbDay(n,x){let d='';try{d=rd(PLK)[n].mesos[x.mi].ss[x.di].nm||''}catch(e){}return d}
 function afRender(){avFix();const n=FI,a=ld(),s=a[n];if(!s||s.del){afList();return}
- const pl=rd(PLK)[n],u=waUrl(n,s.tel),T=[['r','Resumo'],['t','Treino'],['f','Frequência'],['g','Progresso'],['a','Avaliações'],['n','Anamnese'],['p','Pagamentos'],['k','Acesso'],['c','Contrato']],kv=r=>{r=r.filter(x=>x[1]);return r.length?`<dl class="kv">${r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'<p class="mu">Nada cadastrado ainda. Use Editar cadastro.</p>'};
+ const pl=rd(PLK)[n],u=waUrl(n,s.tel),T=[['r','Resumo'],['t','Treino'],['f','Frequência'],['g','Progresso'],['a','Avaliações'],['n','Anamnese'],['d','Dieta'],['p','Pagamentos'],['k','Acesso'],['c','Contrato']],kv=r=>{r=r.filter(x=>x[1]);return r.length?`<dl class="kv">${r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'<p class="mu">Nada cadastrado ainda. Use Editar cadastro.</p>'};
  let b='';
  if(FT==='r'){const idade=s.nasc?ageOf(s.nasc):0,dias=DW.filter(([k])=>s.dh&&s.dh[k]!==undefined).map(([k,l])=>l.split('-')[0]+(s.dh[k]?' '+s.dh[k]:'')).join(', ');
   b=acomp(n,s)+'<h3>Dados</h3>'+kv([['WhatsApp',s.tel?waFmt(s.tel):''],['E-mail',s.email],['Idade',idade>0?idade+' anos':''],['Modalidade',s.mod],['Status',STS[stOf(s)]],['Dias e horários',dias],['Frequência',fqTxt(n)],['Emergência',[s.emn,s.emt?waFmt(s.emt):''].filter(Boolean).join(' ')],['Observações',s.obs]])}
@@ -1130,7 +1158,7 @@ function afRender(){avFix();const n=FI,a=ld(),s=a[n];if(!s||s.del){afList();retu
   (fb.length?`<h3>Treinos feitos no app</h3>`+fb.map(x=>{const t=fbT(x);return`<div class="hr"><div class="t"><b>${esc(t[0])}</b><small>${esc(t[1])}</small></div></div>`}).join(''):'')}
  else if(FT==='g')b=pgTab(n);
  else if(FT==='a')b=avTab(n);
- else if(FT==='n')b=anTab(n);
+ else if(FT==='n')b=anTab(n);else if(FT==='d')b=dtTab(n);
  else if(FT==='f')b=calTab(n);
  else if(FT==='p'){const L=pgDue(s),hj=new Date(),v=moeda(s.val);hj.setHours(0,0,0,0);
   b=L.length?`<p class="mu" style="margin-top:0">Mensalidade${v?' de '+esc(v):''}, vence todo dia ${esc(String(parseInt(s.ven,10)||(s.ci?+s.ci.slice(8,10):'')))}.</p>`+L.map(x=>{const r=Math.round((x.due-hj)/864e5),st=x.paid?'Pago em '+dfmt(x.paid):r<0?'Em atraso há '+(-r)+(r===-1?' dia':' dias'):r===0?'Vence hoje':'Vence em '+x.due.toLocaleDateString('pt-BR');return`<div class="hr"><div class="t"><b>${MES3[+x.ym.slice(5)-1]}/${x.ym.slice(0,4)}</b><small>${esc(st)}</small></div><button class="btn s" data-f="pg" data-m="${x.ym}" data-p="${x.paid?1:0}">${x.paid?'Desfazer':'Marcar pago'}</button></div>`}).join('')+`<div class="row"><button class="btn s" data-f="pgall">Marcar vencidos como pagos</button></div>`:'<p class="mu" style="margin-top:0">Para controlar os pagamentos, cadastre o dia do vencimento (e o valor) em Editar cadastro.</p>'}
@@ -1145,7 +1173,8 @@ function afRender(){avFix();const n=FI,a=ld(),s=a[n];if(!s||s.del){afList();retu
  <div class="hs ft" role="group" aria-label="Seções da ficha">${T.map(([k,l])=>`<button type="button" data-f="t_${k}" aria-pressed="${FT===k}">${l}</button>`).join('')}</div>
  <div id="aft">${b}</div></div>`}
 $('afc').onclick=e=>{const b=e.target.closest('button[data-f]');if(!b)return;const k=b.dataset.f,n=FI;if(!n)return;
- if(k==='back')afList();else if(k.startsWith('t_')){FT=k.slice(2);AVO=null;ANO=null;ANE=null;afRender()}
+ if(k==='back')afList();else if(k.startsWith('t_')){FT=k.slice(2);AVO=null;ANO=null;ANE=null;DTD=null;afRender()}
+ else if(k.startsWith('dt')){dtAct(n,k,b);return}
  else if(k==='pg'){pgSet(n,b.dataset.m,b.dataset.p!=='1');afRender()}else if(k==='pgall'){const hj=new Date();hj.setHours(0,0,0,0);pgDue(ld()[n]).filter(x=>!x.paid&&x.due<hj).forEach(x=>pgSet(n,x.ym,1));afRender()}
  else if(k==='avn')avGo(n,null);else if(k==='ave')avGo(n,b.dataset.id);else if(k==='avo'){AVO=b.dataset.id;afRender()}else if(k==='avb'){AVO=null;afRender()}
  else if(k==='avc'){AVC={a:b.dataset.id};afRender()}else if(k==='avcx'){AVC=null;afRender()}else if(k==='avx'){AVX=!AVX;afRender()}
@@ -1274,7 +1303,7 @@ const acCfg=()=>Object.assign({url:'',tel:'35999478509',pw:{},u:0,tn:'Wanderlei 
 const acTr=()=>{const c=acCfg(),t={n:c.tn||'Wanderlei',tel:waNum(c.tel)};if(c.cref)t.cref=c.cref;if(c.tf)t.f=c.tf;return t};
 function acExtra(pay,nome,al){const f=fotoOf(nome);if(f)pay.ft=f;
  if(al){const L=pgDue(al);if(al.val||L.length)pay.fin={val:moeda(al.val)||'',ven:parseInt(al.ven,10)||0,m:L.map(x=>({ym:x.ym,due:ymd(x.due),paid:x.paid||''}))}}
- pay.anq=ANQ;const an=(rd('gt_anam')[nome]||[]).filter(e=>!e.x).sort((a,b)=>String(b.d).localeCompare(String(a.d))||(b.u||0)-(a.u||0))[0];if(an)pay.an={id:an.id,d:an.d,a:an.a};return pay}
+ {const dt=dtPay(nome);if(dt)pay.di=dt}pay.anq=ANQ;const an=(rd('gt_anam')[nome]||[]).filter(e=>!e.x).sort((a,b)=>String(b.d).localeCompare(String(a.d))||(b.u||0)-(a.u||0))[0];if(an)pay.an={id:an.id,d:an.d,a:an.a};return pay}
 const acSlug=n=>String(n).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'aluno';
 const ab64=u=>{let t='';for(let i=0;i<u.length;i+=0x8000)t+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const aub=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const q=atob(t),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);return u};
@@ -1411,7 +1440,7 @@ function alPlan(n){const p=ld()[n];if(!p)return;setProf(p);rf();$('sv').value=n;
  if(rd(PLK)[n]){$('bo').onclick()}else{$('msg').textContent=n+' ainda não tem treino. Confira o perfil, clique em Gerar plano e depois em Salvar plano.';$('in').scrollIntoView()}}
 
 /* ---- segurança dos dados: backup, lixeira, voltar no tempo ---- */
-const BKS=['gt_alunos','gt_planos','gt_aval','gt_freq','gt_cargas','gt_acesso','gt_modelo','gt_banco','gt_anam','gt_fotos'];
+const BKS=['gt_alunos','gt_planos','gt_aval','gt_freq','gt_cargas','gt_acesso','gt_modelo','gt_banco','gt_anam','gt_fotos','gt_dieta'];
 function bkApply(){rf();alList();walUpd();avH();bkUi();const b=rd(BK);DB.ed=b.ed||{};DB.add=b.add||[];DB.del=b.del||[];eff();rb()}
 $('bkD').onclick=async()=>{const m=$('bkM');try{const d={};BKS.forEach(k=>{d[k]=rd(k)});await fsave('backup-gerador-treino-'+tdy()+'.json',new Blob([JSON.stringify({app:'gerador-treino',v:21,t:Date.now(),d})],{type:'application/json'}));m.textContent='Backup baixado. Ele tem dados de saúde e as senhas dos alunos: guarde com cuidado.'}catch(e){m.textContent=e&&e.code==='declined'?'Download cancelado.':'Não foi possível baixar o backup.'}};
 $('bkR').onclick=()=>$('bkF').click();

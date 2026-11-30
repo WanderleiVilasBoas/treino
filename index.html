@@ -41,6 +41,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .chip{flex:0 0 auto;min-width:44px;min-height:40px;padding:8px 10px;border-radius:20px;background:var(--sf);color:var(--fg);border:1px solid var(--bd);font-weight:600}
 .chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}.chip.au{outline:2px dashed var(--yl);outline-offset:-3px}
 .tg{font-size:11px;border:1px solid var(--bd);background:var(--sf);border-radius:10px;padding:0 7px;margin-left:6px;color:var(--fg);font-weight:600}
+.dk{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:10px}.dk>div{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:8px}.dk b{display:block;font-size:16px;white-space:nowrap}.dr ul{margin:8px 0 0;padding-left:20px}.dr li{margin:3px 0}.dr details{margin-top:8px}
 .nav{position:fixed;left:0;right:0;bottom:0;background:var(--cd);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
 .nav button{flex:1;background:transparent;color:var(--mu);border-radius:0;flex-direction:column;gap:1px;font-size:11px;padding:7px 2px;min-height:58px}
 .nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -199,14 +200,24 @@ async function refresh(force){const us=fUS(),raw=LS.g('ga_key');if(!us||!raw||!P
  catch(e){if(e&&e.name==='OperationError')toast('Seu acesso mudou. Toque em Sair e entre com a nova senha.')}}
 
 /* ---------- navegação ---------- */
-const IC={treino:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',prog:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',aval:'<path d="M5 20V10M12 20V4M19 20v-7"/>',mais:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/>'};
-const TABS=[['treino','Treino'],['prog','Progresso'],['aval','Avaliações'],['mais','Perfil']];
+const IC={treino:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',prog:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',aval:'<path d="M5 20V10M12 20V4M19 20v-7"/>',dieta:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2.2 1.2-3.5 3.6-3.5 7v3H17"/>',mais:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/>'};
+const TABS=[['treino','Treino'],['prog','Progresso'],['aval','Avaliações'],['dieta','Dieta'],['mais','Perfil']];
 const tabsNow=()=>P&&P.pend?TABS.filter(t=>t[0]!=='prog'):TABS;
 let PV='cal';
 function nav(){const n=$('nav');n.hidden=false;n.innerHTML=tabsNow().map(([k,l])=>`<button data-go="${k}" class="${V===k?'on':''}" aria-label="${l}"${V===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${l}</button>`).join('')}
 function go(v){V=v;nav();draw();scrollTo(0,0)}
 const vProg=()=>`<div class="seg" role="group" aria-label="Progresso"><button data-a="pv" data-v="cal" class="${PV==='cal'?'on':''}">Calendário</button><button data-a="pv" data-v="vol" class="${PV==='vol'?'on':''}">Volume</button><button data-a="pv" data-v="evo" class="${PV==='evo'?'on':''}">Cargas</button></div>`+(PV==='cal'?vCal():PV==='vol'?vVol():vEvo());
-function draw(){if(!P)return;const f={treino:vTreino,prog:vProg,aval:vAval,mais:vMais,fin:vFin}[V]||vTreino;$('app').innerHTML=f();if(V==='treino'&&S.act)tickStart();else tickStop();if(V==='prog'&&PV==='evo')evoDraw()}
+function draw(){if(!P)return;const f={treino:vTreino,prog:vProg,aval:vAval,dieta:vDieta,mais:vMais,fin:vFin}[V]||vTreino;$('app').innerHTML=f();if(V==='treino'&&S.act)tickStart();else tickStop();if(V==='prog'&&PV==='evo')evoDraw()}
+
+/* ---------- plano alimentar ---------- */
+function vDieta(){const d=P.di,F=[['kc','Calorias','kcal'],['pt','Proteína','g'],['cb','Carboidrato','g'],['gd','Gordura','g'],['ag','Água','L']];
+ if(!d||!(d.ref||[]).length&&!d.ob)return`<div class="card"><h2 style="margin-top:0">Plano alimentar</h2><p class="mu">Seu plano alimentar ainda não foi liberado. Assim que o seu treinador montar, ele aparece aqui.</p></div>`;
+ const k=F.filter(([x])=>d[x]);
+ return`<div class="card"><h2 style="margin-top:0">Plano alimentar</h2>${d.u?`<small class="mu">Atualizado em ${new Date(d.u).toLocaleDateString('pt-BR')}</small>`:''}
+ ${k.length?`<div class="dk">${k.map(([x,l,u])=>`<div><small class="mu">${l}</small><b>${esc(d[x])}${/[a-z]/i.test(d[x])?'':' '+u}</b></div>`).join('')}</div>`:''}</div>
+ ${(d.ref||[]).map(r=>`<div class="card dr"><div class="row sp" style="margin:0"><h3 style="margin:0">${esc(r.nm)}</h3>${r.h?`<span class="tg">${esc(r.h)}</span>`:''}</div>
+  <ul>${r.it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${(r.sb||[]).length?`<details><summary>Substituições</summary><ul>${r.sb.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}</div>`).join('')}
+ ${d.ob?`<div class="card"><h3 style="margin-top:0">Orientações</h3><p style="white-space:pre-line;margin:0">${esc(d.ob)}</p></div>`:''}`}
 
 /* ---------- treino ---------- */
 const first=()=>String(P.nome||'').trim().split(/\s+/)[0];
