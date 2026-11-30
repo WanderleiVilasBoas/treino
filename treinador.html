@@ -139,7 +139,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <div id="acad" hidden>
 <div class="card"><h2 id="aht">Cadastrar aluno</h2>
 <h3>Contato</h3>
-<div class="g"><label>Nome<input id="an" autocomplete="off"></label><label>WhatsApp (com DDD)<input id="at" type="tel" inputmode="tel" placeholder="11 91234-5678" autocomplete="off"></label><label>E-mail<input id="aem" type="email" autocomplete="off" inputmode="email"></label><label>Data de nascimento<input id="anc" type="date"></label></div>
+<div class="g"><label>Nome<input id="an" autocomplete="off"></label><label>WhatsApp (com DDD)<input id="at" type="tel" inputmode="tel" placeholder="11 91234-5678" autocomplete="off"></label><label>E-mail<input id="aem" type="email" autocomplete="off" inputmode="email"></label><label>Data de nascimento<input id="anc" type="date"></label><label>Sexo<select id="asx"><option value="">Não informado</option><option value="m">Masculino</option><option value="f">Feminino</option></select></label></div>
 <h3>Dados pessoais para o contrato</h3>
 <div class="g"><label>Nacionalidade<input id="anac" placeholder="Brasileiro(a)" autocomplete="off"></label><label>Estado civil<select id="aec"><option value="">Não informado</option><option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select></label><label>CPF<input id="acp" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off"></label><label>RG<input id="arg" autocomplete="off"></label><label style="grid-column:1/-1">Endereço completo<input id="aend" autocomplete="off" placeholder="Rua, número, bairro, cidade/UF"></label></div>
 <h3>Responsável legal (só para menor de 18 anos)</h3>
@@ -913,7 +913,7 @@ const dn=(a,b)=>Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864
 const ageOf=n=>{const a=new Date(n+'T12:00:00'),b=new Date();let y=b.getFullYear()-a.getFullYear();if(b.getMonth()<a.getMonth()||(b.getMonth()===a.getMonth()&&b.getDate()<a.getDate()))y--;return y};
 const moeda=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?'':n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
 const STS={a:'Ativo',p:'Pausado',e:'Encerrado'},stOf=s=>s.sts||'a';
-const AF=[['tel','at'],['nasc','anc'],['email','aem'],['mod','amo'],['sts','ast'],['ci','aci'],['cf','acf'],['val','ava'],['ven','ave'],['emn','aen'],['emt','aet'],['obs','ao']];
+const AF=[['tel','at'],['nasc','anc'],['sexo','asx'],['email','aem'],['mod','amo'],['sts','ast'],['ci','aci'],['cf','acf'],['val','ava'],['ven','ave'],['emn','aen'],['emt','aet'],['obs','ao']];
 function alAv(){const a=ld(),t=tdy(),y=+t.slice(0,4),B=[],C=[];
  for(const n in a){const s=a[n];if(s.del||stOf(s)==='e')continue;
   if(s.nasc){let d=new Date(y,+s.nasc.slice(5,7)-1,+s.nasc.slice(8,10),12);if(dn(ymd(d),t)<0)d=new Date(y+1,d.getMonth(),d.getDate(),12);const k=dn(ymd(d),t);if(k<=30)B.push({n,s,k,d,ano:d.getFullYear()-+s.nasc.slice(0,4)})}
