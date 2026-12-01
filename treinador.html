@@ -101,7 +101,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 01/12 9h15</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 01/12 9h20</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div class="tl" id="hT" role="group" aria-label="Pendências"></div>
@@ -1080,7 +1080,7 @@ function dtBuild(a){const c=dtCalc(a),L=DLAY[a.nref]||DLAY[5],sw=L.reduce((s,x)=
  return L.map(([x,nm,h])=>{const w=DTW[x]/sw,t={c:c.C*w,p:c.P*w,f:c.F*w},n=cnt[x]++,op=[0,1].map(k=>{let tg={...t},its=[];for(let j=0;j<4;j++){its=bm(x,n,tg,k);const s=dtot(its);tg={c:tg.c+t.c-s.c,p:tg.p+t.p-s.p,f:tg.f+t.f-s.f}}return its});
   return{nm,h,a1:op[0],a2:op[1],cx:x==='m'?'Salada e legumes à vontade':'',sb:''}})}
 /* tabela de equivalência: trocas do mesmo grupo, na quantidade que dá o mesmo macro principal */
-const DEQ=[['c',DPOOL.cb.concat(DXT.cb)],['c',DPOOL.fr.concat(DXT.fr)],['c',DPOOL.cm.concat(DXT.cm)],['p',DPOOL.pm.concat(DXT.pm)],['p',DPOOL.pb.concat(DPOOL.ps,DXT.pb,DXT.ps)],['f',DPOOL.fb.concat(DPOOL.fs,DPOOL.fm,DXT.fb,DXT.fs,DXT.fm)]];
+const DEQ=[['c',DPOOL.cb.concat(DXT.cb)],['c',DPOOL.fr.concat(DXT.fr)],['c',DPOOL.cm.concat(DXT.cm).filter(n=>!/feijão/i.test(n))],['p',DPOOL.pm.concat(DXT.pm)],['p',DPOOL.pb.concat(DPOOL.ps,DXT.pb,DXT.ps)],['f',DPOOL.fb.concat(DPOOL.fs,DPOOL.fm,DXT.fb,DXT.fs,DXT.fm)]];
 function dtSubs(it,ex){const f=DFM[it.n];if(!f||!dnum(it.q))return[];const g=DEQ.find(x=>x[1].includes(it.n));if(!g)return[];const m=g[0],have=f[DIX[m]]*dnum(it.q)/f[1];if(have<=0)return[];
  return[...new Set(g[1])].filter(n=>n!==it.n&&DFM[n]&&!(ex||[]).includes(n)&&!DJUNK.test(n)&&DFM[n][DIX[m]]>0&&(m!=='p'||dpd(n))).slice(0,5).map(n=>{const F=DFM[n];return dtFmt({n,q:drq(F,have/(F[DIX[m]]/F[1]))})})}
 const dtSel=(id,v,L)=>`<select id="${id}">${L.map(([k,t])=>`<option value="${k}"${String(v)===String(k)?' selected':''}>${t}</option>`).join('')}</select>`;
