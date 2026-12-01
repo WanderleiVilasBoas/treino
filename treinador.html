@@ -77,6 +77,9 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 .wi{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#1f7a45;color:#fff;flex:none;text-decoration:none}.wi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wi.off{background:var(--sf);color:var(--mu);border:1px solid var(--bd)}
 .wks{display:flex;justify-content:space-between;gap:4px;margin:8px 0 14px}.wd{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px}.wc{width:36px;height:36px;border-radius:50%;border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--mu)}.wc.ok{background:var(--ac);border-color:var(--ac);color:var(--on)}.wc.no{border-color:var(--mu)}.wc.hj{border-color:var(--ac);color:var(--ac)}
+.svd{padding:4px 0 12px 12px;border-left:3px solid var(--bd);margin:0 0 6px}.svl{list-style:none;padding:0;margin:0}.svl li{padding:4px 0}.svl small{display:block;color:var(--mu,#777)}
+.enb{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px;margin:4px 0 10px}.enb i{display:block;min-width:6px}
+.enc{display:flex;flex-wrap:wrap;gap:6px}.enc button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--cd,transparent);color:inherit;font:inherit;font-size:13px;cursor:pointer}.enc button[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}.enc button:disabled{opacity:.45;cursor:default}.enc i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .bg2{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--bd);border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}.bg2 i{width:9px;height:9px;border-radius:50%;display:inline-block}
 #afn{width:100%;min-height:96px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;margin:8px 0}.cal .wh{font-size:12px;color:var(--mu);font-weight:700}
@@ -101,11 +104,12 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 01/12 08h44</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 01/12 11h08</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div class="tl" id="hT" role="group" aria-label="Pendências"></div>
 <div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>Seus alunos</b><span class="mu" id="hC"></span></div><div class="hs" id="hS"></div><div class="row"><button class="btn" id="hA" type="button">Adicionar aluno</button><button class="btn s" id="hM" type="button">Montar treino</button></div></div>
+<div class="card" id="hE"></div>
 <div class="card" id="hL" aria-live="polite"></div>
 </div>
 <div id="pT" role="tabpanel" aria-labelledby="tT" hidden>
@@ -934,11 +938,12 @@ function avDraft(n){if((rd(AVK)[n]||[]).some(e=>!e.x))return null;const pl=rd(PL
 const fotoOf=n=>{const v=(rd('gt_fotos')||{})[n];return typeof v==='string'&&v.startsWith('data:image/jpeg;base64,')?v:''};
 const avHtml=n=>{const f=fotoOf(n);return f?`<img src="${f}" alt="">`:esc(iniOf(n))};
 function alRestore(n){const a=ld();if(!a[n])return;a[n]=Object.assign({},a[n],{u:Date.now()});delete a[n].del;ST.setItem(KEY,JSON.stringify(a));rf();walUpd();try{bkUi()}catch(e){}$('asf').value='a';alList();$('alm').textContent=n+' voltou para a lista de alunos.'}
-const ENL={e:'Engajado',o:'Oscilando',r:'Em risco',n:'Sem registros'},ENC={e:'#2e9e5b',o:'#e0a400',r:'#d64545',n:'#8a8a8a'};
+const ENL={e:'Engajado',c:'Recuperado',o:'Oscilando',r:'Em risco',a:'Abandono',n:'Sem registros'},ENC={e:'#2e9e5b',c:'#3b82c4',o:'#e0a400',r:'#d64545',a:'#7a2a3a',n:'#8a8a8a'};
 function engage(n,s,q){q=q||rd('gt_freq');const L=(q[n]||[]).filter(x=>x&&!x.x&&x.d),hj=new Date();hj.setHours(0,0,0,0);
  const D=[...new Set(L.map(x=>x.d))].sort(),last=D.length?D[D.length-1]:'',ult=last?Math.max(0,Math.round((hj-new Date(+last.slice(0,4),+last.slice(5,7)-1,+last.slice(8,10)))/864e5)):null,
  lim=ymd(new Date(hj.getTime()-27*864e5)),done=D.filter(d=>d>=lim).length,freq=done/4,plan=Object.keys((s&&s.dh)||{}).filter(k=>['seg','ter','qua','qui','sex','sab','dom'].includes(k)).length||null;
- let k='n';if(D.length){const r=freq/(plan||2.5);k=ult<=7&&r>=.7?'e':(ult>14||r<.25)?'r':'o'}
+ let k='n';if(D.length){const r=freq/(plan||2.5);k=ult>30?'a':ult<=7&&r>=.7?'e':(ult>14||r<.25)?'r':'o';
+  if(k==='e'&&D[0]<lim){const l2=ymd(new Date(hj.getTime()-55*864e5)),pd=D.filter(d=>d>=l2&&d<lim).length;if(pd/4/(plan||2.5)<.25)k='c'}}
  return{k,lb:ENL[k],ult,last,freq,plan,done}}
 function wkStrip(n,s){const L=(rd('gt_freq')[n]||[]).filter(x=>x&&!x.x&&x.d),tr=new Set(L.map(x=>x.d)),hj=new Date();hj.setHours(0,0,0,0);const mo=new Date(hj);mo.setDate(hj.getDate()-((hj.getDay()+6)%7));
  const K=['seg','ter','qua','qui','sex','sab','dom'],N=['S','T','Q','Q','S','S','D'],F=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'],dh=(s&&s.dh)||{};
@@ -1619,16 +1624,40 @@ function hRender(){try{
  const{a,at,ina,g}=hData(),tot=Object.keys(a).filter(n=>!a[n].del).length;
  $('hT').innerHTML=Object.keys(HN).map(k=>`<button type="button" data-k="${k}" aria-pressed="${HF===k}" aria-label="${HN[k]}: ${g[k].length}"><svg viewBox="0 0 24 24" aria-hidden="true">${HI[k]}</svg>${HN[k]}${g[k].length?`<span class="bd" aria-hidden="true">${g[k].length}</span>`:''}</button>`).join('');
  $('hC').textContent=tot?'':'Nenhum aluno ainda';
+ try{eRender()}catch(e){}
  $('hS').innerHTML=`<button type="button" data-st="a">Ativos: ${at.length}</button><button type="button" data-st="i">Inativos: ${ina.length}</button>`;
- const ks=HF?[HF]:Object.keys(HN),act={st:['Ver ficha','fi'],vq:['Ver volume','vp'],cob:['Marcar pago','pg'],fb:['Ver treino','tr'],pub:['Publicar','pub'],sem:['Montar treino','tr'],fim:['Ver treino','tr'],ava:['Abrir','tr']},L=$('hL');let out='',any=0;
+ const ks=HF?[HF]:Object.keys(HN),act={st:['Ver ficha','fi'],vq:['Ver volume','vp'],cob:['Marcar pago','pg'],fb:['Ver treino','sv'],pub:['Publicar','pub'],sem:['Montar treino','tr'],fim:['Ver treino','tr'],ava:['Abrir','tr']},L=$('hL');let out='',any=0;
  for(const k of ks){const it=g[k];if(!it.length)continue;any=1;
   out+=`<div class="hg">${HN[k]} (${it.length})</div>`+it.map(x=>{const tel=(a[x.n]||{}).tel,u=x.w?waUrl(x.n,tel,x.w):'',ac=act[k];
-   return`<div class="hr"><div class="t"><b>${esc(x.n)}</b><small>${esc(x.t)}</small></div><div class="row">${ac?`<button class="btn s" data-h="${ac[1]}" data-n="${esc(x.n)}" data-m="${esc(x.m||'')}">${ac[0]}</button>`:''}${k==='fb'?`<button class="btn s" data-h="rs" data-n="${esc(x.n)}" data-id="${esc(x.id)}">Resolver</button>`:''}${x.w?(u?`<a class="btn s" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="${esc(u)}">${k==='fb'?'Responder':'WhatsApp'}</a>`:'<small class="mu">Sem WhatsApp</small>'):''}</div></div>`}).join('')}
+   return`<div class="hr"><div class="t"><b>${esc(x.n)}</b><small>${esc(x.t)}</small></div><div class="row">${ac?`<button class="btn s" data-h="${ac[1]}" data-n="${esc(x.n)}" data-m="${esc(x.m||'')}"${k==='fb'?` data-id="${esc(x.id)}" aria-expanded="false"`:''}>${ac[0]}</button>`:''}${k==='fb'?`<button class="btn s" data-h="rs" data-n="${esc(x.n)}" data-id="${esc(x.id)}">Resolver</button>`:''}${x.w?(u?`<a class="btn s" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="${esc(u)}">${k==='fb'?'Responder':'WhatsApp'}</a>`:'<small class="mu">Sem WhatsApp</small>'):''}</div></div>`}).join('')}
  if(!any)out=HF?`<p class="mu" style="margin:0">Nada em "${HN[HF]}" por enquanto.</p>`:tot?`<b>Tudo em dia</b><p class="mu" style="margin:4px 0 0">Nenhuma pendência agora. Avaliações atrasadas, planos vencendo, aniversários e cobranças aparecem aqui.</p>`:`<b>Comece cadastrando seu primeiro aluno</b><p class="mu" style="margin:4px 0 0">Depois disso, as pendências de cada aluno aparecem aqui.</p>`;
  L.innerHTML=(HF?`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${HN[HF]}</b><span class="row" style="margin:0">${HF==='fb'&&g.fb.length>1?'<button class="btn s" data-h="rsall">Resolver todos</button>':''}<button class="btn s" data-k="">Ver tudo</button></span></div>`:'<b>Precisa de atenção</b>')+out}catch(e){}}
 $('hT').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;HF=HF===b.dataset.k?'':b.dataset.k;hRender()};
-$('hL').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k!==undefined){HF='';hRender();return}const n=b.dataset.n;if(b.dataset.h==='tr')alPlan(n);else if(b.dataset.h==='pub'){tab('M');acPublish().then(hRender)}else if(b.dataset.h==='fi'){tab('A');afFicha(n,'r')}else if(b.dataset.h==='vp'){tab('A');afFicha(n,'g')}else if(b.dataset.h==='pg'){pgSet(n,b.dataset.m,1);hRender()}else if(b.dataset.h==='rs'){fbRes([[n,b.dataset.id]]);hRender()}else if(b.dataset.h==='rsall'){fbRes(hData().g.fb.map(x=>[x.n,x.id]));hRender()}};
+$('hL').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k!==undefined){HF='';hRender();return}const n=b.dataset.n;if(b.dataset.h==='tr')alPlan(n);else if(b.dataset.h==='pub'){tab('M');acPublish().then(hRender)}else if(b.dataset.h==='fi'){tab('A');afFicha(n,'r')}else if(b.dataset.h==='vp'){tab('A');afFicha(n,'g')}else if(b.dataset.h==='pg'){pgSet(n,b.dataset.m,1);hRender()}else if(b.dataset.h==='sv'){const r=b.closest('.hr'),nx=r.nextElementSibling;if(nx&&nx.classList.contains('svd')){nx.remove();b.setAttribute('aria-expanded','false');b.textContent='Ver treino';return}const d=document.createElement('div');d.className='svd';d.innerHTML=sesDet(n,b.dataset.id);r.after(d);b.setAttribute('aria-expanded','true');b.textContent='Fechar'}else if(b.dataset.h==='rs'){fbRes([[n,b.dataset.id]]);hRender()}else if(b.dataset.h==='rsall'){fbRes(hData().g.fb.map(x=>[x.n,x.id]));hRender()}};
+function sesDet(n,id){const x=(rd('gt_freq')[n]||[]).find(z=>z.id===id);if(!x)return'<p class="mu">Treino não encontrado.</p>';const C=(rd('gt_cargas')||{})[n]||{},f=x.fb||{},ex=Array.isArray(x.ex)?x.ex:[];
+ const fk=v=>String(v).replace('.',',');
+ let h=(f.i||f.c)?`<p style="margin:0 0 8px">${f.i?'<b>Intensidade: '+esc(FBL[f.i]||f.i)+'</b>':''}${f.c?(f.i?'<br>':'')+'“'+esc(f.c)+'”':''}</p>`:'';
+ h+=`<p class="mu" style="margin:0 0 6px;font-size:13px">${esc(dfmt(x.d))}${x.dur?' · '+x.dur+' min':''}${x.sr?' · '+x.sr+' séries':''}${x.vl?' · '+Math.round(x.vl).toLocaleString('pt-BR')+' kg de volume':''}</p>`;
+ if(!ex.length)return h+'<p class="mu" style="margin:0">O aluno não detalhou os exercícios.</p>';
+ h+='<ul class="svl">'+ex.map(e=>{const nm=e[0],ns=+e[1]||0,r=(C[x.mi+'|'+x.w+'|'+nm]||[]).slice(0,ns||undefined).filter(z=>z&&(z[0]!==''||z[1]!==''));return`<li><b>${esc(nm)}</b><small>${ns} série${ns===1?'':'s'}${r.length?': '+r.map(z=>(z[0]!==''?fk(z[0])+' kg':'?')+' × '+(z[1]!==''?z[1]:'?')).map(esc).join(' · '):''}</small></li>`}).join('')+'</ul>';
+ return h+(x.mi!=null?`<p class="mu" style="margin:6px 0 0;font-size:12px">Cargas registradas para a semana ${x.mi*4+x.w} do plano.</p>`:'')}
 function fbRes(it){const q=rd('gt_freq');let ch=0;it.forEach(([n,id])=>{(q[n]||[]).forEach(x=>{if(x.id===id&&!x.rs){x.rs=1;x.u=Date.now();ch=1}})});if(ch)ST.setItem('gt_freq',JSON.stringify(q))}
+/* ---- Engajamento dos alunos (últimas 4 semanas) ---- */
+const ENO=['e','c','o','r','a','n'],ENW={e:'Olá, {nome}! Parabéns pela constância nos treinos! Continue assim.',c:'Olá, {nome}! Que bom ver você de volta aos treinos! Vamos manter esse ritmo.',o:'Olá, {nome}! Vi que os treinos oscilaram um pouco nas últimas semanas. Quer ajustar os dias ou o tempo de treino?',r:'Olá, {nome}! Senti sua falta nos treinos. Está tudo bem? Se precisar, a gente ajusta os dias e horários.',a:'Olá, {nome}! Faz um tempo que você não treina. Bora voltar? Posso ajustar o plano para você recomeçar com calma.',n:'Olá, {nome}! Já conseguiu acessar o app de treino? Qualquer dúvida, é só me chamar.'},
+ END={e:'Treinou nos últimos 7 dias e está perto da frequência combinada.',c:'Voltou a treinar com regularidade depois de um período parado.',o:'Treina, mas abaixo da frequência combinada.',r:'Mais de 14 dias sem treinar ou frequência muito baixa.',a:'Mais de 30 dias sem treinar.',n:'Nenhum treino registrado ainda.'};
+let HE='';
+function eRender(){const el=$('hE');if(!el)return;try{const a=ld(),q=rd('gt_freq'),at=Object.keys(a).filter(n=>!a[n].del&&stOf(a[n])==='a'),G={};ENO.forEach(k=>G[k]=[]);
+ at.forEach(n=>{const e=engage(n,a[n],q);G[e.k].push(Object.assign({n},e))});
+ const base=at.length-G.n.length,pc=base?Math.round((G.e.length+G.c.length)/base*100):0;
+ G.e.sort((x,y)=>y.freq-x.freq);['c','o','r','a'].forEach(k=>G[k].sort((x,y)=>(y.ult||0)-(x.ult||0)));G.n.sort((x,y)=>x.n.localeCompare(y.n,'pt-BR'));
+ const bar=base?`<div class="enb" role="img" aria-label="${ENO.filter(k=>k!=='n'&&G[k].length).map(k=>ENL[k]+': '+G[k].length).join(', ')}">${ENO.filter(k=>k!=='n').map(k=>G[k].length?`<i style="flex:${G[k].length};background:${ENC[k]}"></i>`:'').join('')}</div>`:'';
+ let out=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>Engajamento</b><span class="mu" style="font-size:13px">últimas 4 semanas</span></div>`+
+ (at.length?`<p style="margin:6px 0 8px"><b style="font-size:22px">${pc}%</b> <span class="mu">dos alunos ativos com treinos registrados estão engajados</span></p>${bar}
+ <div class="enc" role="group" aria-label="Filtrar por engajamento">${ENO.map(k=>`<button type="button" data-e="${k}" aria-pressed="${HE===k}"${G[k].length?'':' disabled'}><i style="background:${ENC[k]}" aria-hidden="true"></i>${ENL[k]} <b>${G[k].length}</b></button>`).join('')}</div>`:'<p class="mu" style="margin:6px 0 0">Nenhum aluno ativo ainda.</p>');
+ if(HE&&G[HE]){const L=G[HE];out+=`<p class="mu" style="margin:10px 0 0;font-size:13px">${END[HE]}</p>`+(L.length?L.map(x=>{const tel=(a[x.n]||{}).tel,u=waUrl(x.n,tel,ENW[HE]),fq=(Math.round(x.freq*10)/10).toLocaleString('pt-BR')+'x/semana'+(x.plan?' (combinado '+x.plan+'x)':''),t=x.k==='n'?'Sem treinos registrados':'Último treino '+(x.ult===0?'hoje':'há '+(x.ult===1?'1 dia':x.ult+' dias'))+' · '+fq;
+  return`<div class="hr"><div class="t"><b>${esc(x.n)}</b><small>${esc(t)}</small></div><div class="row"><button class="btn s" data-ef="${esc(x.n)}">Ver ficha</button>${u?`<a class="btn s" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="${esc(u)}">WhatsApp</a>`:'<small class="mu">Sem WhatsApp</small>'}</div></div>`}).join(''):'<p class="mu">Ninguém aqui.</p>')}
+ el.innerHTML=out}catch(e){el.innerHTML=''}}
+$('hE').onclick=e=>{const f=e.target.closest('button[data-ef]');if(f){tab('A');afFicha(f.dataset.ef,'r');return}const b=e.target.closest('button[data-e]');if(!b)return;HE=HE===b.dataset.e?'':b.dataset.e;eRender()};
 $('hS').onclick=e=>{const b=e.target.closest('button[data-st]');if(!b)return;$('asf').value=b.dataset.st;tab('A');afList()};
 $('hA').onclick=()=>{tab('A');afOpen(null)};
 $('hM').onclick=()=>tab('T');
@@ -1640,7 +1669,7 @@ try{gate(!window.claude&&!SBS)}catch(e){}
 csInit();
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612010844';
+const BUILD='202612011108';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';
