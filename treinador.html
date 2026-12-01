@@ -101,7 +101,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 01/12 9h25</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 01/12 9h35</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div class="tl" id="hT" role="group" aria-label="Pendências"></div>
@@ -1394,7 +1394,7 @@ async function acEnc(o,pw,sl){const z=await azip(new TextEncoder().encode(JSON.s
  k=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt']),
  ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,b)),r=new Uint8Array(28+ct.length);r.set(salt,0);r.set(iv,16);r.set(ct,28);return'GT1.'+ab64(r)}
 /* abre o app do aluno já entrando como ele (modo treinador), sem digitar usuário e senha */
-function acView(n){const c=acCfg(),u=(c.us||{})[n],p=(c.pw||{})[n];if(!u||!p)return'';const base=String(c.url||'https://wanderleivilasboas.github.io/treino/').trim().replace(/#.*$/,'');return base+'#tr='+ab64(new TextEncoder().encode(JSON.stringify({u,p})))}
+function acView(n){const c=acCfg(),u=(c.us||{})[n],p=(c.pw||{})[n];if(!u||!p)return'';const base=String(c.url||'https://wanderleivilasboas.github.io/treino/').trim().replace(/#.*$/,'');return base.replace(/\?.*$/,'')+'?v='+Date.now().toString(36)+'#tr='+ab64(new TextEncoder().encode(JSON.stringify({u,p})))}
 const acViewBtn=(n,cl)=>{const h=acView(n);return h?`<a class="btn ${cl||'s'} a" style="text-decoration:none" href="${esc(h)}" target="app_aluno" rel="noopener">Abrir app do aluno</a>`:''};
 function acRand(){const A='abcdefghjkmnpqrstuvwxyz23456789',u=crypto.getRandomValues(new Uint8Array(8));return[...u].map(x=>A[x%A.length]).join('')}
 const acTxt=h=>{const d=document.createElement('div');d.innerHTML=h;return[...d.querySelectorAll('li')].map(x=>x.textContent.trim())};
