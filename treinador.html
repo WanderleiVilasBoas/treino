@@ -105,7 +105,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 01/12 13h21</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 01/12 13h41</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div class="tl" id="hT" role="group" aria-label="Pendências"></div>
@@ -1290,9 +1290,32 @@ function foTab(n){if(TFO.n!==n){TFO={n,L:null,X:{},A:'',B:'',P:'f',V:''};tfLoad(
  if(D.length>1){if(!D.includes(TFO.A))TFO.A=D[0];if(!D.includes(TFO.B))TFO.B=D[D.length-1];const op=v=>D.map(d=>`<option value="${d}"${d===v?' selected':''}>${dfmt(d)}</option>`).join(''),fa=L.find(x=>x.d===TFO.A&&x.pose===TFO.P),fb=L.find(x=>x.d===TFO.B&&x.pose===TFO.P);
   h+=`<h3 style="margin-top:0">Antes e depois</h3><div class="row"><label>Antes <select id="tfa">${op(TFO.A)}</select></label><label>Depois <select id="tfb">${op(TFO.B)}</select></label></div>
   <div class="row" role="group" aria-label="Posição">${Object.keys(FOZ).map(k=>`<button class="btn ${TFO.P===k?'':'s'}" data-f="tfp" data-v="${k}" aria-pressed="${TFO.P===k}">${FOZ[k]}</button>`).join('')}</div>
-  <div class="tfc">${[[TFO.A,fa],[TFO.B,fb]].map(([d,f])=>`<figure>${f?`<img data-tfid="${esc(f.id)}" alt="${FOZ[TFO.P]} em ${esc(dfmt(d))}">`:`<div class="tfph">Sem foto de ${FOZ[TFO.P].toLowerCase()}</div>`}<figcaption>${esc(tfCap(n,d))}</figcaption></figure>`).join('')}</div>`}
+  <div class="row"><button class="btn" data-f="tfpdf">Gerar PDF do antes e depois</button></div><div class="tfc">${[[TFO.A,fa],[TFO.B,fb]].map(([d,f])=>`<figure>${f?`<img data-tfid="${esc(f.id)}" alt="${FOZ[TFO.P]} em ${esc(dfmt(d))}">`:`<div class="tfph">Sem foto de ${FOZ[TFO.P].toLowerCase()}</div>`}<figcaption>${esc(tfCap(n,d))}</figcaption></figure>`).join('')}</div>`}
  h+='<h3>Todas as fotos</h3>'+D.slice().reverse().map(d=>`<div style="margin-bottom:14px"><b>${esc(tfCap(n,d))}</b><div class="tfg">${Object.keys(FOZ).map(k=>{const f=L.find(x=>x.d===d&&x.pose===k);return`<figure>${f?`<img data-tfid="${esc(f.id)}" alt="${FOZ[k]} em ${esc(dfmt(d))}">`:'<div class="tfph">Sem foto</div>'}<figcaption>${FOZ[k]}${f?` <button class="btn s" style="min-height:28px;padding:2px 8px;font-size:12px" data-f="tfd" data-id="${esc(f.id)}">Apagar</button>`:''}</figcaption></figure>`}).join('')}</div></div>`).join('');
  setTimeout(tfHyd,0);return'<p class="mu" style="margin-top:0">Fotos enviadas pelo aluno. O rosto é escondido no celular dele antes do envio. Só você e ele veem.</p>'+h}
+async function tfPdf(n){const say=t=>{const m=$('afm');if(m)m.textContent=t},J=window.jspdf&&window.jspdf.jsPDF;if(!J){say('A biblioteca de PDF não carregou. Recarregue a página.');return}
+ const L=TFO.L||[],A=TFO.A,B=TFO.B;if(!A||!B||A===B){say('Escolha duas datas diferentes em Antes e Depois.');return}
+ const ps=Object.keys(FOZ).filter(k=>L.some(x=>x.d===A&&x.pose===k)&&L.some(x=>x.d===B&&x.pose===k));if(!ps.length){say('Não há fotos da mesma posição nas duas datas.');return}
+ say('Gerando o PDF...');
+ try{const get=async id=>{let v=TFO.X[id];if(!v){const r=await sbF('fotos?k=eq.'+sbQ(TFO.k)+'&id=eq.'+sbQ(id)+'&select=img');v=r&&r[0]&&r[0].img;if(v)TFO.X[id]=v}return v},dim=u=>new Promise(r=>{const i=new Image();i.onload=()=>r([i.naturalWidth,i.naturalHeight]);i.onerror=()=>r([3,4]);i.src=u});
+  const bg=await limg(),doc=new J({unit:'mm',format:'a4'}),tx=(t,x,y,sz,b,col,al)=>{doc.setFont('helvetica',b?'bold':'normal');doc.setFontSize(sz);doc.setTextColor(...col);doc.text(pt(t),x,y,al?{align:al}:undefined)};let first=1,y=46;
+  const np=()=>{if(!first)doc.addPage();first=0;if(bg)doc.addImage(bg,'JPEG',0,0,210,297);y=46};
+  const a=tfNear(n,A),b=tfNear(n,B),f1=v=>String(Math.round(v*10)/10).replace('.',','),dias=Math.round((new Date(B)-new Date(A))/864e5);
+  np();tx('Evolução: antes e depois',15,y,20,1,CB);y+=8;tx(n,15,y,13,1,CK);y+=6;tx(dfmt(A)+'  a  '+dfmt(B)+'  ('+(dias>=60?Math.round(dias/30.4)+' meses':dias+' dias')+')',15,y,10,0,CG);y+=4;
+  doc.setDrawColor(...CY);doc.setLineWidth(.8);doc.line(15,y,45,y);y+=7;
+  const M=[['peso','Peso','kg',-1],['g','Gordura corporal','%',-1],['mg','Massa gorda','kg',-1],['mlg','Massa magra','kg',1],['pm_cin','Cintura','cm',-1],['pm_abd','Abdômen','cm',-1]].filter(([k])=>a&&b&&a.r[k]!=null&&b.r[k]!=null&&a.r[k]!==''&&b.r[k]!=='');
+  if(M.length){const cx=[15,80,115,150];doc.setFillColor(...CB);doc.roundedRect(15,y,180,7,1.5,1.5,'F');[['Medida',0],['Antes',1],['Depois',2],['Diferença',3]].forEach(([t,i])=>tx(t,cx[i]+3,y+4.9,9.5,1,CY));y+=11;
+   M.forEach(([k,t,u,g])=>{const va=+a.r[k],vb=+b.r[k],d=vb-va,good=d*g>0;tx(t,18,y,10,0,CK);const su=u==='%'?(k==='g'?' p.p.':'%'):' '+u,uu=u==='%'?'%':' '+u;tx(f1(va)+uu,cx[1]+3,y,10,0,CK);tx(f1(vb)+uu,cx[2]+3,y,10,0,CK);tx((d>0?'+':'')+f1(d)+su,cx[3]+3,y,10,1,Math.abs(d)<.05?CG:good?[46,140,80]:[196,60,60]);doc.setDrawColor(230,226,228);doc.setLineWidth(.2);doc.line(15,y+2.5,195,y+2.5);y+=7});
+   y+=2;tx('Medidas das avaliações físicas mais próximas de cada data.',15,y,8,0,CG);y+=7}
+  const W=82,H=W*4/3,G=16;
+  for(const k of ps){if(y+H+16>282)np();tx(FOZ[k],15,y,13,1,CB);y+=4;
+   for(const [i,d] of [[0,A],[1,B]]){const f=L.find(x=>x.d===d&&x.pose===k),u=f&&await get(f.id),x=15+i*(W+G);doc.setFillColor(242,240,241);doc.roundedRect(x,y,W,H,2,2,'F');
+    if(u){const[iw,ih]=await dim(u),sc=Math.min(W/iw,H/ih),w=iw*sc,h=ih*sc;doc.addImage(u,'JPEG',x+(W-w)/2,y+(H-h)/2,w,h)}
+    tx((i?'Depois · ':'Antes · ')+dfmt(d),x+W/2,y+H+5,9.5,1,CK,'center');const r=(i?b:a);if(r)tx([r.r.peso!=null?f1(r.r.peso)+' kg':'',r.r.g!=null?f1(r.r.g)+'% gordura':''].filter(Boolean).join(' · '),x+W/2,y+H+9.5,8.5,0,CG,'center')}
+   y+=H+16}
+  if(y>278)np();tx('Rosto desfocado para preservar a privacidade do aluno.',15,Math.max(y,278),7.5,0,CG);
+  await fsave('antes-e-depois-'+(n.replace(/[^A-Za-z0-9]+/g,'-').toLowerCase()||'aluno')+'.pdf',doc.output('blob'));say('PDF do antes e depois pronto.')}
+ catch(err){say(err&&err.code==='declined'?'Download cancelado.':'Não foi possível gerar o PDF.')}}
 document.addEventListener('change',e=>{const t=e.target;if(!t||(t.id!=='tfa'&&t.id!=='tfb'))return;if(t.id==='tfa')TFO.A=t.value;else TFO.B=t.value;afRender()});
 function afRender(){avFix();const n=FI,a=ld(),s=a[n];if(!s||s.del){afList();return}
  const pl=rd(PLK)[n],u=waUrl(n,s.tel),T=[['r','Resumo'],['t','Treino'],['f','Frequência'],['g','Progresso'],['a','Avaliações'],['n','Anamnese'],['d','Dieta'],['ck','Check-ins'],['fo','Fotos'],['p','Pagamentos'],['k','Acesso'],['c','Contrato']],kv=r=>{r=r.filter(x=>x[1]);return r.length?`<dl class="kv">${r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'<p class="mu">Nada cadastrado ainda. Use Editar cadastro.</p>'};
@@ -1322,6 +1345,7 @@ $('afc').onclick=e=>{const b=e.target.closest('button[data-f]');if(!b)return;con
  if(k==='back')afList();else if(k.startsWith('t_')){FT=k.slice(2);AVO=null;ANO=null;ANE=null;DTD=null;afRender()}
  else if(k.startsWith('dt')){dtAct(n,k,b);return}
  else if(k==='tfp'){TFO.P=b.dataset.v;afRender();return}
+ else if(k==='tfpdf'){tfPdf(n);return}
  else if(k==='tfd'){const id=b.dataset.id;if(!confirm('Apagar esta foto do aluno? Não dá para desfazer.'))return;sbF('fotos?k=eq.'+sbQ(TFO.k)+'&id=eq.'+sbQ(id),{method:'DELETE'}).then(()=>{TFO.L=TFO.L.filter(x=>x.id!==id);delete TFO.X[id];afRender()}).catch(()=>alert('Não foi possível apagar agora.'));return}
  else if(k==='pg'){pgSet(n,b.dataset.m,b.dataset.p!=='1');afRender()}else if(k==='pgall'){const hj=new Date();hj.setHours(0,0,0,0);pgDue(ld()[n]).filter(x=>!x.paid&&x.due<hj).forEach(x=>pgSet(n,x.ym,1));afRender()}
  else if(k==='avn')avGo(n,null);else if(k==='ave')avGo(n,b.dataset.id);else if(k==='avo'){AVO=b.dataset.id;afRender()}else if(k==='avb'){AVO=null;afRender()}
@@ -1695,7 +1719,7 @@ try{gate(!window.claude&&!SBS)}catch(e){}
 csInit();
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612011321';
+const BUILD='202612011341';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';
