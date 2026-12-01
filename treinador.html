@@ -101,7 +101,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 01/12 9h</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 01/12 9h15</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div class="tl" id="hT" role="group" aria-label="Pendências"></div>
@@ -1079,6 +1079,10 @@ function dtBuild(a){const c=dtCalc(a),L=DLAY[a.nref]||DLAY[5],sw=L.reduce((s,x)=
    if(m==='p'&&cap&&res.p>4){const L=['Clara de ovo pasteurizada','Whey Iso100','Peito de frango'].filter(x=>DFM[x]&&!ex.includes(x)&&x!==nm),l=L[0];if(l){const F2=DFM[l],q2=drq(F2,res.p/(F2[4]/F2[1])),z2=q2/F2[1];its.push({n:l,q:q2});res.c-=F2[3]*z2;res.p-=F2[4]*z2;res.f-=F2[5]*z2}}});return its};
  return L.map(([x,nm,h])=>{const w=DTW[x]/sw,t={c:c.C*w,p:c.P*w,f:c.F*w},n=cnt[x]++,op=[0,1].map(k=>{let tg={...t},its=[];for(let j=0;j<4;j++){its=bm(x,n,tg,k);const s=dtot(its);tg={c:tg.c+t.c-s.c,p:tg.p+t.p-s.p,f:tg.f+t.f-s.f}}return its});
   return{nm,h,a1:op[0],a2:op[1],cx:x==='m'?'Salada e legumes à vontade':'',sb:''}})}
+/* tabela de equivalência: trocas do mesmo grupo, na quantidade que dá o mesmo macro principal */
+const DEQ=[['c',DPOOL.cb.concat(DXT.cb)],['c',DPOOL.fr.concat(DXT.fr)],['c',DPOOL.cm.concat(DXT.cm)],['p',DPOOL.pm.concat(DXT.pm)],['p',DPOOL.pb.concat(DPOOL.ps,DXT.pb,DXT.ps)],['f',DPOOL.fb.concat(DPOOL.fs,DPOOL.fm,DXT.fb,DXT.fs,DXT.fm)]];
+function dtSubs(it,ex){const f=DFM[it.n];if(!f||!dnum(it.q))return[];const g=DEQ.find(x=>x[1].includes(it.n));if(!g)return[];const m=g[0],have=f[DIX[m]]*dnum(it.q)/f[1];if(have<=0)return[];
+ return[...new Set(g[1])].filter(n=>n!==it.n&&DFM[n]&&!(ex||[]).includes(n)&&!DJUNK.test(n)&&DFM[n][DIX[m]]>0&&(m!=='p'||dpd(n))).slice(0,5).map(n=>{const F=DFM[n];return dtFmt({n,q:drq(F,have/(F[DIX[m]]/F[1]))})})}
 const dtSel=(id,v,L)=>`<select id="${id}">${L.map(([k,t])=>`<option value="${k}"${String(v)===String(k)?' selected':''}>${t}</option>`).join('')}</select>`;
 const dtBar=(l,v,m,u)=>`<div style="min-width:120px;flex:1"><small class="mu">${l} <b>${Math.round(v)}</b> / ${Math.round(m)} ${u}</small><div style="height:6px;border-radius:3px;background:var(--bd,#ddd);overflow:hidden"><i style="display:block;height:100%;width:${m>0?Math.min(100,v/m*100):0}%;background:${v>m*1.08?'#c0392b':'var(--ac,#7a1038)'}"></i></div></div>`;
 function dtAutoCard(d){const a=d.cfg,c=dtCalc(a),F=(k,l,st)=>`<label>${l}<input id="dc_${k}" inputmode="decimal" value="${esc(String(a[k]).replace('.',','))}"${st?' step="'+st+'"':''}></label>`;
@@ -1109,9 +1113,9 @@ document.addEventListener('change',e=>{const t=e.target;if(!DTD||!t.closest||!t.
 const DTK='gt_dieta',DTM=[['Café da manhã','07:00'],['Lanche da manhã','10:00'],['Almoço','12:30'],['Lanche da tarde','16:00'],['Jantar','19:30'],['Ceia','22:00']],DTF=[['kc','Calorias (kcal)'],['pt','Proteína (g)'],['cb','Carboidrato (g)'],['gd','Gordura (g)'],['ag','Água (L)']];
 let DTD=null;
 const dtLines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
-function dtPay(n){const d=rd(DTK)[n];if(!d||d.x)return null;const ref=(d.ref||[]).map(r=>{const cx=dtLines(r.cx),st=Array.isArray(r.a1);return{nm:String(r.nm||'').trim()||'Refeição',h:String(r.h||'').trim(),it:st?(r.a1||[]).filter(x=>x&&x.n).map(dtFmt).concat(cx):dtLines(r.it),o2:st?((r.a2||[]).filter(x=>x&&x.n).length?(r.a2||[]).filter(x=>x&&x.n).map(dtFmt).concat(cx):[]):dtLines(r.o2),sb:dtLines(r.sb)}}).filter(r=>r.it.length).map(r=>{if(!r.o2.length)delete r.o2;return r});
+function dtPay(n){const d=rd(DTK)[n];if(!d||d.x)return null;const ex=(d.cfg&&d.cfg.ex)||[],mk=x=>{const t=dtFmt(x);if(d.nosub)return t;const s=dtSubs(x,ex);return s.length?{t,s}:t};const ref=(d.ref||[]).map(r=>{const cx=dtLines(r.cx),st=Array.isArray(r.a1);return{nm:String(r.nm||'').trim()||'Refeição',h:String(r.h||'').trim(),it:st?(r.a1||[]).filter(x=>x&&x.n).map(mk).concat(cx):dtLines(r.it),o2:st?((r.a2||[]).filter(x=>x&&x.n).length?(r.a2||[]).filter(x=>x&&x.n).map(mk).concat(cx):[]):dtLines(r.o2),sb:dtLines(r.sb)}}).filter(r=>r.it.length).map(r=>{if(!r.o2.length)delete r.o2;return r});
  const o={ref};DTF.forEach(([k])=>{const v=String(d[k]||'').trim();if(v)o[k]=v});if(String(d.ob||'').trim())o.ob=String(d.ob).trim().slice(0,3000);if(d.u)o.u=d.u;return ref.length||o.ob?o:null}
-function dtRead(){const d=DTD.d;DTF.forEach(([k])=>{const e=$('dt_'+k);if(e)d[k]=e.value});const o=$('dt_ob');if(o)d.ob=o.value;dtCfgRead(d);
+function dtRead(){const d=DTD.d;DTF.forEach(([k])=>{const e=$('dt_'+k);if(e)d[k]=e.value});const o=$('dt_ob');if(o)d.ob=o.value;const sb=$('dt_sub');if(sb)d.nosub=!sb.checked;dtCfgRead(d);
  d.ref=[...document.querySelectorAll('#aft .dtm')].map((el,i)=>{const g=k=>{const x=el.querySelector('[data-k="'+k+'"]');return x?x.value:''},old=d.ref[i]||{},r={nm:g('nm'),h:g('h'),sb:g('sb')};
   if(el.dataset.st){[1,2].forEach(o=>{r['a'+o]=[...el.querySelectorAll('.dti[data-o="'+o+'"]')].map(row=>({n:row.querySelector('.dfn').value.trim(),q:dnum(row.querySelector('.dfq').value)}))});r.cx=g('cx')}else{r.it=g('it');r.o2=g('o2')}return r})}
 function dtTab(n){if(!DTD||DTD.n!==n){const d=JSON.parse(JSON.stringify(rd(DTK)[n]||{}));if(!Array.isArray(d.ref)||!d.ref.length)d.ref=[];if(!d.cfg)d.cfg=dtDefaults(n);DTD={n,d}}
@@ -1133,6 +1137,7 @@ function dtTab(n){if(!DTD||DTD.n!==n){const d=JSON.parse(JSON.stringify(rd(DTK)[
   <div class="row" style="margin:6px 0 0"><button class="btn s" type="button" data-f="dtu" data-i="${i}"${i?'':' disabled'}>Subir</button><button class="btn s" type="button" data-f="dtd" data-i="${i}"${i<d.ref.length-1?'':' disabled'}>Descer</button><button class="btn s" type="button" data-f="dtr" data-i="${i}">Remover refeição</button></div></div>`}).join('')}
  <div class="row"><button class="btn s" type="button" data-f="dta">+ Refeição</button></div>
  <label>Orientações gerais (opcional)<textarea id="dt_ob" rows="4" placeholder="Beba água ao longo do dia. Evite frituras. Use pouco óleo no preparo.">${esc(d.ob||'')}</textarea></label>
+ <label class="ck" style="flex-direction:row;align-items:center;gap:8px;margin:8px 0"><input type="checkbox" id="dt_sub"${d.nosub?'':' checked'}> Mostrar ao aluno as trocas de cada alimento (tabela de equivalência)</label>
  <div class="row"><button class="btn" type="button" data-f="dts">Salvar plano alimentar</button>${saved?'<button class="btn s" type="button" data-f="dtx">Apagar plano</button>':''}</div>`}
 function dtAct(n,k,b){if(!DTD||DTD.n!==n)return;dtRead();const d=DTD.d,i=+b.dataset.i,o=b.dataset.o,a=d.cfg;
  if(k==='dta')d.ref.push(d.ref.some(r=>Array.isArray(r.a1))?{nm:'',h:'',a1:[],a2:[],cx:'',sb:''}:{nm:'',h:'',it:'',o2:'',sb:''});
