@@ -149,6 +149,8 @@ function pos(g){g=Math.max(1,Math.min(NS(),g));return{g,mi:Math.min(P.mesos.leng
 function autoSem(){const b=S.ini||P.ini;if(!b)return 1;const n=Math.floor((pd(tdy())-pd(b))/864e5/7)+1;return Math.max(1,Math.min(NS(),n))}
 const semAtual=()=>typeof P.lw==='number'?Math.max(1,Math.min(NS(),P.lw)):autoSem(),naoLib=()=>P.lw===0;
 const toast=(t)=>{const e=$('ts');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)};
+/* treinos já registrados que vieram da nuvem: o histórico aparece em qualquer celular */
+function hsMerge(){if(!P||!S||!Array.isArray(P.hs))return;const ids=new Set(S.ses.map(x=>x.id));let ch=0;P.hs.forEach(h=>{if(h&&h.id&&!ids.has(h.id)){S.ses.push(Object.assign({},h,{nv:1}));ids.add(h.id);ch=1}});if(ch){S.ses.sort((a,b)=>String(a.d).localeCompare(String(b.d))||(a.u||0)-(b.u||0));save()}}
 const sesOk=()=>S.ses.filter(x=>!x.x&&!(x.sr===0&&!x.man&&Array.isArray(x.ex)&&!x.ex.length));
 
 /* ---------- login ---------- */
@@ -188,7 +190,7 @@ async function tryLogin(us,pw,keep){const b=$('lb'),e=$('le');b.disabled=true;e.
   AUTH.n=0;await start(r.obj,str,keep?r.raw:null,user)}
  catch(err){AUTH.n++;b.disabled=false;const m=err&&err.message;e.textContent=m==='zip'?'Este navegador é antigo demais. Atualize o navegador.':m==='nouser'?'Usuário não encontrado. Confira com seu treinador.':m==='net'?'Não consegui carregar seu treino agora. Confira a internet e tente de novo.':'Senha incorreta. Confira e tente de novo.';const lp=$('lp');if(lp)lp.select()}}
 async function start(obj,str,raw,user){P=obj;LS.s('ga_blob',str);LS.d('ga_pend');if(raw)LS.s('ga_key',raw);else LS.d('ga_key');if(user)LS.s('ga_user',user);else LS.d('ga_user');LS.s('ga_hint',String(P.nome||'').split(/\s+/)[0]);
- S=Object.assign(newS(),js(LS.g(sk()),{}));S.ses=S.ses||[];S.cg=S.cg||{};if(S.tema)document.documentElement.dataset.theme=S.tema;save();V='treino';nav();draw();LR=Date.now()}
+ S=Object.assign(newS(),js(LS.g(sk()),{}));S.ses=S.ses||[];S.cg=S.cg||{};if(S.tema)document.documentElement.dataset.theme=S.tema;hsMerge();save();V='treino';nav();draw();LR=Date.now()}
 async function autoLogin(){const blob=LS.g('ga_blob'),raw=LS.g('ga_key'),pend=LS.g('ga_pend');
  if(pend||!blob||!raw){loginView();return}
  try{const r=await openBlob(blob,null,raw);await start(r.obj,blob,raw,fUS());refresh(true)}catch(e){LS.d('ga_key');loginView()}}
@@ -196,7 +198,7 @@ function logout(){if(TI)clearInterval(TI);['ga_key','ga_user','ga_blob','ga_pend
 let LR=0;
 async function refresh(force){const us=fUS(),raw=LS.g('ga_key');if(!us||!raw||!P||!S||S.act)return;if(!force&&Date.now()-LR<120000)return;LR=Date.now();
  try{const x=await viaFile(us,null,raw),nu=x.r.obj;if(nu.rev===P.rev&&!!nu.pend===!!P.pend){if(nu.tk&&nu.tk!==P.tk){P.tk=nu.tk;LS.s('ga_blob',x.str);autoEnv(500)}return}if(S.act)return;
-  const was=!!P.pend;P=nu;LS.s('ga_blob',x.str);LS.s('ga_hint',String(P.nome||'').split(/\s+/)[0]);if(V==='prog'&&P.pend)V='treino';nav();draw();toast(was&&!P.pend?'Seu treino chegou!':'Seu treino foi atualizado')}
+  const was=!!P.pend;P=nu;LS.s('ga_blob',x.str);LS.s('ga_hint',String(P.nome||'').split(/\s+/)[0]);hsMerge();if(V==='prog'&&P.pend)V='treino';nav();draw();toast(was&&!P.pend?'Seu treino chegou!':'Seu treino foi atualizado')}
  catch(e){if(e&&e.name==='OperationError')toast('Seu acesso mudou. Toque em Sair e entre com a nova senha.')}}
 
 /* ---------- navegação ---------- */

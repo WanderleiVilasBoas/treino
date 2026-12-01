@@ -101,7 +101,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 01/12 7h30</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 01/12 7h50</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div class="tl" id="hT" role="group" aria-label="Pendências"></div>
@@ -1331,7 +1331,7 @@ function acPayload(nome,o){const d=rd(PLK)[nome],al=ld()[nome];
  if(al&&typeof al.lib==='number'){pay.lw=al.lib;const g=al.lib,mi=g>0?Math.min(mesos.length-1,Math.floor((g-1)/4)):-1,w=g>0?(g-1)%4:-1;
   pay.mesos=mesos.map((m,j)=>j!==mi?{f:m.f,d:m.d,ri:['','','',''],ds:[]}:{...m,ri:m.ri.map((r,k)=>k===w?r:''),ds:m.ds.map(d=>({...d,it:d.it.map(x=>({...x,s:x.s.map((v,k)=>k===w?v:0)}))}))})}
  if(o.aval)pay.av=acAv(nome);
- if(o.cargas){const c=lgl()[nome];if(c&&Object.keys(c).length)pay.cg=c}
+ if(o.cargas){const c=lgl()[nome];if(c&&Object.keys(c).length)pay.cg=c;const hs=(rd('gt_freq')[nome]||[]).filter(x=>x&&x.id&&!x.x&&x.mi!=null&&x.di!=null).slice(-150).map(x=>{const o={};['id','d','mi','w','di','dur','sr','vl','ex','mg','u','man','rs'].forEach(k=>{if(x[k]!=null)o[k]=x[k]});return o});if(hs.length)pay.hs=hs}
  return acExtra(pay,nome,al)}
 async function acBuild(nome,pw,o){const pay=acPayload(nome,o),code=await acEnc(pay,pw),cfg=acCfg(),base=String(cfg.url||'').trim().replace(/#.*$/,'');return{pay,code,link:base?base+'#d='+code:''}}
 let ACN=null;
