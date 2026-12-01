@@ -101,7 +101,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 30/11 20h40</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 01/12 7h30</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div class="tl" id="hT" role="group" aria-label="Pendências"></div>
@@ -166,31 +166,24 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <div class="card" id="sbC" hidden><h2>Nuvem (Supabase)</h2>
 <p class="mu">Salva alunos, treinos e avaliações online, para usar em qualquer aparelho. Com a nuvem conectada, Publicar treinos manda direto para o app do aluno e o progresso dele chega sozinho aqui.</p>
 <div id="sbO"><div class="g"><label style="grid-column:1/-1">Project URL<input id="sbU" type="url" inputmode="url" placeholder="https://abcdefgh.supabase.co" autocomplete="off" spellcheck="false"></label><label style="grid-column:1/-1">Chave anon (public)<input id="sbK" autocomplete="off" spellcheck="false" autocapitalize="none"></label><label>E-mail<input id="sbE" type="email" autocomplete="username"></label><label>Senha<input id="sbP" type="password" autocomplete="current-password"></label></div><div class="row"><button class="btn" id="sbL" type="button">Entrar</button></div></div>
-<div id="sbI" hidden><p id="sbW" style="margin:0 0 8px"></p><div class="row"><button class="btn s" id="sbJ" type="button">Baixar treinos.json de configuração</button><button class="btn s" id="sbS" type="button">Sincronizar agora</button><button class="btn s" id="sbX" type="button">Sair</button></div><small class="mu">O treinos.json de configuração sobe uma vez só no GitHub, junto do app do aluno. Ele não tem dados de alunos, só o endereço da sua nuvem.</small></div>
+<div id="sbI" hidden><p id="sbW" style="margin:0 0 8px"></p><div class="row"><button class="btn s" id="sbS" type="button">Sincronizar agora</button><button class="btn s" id="sbX" type="button">Sair</button></div></div>
 <span id="sbM" class="mu" role="status" style="display:block;margin-top:6px"></span></div>
 <div class="card" id="meC"><h2>Seu perfil no app do aluno</h2><p class="mu" style="margin-top:0">Aparece no topo do app de todos os alunos.</p>
 <div style="display:flex;gap:14px;align-items:center;margin:8px 0"><button type="button" id="meFb" class="av" style="width:72px;height:72px;font-size:22px" aria-label="Trocar sua foto"></button><div style="flex:1"><label>Nome<input id="meN" autocomplete="name"></label><label>CREF<input id="meR" placeholder="MG-000000"></label></div></div>
 <input type="file" id="meF" accept="image/*" hidden><div class="row"><button class="btn" id="meS" type="button">Salvar perfil</button><button class="btn s" id="meT" type="button">Trocar foto</button></div><span id="meM" class="mu" role="status" style="display:block;margin-top:6px"></span></div>
 <div class="card" id="xaC0"><h2>App do aluno</h2>
-<p class="mu">O aluno abre o app no celular com usuário e senha e vê só o treino dele. Você monta e edita tudo aqui. Ao terminar, toque em Publicar treinos e suba o arquivo treinos.json no mesmo lugar do app-aluno.html. O aluno pode entrar mesmo sem treino: ele vê que o treino está em preparação.</p>
-<div class="card" style="background:var(--sf);margin:10px 0"><b>Publicar treinos</b><div id="xaPs" class="mu" style="margin:4px 0"></div><div class="row" style="margin-top:6px"><button class="btn" id="xaPb" type="button">Publicar treinos (baixar treinos.json)</button><span id="xaPm" class="mu" role="status"></span></div>
-<div id="xaFb" hidden style="margin-top:8px"><b>Plano B: copiar o conteúdo</b><br><small class="mu">Toque em Copiar. No GitHub, abra o repositório, clique em Add file, Create new file, digite o nome <b>treinos.json</b>, cole o conteúdo e clique em Commit changes. Se já existir um treinos.json, abra o arquivo, clique no lápis, apague tudo, cole e salve.</small><textarea id="xaFt" rows="4" readonly aria-label="Conteúdo do treinos.json" style="margin-top:6px"></textarea><div class="row"><button class="btn s" id="xaFc" type="button">Copiar conteúdo</button></div></div></div>
-<div class="g"><label style="grid-column:1/-1">Endereço da página do aluno (onde você hospedou o arquivo app-aluno.html)<input id="xaU" type="url" inputmode="url" placeholder="https://seusite.com/app-aluno.html" autocomplete="off"></label><label>Seu WhatsApp (o aluno envia o progresso para ele)<input id="xaT" type="tel" inputmode="tel" autocomplete="off"></label></div>
+<p class="mu">O aluno entra no app pelo celular com usuário e senha e vê só o treino, as avaliações e a dieta dele. Tudo fica na nuvem: quando você salva um treino, uma avaliação ou uma dieta, o app publica sozinho, e o que o aluno registra (cargas, treinos feitos, anamnese) chega aqui quando você abre o app. O aluno pode entrar mesmo sem treino: ele vê que o treino está em preparação.</p>
+<div class="card" style="background:var(--sf);margin:10px 0"><b>Publicar treinos</b><div id="xaPs" class="mu" style="margin:4px 0"></div><div class="row" style="margin-top:6px"><button class="btn" id="xaPb" type="button">Publicar treinos para os alunos</button><span id="xaPm" class="mu" role="status"></span></div><small class="mu">A publicação é automática. Use este botão só se algum aluno não estiver vendo uma mudança.</small>
+<div id="xaFb" hidden><textarea id="xaFt" hidden aria-hidden="true"></textarea></div></div>
+<div class="g"><label style="grid-column:1/-1">Endereço do app do aluno (vai na mensagem de acesso)<input id="xaU" type="url" inputmode="url" placeholder="https://wanderleivilasboas.github.io/treino/" autocomplete="off"></label><label>Seu WhatsApp (o aluno usa para falar com você)<input id="xaT" type="tel" inputmode="tel" autocomplete="off"></label></div>
 <div class="row"><button class="btn s" id="xaCs" type="button">Salvar configuração</button><span id="xaCm" class="mu" role="status"></span></div>
 <div id="xaP" hidden><hr><h3 id="xaN"></h3>
 <div class="g"><label>Usuário<input id="xaUs" autocomplete="off" autocapitalize="none" spellcheck="false"></label><label>Senha<input id="xaS" autocomplete="off" autocapitalize="none" spellcheck="false"></label></div>
 <div class="row"><button class="btn s" id="xaG" type="button">Gerar nova senha</button><a class="btn a" id="xaW1" target="_blank" rel="noopener noreferrer" hidden>WhatsApp: enviar acesso</a><button class="btn s" id="xaCp" type="button">Copiar mensagem</button><span id="xaSt" class="mu" role="status"></span></div>
 <small class="mu">Se você trocar a senha ou o usuário, publique de novo e avise o aluno.</small>
 <span id="xaM" class="mu" role="status" style="display:block;margin-top:6px"></span>
-<details class="dt"><summary>Link direto, sem arquivo (opcional)</summary>
-<div class="row"><label class="ck" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="xaA" checked> Incluir avaliações físicas</label><label class="ck" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="xaB" checked> Incluir cargas já registradas</label></div>
-<div class="row"><button class="btn s" id="xaL" type="button">Gerar link do aluno</button></div>
-<div id="xaR"></div></details></div>
-<hr><h3>Receber o progresso do aluno</h3>
-<p class="mu"><small>O aluno envia uma mensagem com um código que começa com GP1. Cole a mensagem inteira abaixo: as cargas entram no histórico e na evolução, e os dias treinados contam na lista de alunos.</small></p>
-<textarea id="xaI" rows="3" aria-label="Código de progresso do aluno" placeholder="Cole aqui a mensagem do aluno"></textarea>
-<div class="row"><button class="btn" id="xaIb" type="button">Importar progresso</button><span id="xaIm" class="mu" role="status"></span></div>
-<details class="dt"><summary>Como funciona e como hospedar</summary><small class="mu"><p>1. Hospede o arquivo <b>app-aluno.html</b> em um endereço https (GitHub Pages, Netlify, seu site) e cole o endereço acima.</p><p>2. Cada aluno recebe um <b>usuário e uma senha</b>, criados sozinhos no cadastro ou ao tocar em App do aluno. O aluno pode entrar mesmo sem treino: ele vê que o treino está em preparação.</p><p>3. Monte e edite os treinos aqui (botão Ver/editar treino ou Montar treino). Quando terminar, toque em <b>Publicar treinos</b>. O app baixa o arquivo <b>treinos.json</b> com todos os alunos. Suba esse arquivo na mesma pasta do app-aluno.html, substituindo o antigo (no GitHub: Add file, Upload files). Em cerca de um minuto o aluno vê o treino novo ao abrir o app, sem link novo e sem fazer nada.</p><p>4. O aluno toca em Enviar progresso e você cola a mensagem aqui.</p><p>Por que não é 100% automático: este app roda isolado e não tem acesso à internet, então não consegue enviar o arquivo sozinho. O passo de subir o treinos.json é manual, mas é um arquivo só para todos os alunos. O arquivo é criptografado: cada treino só abre com a senha do próprio aluno. Use senhas geradas pelo app, que são mais fortes.</p><p>Link direto (opcional): em cada aluno, a opção Link direto gera um link com o treino dentro, que funciona sem o arquivo treinos.json.</p></small></details></div>
+<div id="xaR" hidden></div></div>
+<span id="xaIm" class="mu" role="status" style="display:block;margin-top:6px"></span></div>
 <div class="card" id="ctC"><h2>Modelo do contrato</h2>
 <p class="mu">O PDF de cada aluno sai deste texto, com os campos entre chaves preenchidos pelo cadastro. Você pode editar qualquer cláusula.</p>
 <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="ctb" checked> Usar papel timbrado no PDF</label>
@@ -199,7 +192,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <div class="row" style="margin-top:8px"><button class="btn" id="cts" type="button">Salvar modelo</button><button class="btn s" id="ctr" type="button">Restaurar modelo original</button><span id="ctm" class="mu" role="status"></span></div>
 <small class="mu"><b>Marcação:</b> # título, ## cláusula, ### subtítulo, **negrito**, linha em branco separa parágrafos, @sig RÓTULO | legenda desenha uma linha de assinatura, @if resp ... @end mostra o trecho só quando há responsável legal.<br><b>Campos:</b> {{nome}} {{nasc}} {{nac}} {{ec}} {{cpf}} {{rg}} {{end}} {{tel}} {{email}} {{rn}} {{rc}} {{rp}} {{rt}} {{freq}} {{dias_horarios}} {{inicio}} {{fim}} {{valor}} {{valor_ext}} {{venc}} {{pl_m}} {{pl_t}} {{pl_s}} {{pl_a}} {{valor_plano}} {{emn}} {{emp}} {{emt}} {{emh}} {{img_sim}} {{img_nao}} {{data_ass}}</small></details></div>
 <div class="card" id="bkC"><h2>Segurança dos dados</h2>
-<p class="mu">Seus alunos ficam neste navegador e, no app publicado, também na sua conta do Claude. A barra no topo da página mostra se o salvamento na nuvem está funcionando. Baixe um backup de vez em quando.</p>
+<p class="mu">Seus alunos ficam na nuvem e também neste navegador. A barra no topo da página mostra se o salvamento na nuvem está funcionando. Baixe um backup de vez em quando.</p>
 <div class="row"><button class="btn" id="bkD" type="button">Baixar backup</button><button class="btn s" id="bkR" type="button">Restaurar de um arquivo</button><input type="file" id="bkF" accept=".json,application/json" hidden><span id="bkM" class="mu" role="status"></span></div>
 <details class="dt"><summary>Alunos excluídos <span id="trc" class="mu"></span></summary><div id="trl"></div></details>
 <details class="dt" id="snd"><summary>Voltar para um dia anterior</summary><div id="snl"></div><small class="mu">Restaura alunos, treinos, avaliações e acessos como estavam ao abrir o app naquele dia. Guarda os últimos 7 dias, só com a nuvem conectada.</small></details></div>
@@ -746,7 +739,7 @@ async function sbPull(){if(!SBS||SBPB)return;SBPB=1;try{const L=await sbF('prog?
  catch(e){}SBPB=0}
 function sbUi(){const on=!window.claude;$('sbC').hidden=!on;$('sbN').hidden=!on;if(!on)return;$('sbO').hidden=!!SBS;$('sbI').hidden=!SBS;
  if(SBS)$('sbW').textContent='Conectado como '+(SBS.email||'você')+'.';else{const c=sbCfg();if(c){if(c.url&&!$('sbU').value)$('sbU').value=c.url;if(c.key&&!$('sbK').value)$('sbK').value=c.key;if(c.email&&!$('sbE').value)$('sbE').value=c.email}}
- $('xaPb').textContent=SBS?'Publicar treinos online':'Publicar treinos (baixar treinos.json)'}
+ $('xaPb').textContent='Publicar treinos para os alunos'}
 function gate(on){const g=$('gate');if(window.claude){g.hidden=true;return}g.hidden=!on;document.body.style.overflow=on?'hidden':'';if(on){const c=sbCfg();if(c&&c.email&&!$('gtE').value)$('gtE').value=c.email;setTimeout(()=>{try{($('gtE').value?$('gtP'):$('gtE')).focus()}catch(e){}},50)}}
 $('gtf').onsubmit=async e=>{e.preventDefault();const m=$('gtM'),em=$('gtE').value.trim(),pw=$('gtP').value;if(!em||!pw){m.textContent='Informe o e-mail e a senha.';return}
  m.textContent='Entrando...';$('gtB').disabled=true;
@@ -762,7 +755,7 @@ $('sbL').onclick=async()=>{const m=$('sbM'),url=$('sbU').value.trim().replace(/\
  $('sbL').disabled=false};
 $('sbX').onclick=async()=>{try{await csFlush()}catch(e){}sbOut();$('gtM').textContent='Você saiu.'};
 $('sbS').onclick=async()=>{const m=$('sbM');if(!SBS)return;m.textContent='Sincronizando...';Object.keys(CSR).forEach(k=>delete CSR[k]);await csInit();await sbPull();m.textContent='Sincronizado às '+hhmm(Date.now())+'.'};
-$('sbJ').onclick=async()=>{if(!SBS)return;try{await fsave('treinos.json',new Blob([JSON.stringify({v:3,t:Date.now(),sb:{url:SBS.url,key:SBS.key},a:[]})],{type:'application/json'}));$('sbM').textContent='Arquivo baixado. Suba no GitHub no lugar do treinos.json antigo (uma vez só).'}catch(e){$('sbM').textContent='Não foi possível baixar o arquivo.'}};
+if($('sbJ'))$('sbJ').onclick=async()=>{if(!SBS)return;try{await fsave('treinos.json',new Blob([JSON.stringify({v:3,t:Date.now(),sb:{url:SBS.url,key:SBS.key},a:[]})],{type:'application/json'}));$('sbM').textContent='Arquivo baixado. Suba no GitHub no lugar do treinos.json antigo (uma vez só).'}catch(e){$('sbM').textContent='Não foi possível baixar o arquivo.'}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SBS&&CSc&&!CSbusy&&Date.now()-(CSlast||0)>60000){Object.keys(CSR).forEach(k=>delete CSR[k]);csInit()}});
 setInterval(()=>{if(SBS&&CSc&&document.visibilityState==='visible')sbPull()},120000);
 const isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
@@ -1346,7 +1339,7 @@ function acOpen(n){ACN=n;const cfg=acCfg(),c=acEnsure(n);$('xaU').value=cfg.url|
 $('xaG').onclick=()=>{$('xaS').value=acRand();acCred()};
 $('xaCs').onclick=()=>{const u=$('xaU').value.trim(),t=$('xaT').value.trim(),m=$('xaCm');if(u&&!/^https:\/\/[^\s]+$/i.test(u)){m.textContent='O endereço precisa começar com https://';return}if(t&&!waNum(t)){m.textContent='WhatsApp inválido. Use DDD e número.';return}
  try{const c=acCfg();c.url=u;c.tel=waNum(t);c.u=Date.now();ST.setItem('gt_acesso',JSON.stringify(c));m.textContent='Configuração salva.'}catch(e){m.textContent='Não foi possível salvar.'}};
-$('xaL').onclick=async()=>{const m=$('xaM'),n=ACN,pw=$('xaS').value;if(!n){m.textContent='Escolha um aluno na lista.';return}
+if($('xaL'))$('xaL').onclick=async()=>{const m=$('xaM'),n=ACN,pw=$('xaS').value;if(!n){m.textContent='Escolha um aluno na lista.';return}
  if(acNorm(pw).length<6){m.textContent='A senha precisa ter ao menos 6 caracteres. Use Gerar senha.';return}
  if(!acCfg().url&&!$('xaU').value.trim()){m.textContent='Informe o endereço da página do aluno e salve a configuração.';return}
  if($('xaU').value.trim()!==acCfg().url)$('xaCs').click();
@@ -1370,7 +1363,7 @@ async function acImport(txt){const m=String(txt||'').match(/GP1\.[A-Za-z0-9_-]{2
  if(o.an&&o.an.id&&o.an.a&&typeof o.an.a==='object'){const A=rd('gt_anam');A[nome]=A[nome]||[];const y=A[nome].find(z=>z.id===o.an.id),cl={};for(const k in o.an.a)if(typeof o.an.a[k]==='string'&&o.an.a[k].trim())cl[k]=o.an.a[k].slice(0,1000);
   if(!y){A[nome].push({id:o.an.id,d:o.an.d||tdy(),a:cl,u:o.an.u||Date.now(),al:1});an=1}else if((o.an.u||0)>(y.u||0)){Object.assign(y,{d:o.an.d||y.d,a:cl,u:o.an.u});an=1}if(an)ST.setItem('gt_anam',JSON.stringify(A))}
  return{nome,nc,ns,ft,an}}
-$('xaIb').onclick=async()=>{const m=$('xaIm');m.textContent='Importando...';try{const r=await acImport($('xaI').value);m.textContent=r.nome+': '+r.ns+' treino'+(r.ns===1?'':'s')+' novo'+(r.ns===1?'':'s')+' e '+r.nc+' exercício'+(r.nc===1?'':'s')+' com cargas atualizadas.';$('xaI').value='';alList();if(typeof walUpd==='function')walUpd()}catch(e){m.textContent=e.message||'Não foi possível importar.'}};
+if($('xaIb'))$('xaIb').onclick=async()=>{const m=$('xaIm');m.textContent='Importando...';try{const r=await acImport($('xaI').value);m.textContent=r.nome+': '+r.ns+' treino'+(r.ns===1?'':'s')+' novo'+(r.ns===1?'':'s')+' e '+r.nc+' exercício'+(r.nc===1?'':'s')+' com cargas atualizadas.';$('xaI').value='';alList();if(typeof walUpd==='function')walUpd()}catch(e){m.textContent=e.message||'Não foi possível importar.'}};
 function fqTxt(n){const L=(rd('gt_freq')[n]||[]).filter(x=>!x.x);if(!L.length)return'';const u=L.map(x=>x.d).sort().pop(),ds=L.filter(x=>x.d>=ymd(new Date(Date.now()-27*864e5))).length;return'Treinos no app: '+L.length+' ('+ds+' nos últimos 28 dias, último em '+dfmt(u)+')'}
 
 /* ---- acesso sem treino, publicação de todos os alunos ---- */
@@ -1418,7 +1411,7 @@ function acMark(){if(!ACX)return;const c=acCfg();c.pub=c.pub||{};c.pub.h=ACX.h;c
 /* publica sozinho ao abrir/sincronizar se algum treino, avaliação ou carga mudou desde a última publicação */
 async function acSyncPub(){try{if(!SBS||acSyncPub.on)return;const L=acList();if(!L.length)return;const c=acCfg(),H=(c.pub&&c.pub.h)||{};
  const ch=L.some(n=>{const p=acPayload(n,{aval:true,cargas:true}),q={...p};delete q.rev;return H[n]!==h53(JSON.stringify(q))});if(!ch)return;acSyncPub.on=1;await acPublish()}catch(e){}finally{acSyncPub.on=0}}
-async function acPublish(){const say=t=>{$('xaPm').textContent=t;$('msg').textContent=t},L=acList(),fb=$('xaFb');fb.hidden=true;ACB='';ACX=null;
+async function acPublish(){const say=t=>{$('xaPm').textContent=t;$('msg').textContent=t},L=acList(),fb=$('xaFb');fb.hidden=true;if(!SBS){say('Entre na nuvem (aba Nuvem) para publicar os treinos.');return}ACB='';ACX=null;
  if(!L.length){say('Nenhum aluno com acesso ao app. Dê acesso no cadastro do aluno.');return}
  say('Preparando...');$('xaPb').disabled=true;let nT=0,nP=0;
  try{const cr={};L.forEach(n=>{cr[n]=acEnsure(n)});const c=acCfg(),H={...((c.pub&&c.pub.h)||{})},R={...((c.pub&&c.pub.r)||{})},ent=[];
@@ -1436,7 +1429,7 @@ async function acPublish(){const say=t=>{$('xaPm').textContent=t;$('msg').textCo
  catch(e){const d=e&&e.code==='declined';say(d?'Download cancelado.':'O download não funcionou ('+(e&&(e.code||e.message)||'erro')+'). Use o plano B abaixo.');if(!d){fb.hidden=false;$('xaFt').value=ACB}}
  $('xaPb').disabled=false}
 $('xaPb').onclick=acPublish;
-$('xaFc').onclick=async()=>{const t=$('xaFt');try{await navigator.clipboard.writeText(ACB)}catch(e){t.focus();t.select();try{document.execCommand('copy')}catch(x){$('xaPm').textContent='Não consegui copiar. Selecione o texto da caixa e copie manualmente.';return}}acMark();$('xaPm').textContent='Conteúdo copiado. Cole em um arquivo treinos.json no GitHub.'};
+if($('xaFc'))$('xaFc').onclick=async()=>{const t=$('xaFt');try{await navigator.clipboard.writeText(ACB)}catch(e){t.focus();t.select();try{document.execCommand('copy')}catch(x){$('xaPm').textContent='Não consegui copiar. Selecione o texto da caixa e copie manualmente.';return}}acMark();$('xaPm').textContent='Conteúdo copiado. Cole em um arquivo treinos.json no GitHub.'};
 function alPlan(n){const p=ld()[n];if(!p)return;setProf(p);rf();$('sv').value=n;tab('T');walUpd();avH();
  if(rd(PLK)[n]){$('bo').onclick()}else{$('msg').textContent=n+' ainda não tem treino. Confira o perfil, clique em Gerar plano e depois em Salvar plano.';$('in').scrollIntoView()}}
 
