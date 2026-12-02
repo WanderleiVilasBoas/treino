@@ -103,6 +103,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .lgt h3{margin:14px 0 4px;font-size:15px}.lgt p{margin:0 0 8px}.lgt ul{padding-left:20px;margin:0 0 8px}.lgt li{margin:2px 0}
 .fgr,.fcmp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.fcmp{grid-template-columns:1fr 1fr}.fgr figure,.fcmp figure{margin:0;min-width:0}.fgr img,.fcmp img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:var(--bd,#ddd);display:block}.fcmp img{aspect-ratio:auto;max-height:70vh;object-fit:contain}.fth{padding:0;border:0;background:none;width:100%;display:block;min-height:0}.fgr figcaption,.fcmp figcaption{font-size:12px;margin-top:4px;display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}.fdl{font-size:12px;padding:2px 8px;min-height:28px;background:none;border:1px solid var(--bd,#ccc);color:inherit}.fph{aspect-ratio:3/4;border:1px dashed var(--bd,#ccc);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:6px;color:var(--mu,#888)}
 .fbok{display:inline-flex;align-items:center;gap:6px;color:#1f8a4c;font-weight:600;font-size:14px;animation:fbin .25s ease-out}.fbok svg{width:22px;height:22px;flex:none}.fbok circle{fill:#1f8a4c}.fbok path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.fbno{color:#c43c3c;font-size:13px}@keyframes fbin{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.fbok{animation:none}}
+.mgb{width:100%;background:none;border:0;padding:4px 6px;margin:2px -6px;border-radius:8px;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer;min-height:0}.mgb.on{background:rgba(255,215,47,.16);box-shadow:inset 0 0 0 1px #ffd72f}.mgh{display:block;margin-top:6px;opacity:.75;font-size:11px}.mgd{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.08);animation:fbin .2s ease-out}.mgd p{margin:4px 0 0;font-size:13px;opacity:.85}.mgd ul{list-style:none;margin:6px 0 0;padding:0}.mgd li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px}.mgd li:first-child{border-top:0}.mgd small{white-space:nowrap;opacity:.8}
 </style>
 </head>
 <body>
@@ -372,12 +373,20 @@ let BDN=0;
 function bodySvg(mg,o){o=o||{};const id='bd'+(++BDN),mx=Math.max(1,...Object.values(mg||{})),hi=o.hi||'#ffd72f',tx=o.tx||'#e6d3da',sk=o.sil||'rgba(255,255,255,.07)',mu=o.base||'rgba(255,255,255,.17)',ln=o.st||'rgba(255,255,255,.22)';
  const mir=(p,cx)=>`<path d="${p}"/><path d="${p}" transform="translate(${2*cx} 0) scale(-1 1)"/>`;
  const fig=cx=>{const dx=cx-50;return`<g transform="translate(${dx} 0)" fill="${sk}" stroke="${ln}" stroke-width=".6"><ellipse cx="50" cy="13.5" rx="8.2" ry="10"/>${mir(SILP,50)}</g>`},SILP=BDS.SIL;
- const mus=BDS.L.map(([s,m,p])=>{const n=(mg||{})[m]||0,cx=s==='f'?50:150,f=n?hi:mu,op=n?(.5+.5*n/mx).toFixed(2):1;return`<g fill="${f}" fill-opacity="${op}" stroke="${ln}" stroke-width=".5"${n?` filter="url(#${id}g)"`:''}>${mir(p,cx)}</g>`}).join('');
+ const mus=BDS.L.map(([s,m,p])=>{const n=(mg||{})[m]||0,cx=s==='f'?50:150,f=n?hi:mu,op=n?(.5+.5*n/mx).toFixed(2):1,sel=o.tap&&m&&o.sel===m,tp=o.tap&&m?` data-mg="${esc(m)}" role="button" tabindex="-1" aria-label="${esc(m)}" style="cursor:pointer"`:'';return`<g fill="${f}" fill-opacity="${op}" stroke="${sel?'#fff':ln}" stroke-width="${sel?1.4:.5}"${n?` filter="url(#${id}g)"`:''}${tp}>${mir(p,cx)}</g>`}).join('');
  const L=Object.keys(mg||{}).filter(k=>mg[k]);
  return`<svg viewBox="10 0 180 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L.length?'Músculos trabalhados: '+esc(L.join(', ')):'Desenho do corpo'}"><defs><radialGradient id="${id}s" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient><filter id="${id}g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
  ${fig(50)}${fig(150)}${mus}<g fill="url(#${id}s)" pointer-events="none"><ellipse cx="50" cy="13.5" rx="8.2" ry="10"/>${mir(SILP,50)}<g transform="translate(100 0)"><ellipse cx="50" cy="13.5" rx="8.2" ry="10"/>${mir(SILP,50)}</g></g>
  <text x="50" y="198" text-anchor="middle" font-size="8.5" fill="${tx}" font-family="system-ui,sans-serif">Frente</text><text x="150" y="198" text-anchor="middle" font-size="8.5" fill="${tx}" font-family="system-ui,sans-serif">Costas</text></svg>`}
-const mgBars=mg=>{const L=MGO.filter(k=>mg&&mg[k]).concat(Object.keys(mg||{}).filter(k=>!MGO.includes(k)&&mg[k])),mx=Math.max(1,...L.map(k=>mg[k]));return L.map(k=>`<div class="mgr"><span>${esc(k)}</span><span>${mg[k]}</span><i aria-hidden="true"><b style="width:${Math.round(mg[k]/mx*100)}%"></b></i></div>`).join('')};
+const mgBars=(mg,tap)=>{const L=MGO.filter(k=>mg&&mg[k]).concat(Object.keys(mg||{}).filter(k=>!MGO.includes(k)&&mg[k])),mx=Math.max(1,...L.map(k=>mg[k]));return L.map(k=>tap?`<button type="button" class="mgr mgb${MGS===k?' on':''}" data-mg="${esc(k)}" aria-pressed="${MGS===k}" aria-controls="mgd"><span>${esc(k)}</span><span>${mg[k]}</span><i aria-hidden="true"><b style="width:${Math.round(mg[k]/mx*100)}%"></b></i></button>`:`<div class="mgr"><span>${esc(k)}</span><span>${mg[k]}</span><i aria-hidden="true"><b style="width:${Math.round(mg[k]/mx*100)}%"></b></i></div>`).join('')};
+/* tocar no músculo: mostra os exercícios do treino que trabalharam aquele grupo */
+let MGS='',MGL='';
+function mgDet(){const r=S.act&&S.act.res;if(!r||!MGS)return'';const ex=(r.ex||[]).filter(e=>e[3]===MGS),n=(r.mg||{})[MGS]||0,old=(r.ex||[]).length&&!(r.ex||[]).some(e=>e.length>3);
+ if(!n)return`<div class="mgd"><b>${esc(MGS)}</b><p>Nenhuma série para ${esc(MGS.toLowerCase())} neste treino.</p></div>`;
+ return`<div class="mgd"><b>${esc(MGS)} · ${n} série${n===1?'':'s'}</b>${ex.length?`<ul>${ex.map(e=>`<li><span>${esc(e[0])}</span><small>${e[1]} série${e[1]===1?'':'s'}${e[2]?' · '+kgF(e[2]):''}</small></li>`).join('')}</ul>`:old?'<p>Os exercícios por músculo aparecem a partir dos próximos treinos.</p>':''}</div>`}
+function mgSel(m){MGS=MGS===m?'':m;const r=S.act&&S.act.res;const w=$('mgw');if(!w||!r)return;w.innerHTML=mgWrap(r.mg||{})}
+const mgWrap=mg=>`<div class="mus">${bodySvg(mg,{tap:1,sel:MGS})}<div><small>Séries por grupo muscular</small>${mgBars(mg,1)}<small class="mgh">Toque em um músculo para ver os exercícios.</small></div></div><div id="mgd" aria-live="polite">${mgDet()}</div>`;
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-mg]');if(g&&$('mgw')&&$('mgw').contains(g)){e.stopPropagation();mgSel(g.dataset.mg)}},true);
 const serTot=()=>{const A=S.act;return P.mesos[A.mi].ds[A.di].it.reduce((a,it)=>a+it.s[A.w-1],0)};
 function vSessao(){const A=S.act,me=P.mesos[A.mi],d=me.ds[A.di],g=A.mi*4+A.w,C=CG(),tot=serTot(),dn=Object.keys(A.dn).length;
  return`<div class="top"><div class="tt"><small class="mu">Dia ${A.di+1} · Semana ${g}</small><br><b>${esc(d.nm)}</b></div><div class="tst"><div><small>Duração</small><b id="tm">00:00</b></div><div><small>Volume</small><b id="vl">${kgF(volAct())}</b></div><div><small>Séries</small><b id="sp">${dn}/${tot}</b></div></div><div id="rt" role="timer" aria-label="Descanso"></div></div>
@@ -415,7 +424,7 @@ function ckSet(i,k,btn){const A=S.act,it=P.mesos[A.mi].ds[A.di].it[i],id=i+'|'+k
  if(it.d){rtUnlock();const sc=restSec(it.d);RT={end:Date.now()+sc*1000,tot:sc*1000};const r=$('rt');if(r)r.innerHTML='';rtArm()}}
 function fimSessao(){const A=S.act,me=P.mesos[A.mi],d=me.ds[A.di],C=CG();let sets=0,vol=0;const prs=[],exs=[],mg={};
  d.it.forEach((it,ii)=>{const key=exKey(it),rows=C[key]||[],N=Math.max(it.s[A.w-1]||0,rows.length);let best=0,ns=0,ev=0;for(let k=0;k<N;k++){if(!A.dn[ii+'|'+k])continue;const r=rows[k];sets++;ns++;const kg=nf(r&&r[0]),rp=nf(r&&r[1]);if(kg>0&&rp>0){vol+=kg*rp;ev+=kg*rp}best=Math.max(best,e1(r&&r[0],r&&r[1]))}
-  if(ns){exs.push([it.n,ns,Math.round(ev)]);if(it.m)mg[it.m]=(mg[it.m]||0)+ns}
+  if(ns){exs.push([it.n,ns,Math.round(ev),it.m||'']);if(it.m)mg[it.m]=(mg[it.m]||0)+ns}
   if(best>0){let old=0;for(const k in C){const[a,b,...r]=k.split('|');if(r.join('|')!==it.n||k===key)continue;(C[k]||[]).forEach(x=>{old=Math.max(old,e1(x&&x[0],x&&x[1]))})}if(old>0&&best>old*1.005)prs.push(it.n)}if(A.pr&&!prs.includes(it.n)&&Object.keys(A.pr).some(z=>+z.split('|')[0]===ii))prs.push(it.n)});
  if(!sets&&!confirm('Você não marcou nenhuma série. Registrar o treino mesmo assim?'))return;
  const id=tdy()+'|'+A.di+'|'+A.t0,ses={id,d:tdy(),mi:A.mi,w:A.w,di:A.di,dur:Math.max(1,Math.round((Date.now()-A.t0)/60000)),sr:sets,vl:Math.round(vol),ex:exs,mg,u:Date.now()};
@@ -436,13 +445,13 @@ async function fimImg(){const r=S.act&&S.act.res;if(!r)return;const ex=r.ex||[],
  try{const f=new File([blob],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Imagem salva')}
 function fbOf(){const x=S.act&&S.act.res&&S.ses.find(z=>z.id===S.act.res.sid);return(x&&x.fb)||{}}
-function vFim(){const r=S.act.res,novos=sesOk().filter(x=>x.u>(S.sent||0)).length,ex=r.ex||[],mg=r.mg||{},cm=cmpFrase(r.vol,r.sid),tr=P.tr||{};
+function vFim(){if(S.act.res&&S.act.res.sid!==MGL){MGS='';MGL=S.act.res.sid}const r=S.act.res,novos=sesOk().filter(x=>x.u>(S.sent||0)).length,ex=r.ex||[],mg=r.mg||{},cm=cmpFrase(r.vol,r.sid),tr=P.tr||{};
  return`<div class="card fimc"><div class="cf" aria-hidden="true">🎉</div><h1>Bom trabalho!</h1>${r.n?`<p class="mu" style="margin:4px 0 0">Esse é o seu ${r.n}º treino no app</p>`:''}
  <div class="shc"><small>${r.di!=null?'Dia '+(r.di+1)+' · ':''}${esc(dfmt(tdy()))}</small><h2>${esc(r.nm)}</h2>
  ${r.vol?`<small>Você levantou um total de</small><div class="big">${kgF(r.vol)}</div>${cm?`<p class="cmp">${esc(cm)}</p>`:''}`:''}
  <div class="k4"><div><b>${r.dur} min</b><span>Duração</span></div><div><b>${r.vol?kgF(r.vol):'-'}</b><span>Volume</span></div><div><b>${ex.length||'-'}</b><span>Exercício${ex.length===1?'':'s'}</span></div><div><b>${r.sets}</b><span>Séries</span></div></div>
  ${ex.length?`<ul class="exl">${ex.map(x=>`<li><b>${x[1]}x</b> ${esc(x[0])}</li>`).join('')}</ul>`:''}
- ${Object.keys(mg).length?`<div class="mus">${bodySvg(mg)}<div><small>Séries por grupo muscular</small>${mgBars(mg)}</div></div>`:''}
+ ${Object.keys(mg).length?`<div id="mgw">${mgWrap(mg)}</div>`:''}
  <div class="shf"><span>${esc(tr.n||'')}</span><span>${tr.cref?'CREF '+esc(String(tr.cref).replace(/^CREF\s*/i,'')):''}</span></div></div>
  ${r.dur>=90?`<div class="card" style="text-align:left;margin:0 0 10px"><label for="fdur"><b>Esqueceu de finalizar na hora?</b> Corrija a duração (minutos)</label><input id="fdur" type="number" inputmode="numeric" min="1" max="300" value="${r.dur}" style="max-width:120px;margin-top:6px"></div>`:''}
  <div class="row" style="justify-content:center;margin-bottom:8px"><button data-a="img">${navigator.share?'Compartilhar imagem':'Baixar imagem'}</button></div>
@@ -671,7 +680,7 @@ function trBar(){let b=$('trb');if(!LS.g('ga_tr')){if(b)b.remove();return}if(!b)
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!window.claude)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612012327';
+const BUILD='202612012332';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';
