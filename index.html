@@ -343,16 +343,40 @@ const hsh=t=>{let h=2166136261;for(const ch of String(t))h=Math.imul(h^ch.charCo
 function cmpFrase(v,seed){if(!(v>=OBJS[0][0]))return'';const C=OBJS.filter(o=>o[0]<=v&&v/o[0]<12);const L=C.length?C:[OBJS.filter(o=>o[0]<=v).pop()];const h=hsh(seed||v),o=L[h%L.length],n=Math.floor(v/o[0]);
  const x=n>=2?n+' '+o[3]:o[1]+' '+o[2];return FRS[(h>>>8)%FRS.length].replace('{x}',x)}
 const cmpObj=v=>cmpFrase(v,v);
-/* corpo: desenho próprio e simplificado (frente e costas) */
-const BODY=[
- ['c',50,15,10,''],['r',46,24,8,7,2,''],['r',32,30,36,52,9,''],['e',31,38,8,7,'Ombros'],['e',69,38,8,7,'Ombros'],['r',35,33,14,15,5,'Peitoral'],['r',51,33,14,15,5,'Peitoral'],['r',41,50,18,30,4,'Abdômen'],
- ['r',20,43,10,24,5,'Bíceps'],['r',70,43,10,24,5,'Bíceps'],['r',18,68,9,24,4,''],['r',73,68,9,24,4,''],['r',33,80,34,12,5,''],['r',34,90,15,45,7,'Quadríceps'],['r',51,90,15,45,7,'Quadríceps'],['r',36,137,11,40,5,''],['r',53,137,11,40,5,''],['r',34,177,14,6,3,''],['r',52,177,14,6,3,''],
- ['c',150,15,10,''],['r',146,24,8,7,2,''],['r',132,30,36,52,9,''],['e',131,38,8,7,'Ombros'],['e',169,38,8,7,'Ombros'],['r',135,32,30,42,7,'Costas'],
- ['r',120,43,10,24,5,'Tríceps'],['r',170,43,10,24,5,'Tríceps'],['r',118,68,9,24,4,''],['r',173,68,9,24,4,''],['r',133,78,16,17,7,'Glúteos'],['r',151,78,16,17,7,'Glúteos'],['r',134,96,15,40,7,'Posteriores'],['r',151,96,15,40,7,'Posteriores'],['e',141.5,153,6,15,'Panturrilhas'],['e',158.5,153,6,15,'Panturrilhas'],['r',136,170,11,7,4,''],['r',153,170,11,7,4,''],['r',134,177,14,6,3,''],['r',152,177,14,6,3,'']];
-function bodySvg(mg,o){o=o||{};const mx=Math.max(1,...Object.values(mg||{})),base=o.base||'rgba(255,255,255,.16)',hi=o.hi||'#ffd72f',st=o.st||'rgba(255,255,255,.28)',tx=o.tx||'#e6d3da';
- const sh=B=>{const m=B[B.length-1],n=(mg||{})[m]||0,f=n?hi:base,op=n?(.45+.55*n/mx).toFixed(2):1,a=`fill="${f}" fill-opacity="${op}" stroke="${st}" stroke-width=".8"`;return B[0]==='c'?`<circle cx="${B[1]}" cy="${B[2]}" r="${B[3]}" ${a}/>`:B[0]==='e'?`<ellipse cx="${B[1]}" cy="${B[2]}" rx="${B[3]}" ry="${B[4]}" ${a}/>`:`<rect x="${B[1]}" y="${B[2]}" width="${B[3]}" height="${B[4]}" rx="${B[5]}" ${a}/>`};
+/* corpo: desenho anatômico próprio (frente e costas), músculos acendem conforme as séries */
+const BDS=(()=>{const L=[
+ // [lado, label, path]  lado: 'f' frente, 'b' costas; desenhado do lado esquerdo e espelhado
+ ['f','Ombros','M31 30C24 30 19.5 34 18.5 41C18 45 19 48 21 50.5C24 45 27.5 41 31.5 38.5C34 35.5 34 32 31 30Z'],
+ ['f','Peitoral','M49.3 33.5C43 32 36 32.5 32.5 36.5C30 40 30 46 32.5 49.5C37 52.5 44 52.5 49.3 50.5Z'],
+ ['f','Bíceps','M21.3 52C19.3 56.5 19.2 62 21 67.5C22.8 68.6 25 68.4 26.2 66.5C28 60.5 28.3 54.5 27.6 49.5C25.5 48.4 22.6 49.4 21.3 52Z'],
+ ['f','','M20.5 69.5C17.6 76 16.5 84 17 92L21.8 92.4C23.6 84.5 25.6 76.6 26.2 68.6C24.4 70 22.2 70.2 20.5 69.5Z'],
+ ['f','Abdômen','M41.8 52.6H49.2V60.4H41.8Q41 56.5 41.8 52.6ZM41.6 61.6H49.2V69.4H41.6ZM41.6 70.6H49.2V78.2H41.9ZM42.2 79.4H49.2V88.4Q44 86 42.2 79.4Z'],
+ ['f','Abdômen','M40.2 53C35.4 55 33.3 61 33.3 68.4C33.3 74.6 35.2 79.6 38.6 83.2L40.6 81Q40 67 40.2 53Z'],
+ ['f','Quadríceps','M47 90.5C40.5 88.5 34.8 91.2 33.6 100C32.4 112 34.2 126 38.2 136C41 139.3 45 139.3 46.8 135.4C48.8 124.5 49 104 47 90.5Z'],
+ ['f','Quadríceps','M44.6 121.6C41.4 123.8 40.4 130 42 135.2C44 137.8 46.2 136.8 46.9 134C47.5 129 46.8 124.4 44.6 121.6Z'],
+ ['f','','M41.2 139.2C39 139.6 38.4 142.4 40 144.2C41.6 145.4 43.6 144.8 44 142.8C44.2 140.6 42.8 139 41.2 139.2Z'],
+ ['f','Panturrilhas','M37.2 146C34.2 154 34 164.5 36.8 176L41.6 176C43.8 165 44.8 154 43 146.2C41 145 38.8 145 37.2 146Z'],
+ ['b','Costas','M150 24.5L146.2 24.5C144.5 28.4 138.6 30.4 132.5 32.2C139 35.8 144.4 41 148.2 50.5L150 52.6Z'],
+ ['b','Ombros','M131 30C124 30 119.5 34 118.5 41C118 45 119 48 121 50.5C124 45 127.5 41 131.5 38.5C134 35.5 134 32 131 30Z'],
+ ['b','Costas','M147.8 52.6C143.4 44.5 137.4 38.8 131.6 37.8C129.4 44.4 129.8 52.6 132.8 60.4C135.8 66.4 141 70.4 147.2 72.2L149.4 72.2Z'],
+ ['b','Costas','M149.4 73.4C144.4 73.4 140.4 75.2 139.2 80.4L141.2 85.4H149.4Z'],
+ ['b','Tríceps','M121.3 52C119.3 56.5 119.2 62 121 67.5C122.8 68.6 125 68.4 126.2 66.5C128 60.5 128.3 54.5 127.6 49.5C125.5 48.4 122.6 49.4 121.3 52Z'],
+ ['b','','M120.5 69.5C117.6 76 116.5 84 117 92L121.8 92.4C123.6 84.5 125.6 76.6 126.2 68.6C124.4 70 122.2 70.2 120.5 69.5Z'],
+ ['b','','M141.4 139.4C139.2 139.8 138.6 142 140 143.6C141.6 144.6 143.6 144 144 142.4C144.2 140.6 143 139.2 141.4 139.4Z'],
+ ['b','Glúteos','M149.4 86.6C143.4 84.8 136.4 86.4 133.4 92.2C131.2 99 134 105.8 140.8 107C145 107.4 148.2 105.4 149.4 101.4Z'],
+ ['b','Posteriores','M148.2 108.6C142.2 108.4 136.4 109.6 134.4 114.6C133.2 122.6 135 130.6 139 137.2C142 139.6 146 139.4 147.4 135.6C149.2 126.4 149.2 116.6 148.2 108.6Z'],
+ ['b','Panturrilhas','M137.4 144.4C133.4 150.4 133.2 160.6 136 168.2C138 171.4 141.2 171.4 143.2 168.2C145.4 160.4 145.4 150.4 142.4 144.4C140.6 143.4 139 143.4 137.4 144.4Z']];
+ const SIL='M50 24.2L45.6 24.2C45.4 27.4 44 29.2 40 30C34 31 26.4 31 21.4 34C17.2 37 16 43 16.8 50C17 58 16.2 64 15.8 70C15 78 14 86 14 94C14 99 16 102.2 19 102.2C22 102.2 23.2 98.4 22.4 94C23.2 86 25 78 26.2 70C27 64 28 58 29.2 52C30.2 58 31.2 66 32 74C32.2 80 31.2 86 31 92C30.2 104 31 120 34.2 136C34.2 142 33 148 33 156C33 166 34 174 34.2 180C33.4 184 33.2 187 35 188.4L45 188.4C46.2 186.4 45.4 182 44.4 180C45.4 170 46.4 158 45.6 146C46.4 140 47.4 136 48.2 130C49.2 120 49.4 110 49.6 100L50 100Z';
+ return{L,SIL}})();
+let BDN=0;
+function bodySvg(mg,o){o=o||{};const id='bd'+(++BDN),mx=Math.max(1,...Object.values(mg||{})),hi=o.hi||'#ffd72f',tx=o.tx||'#e6d3da',sk=o.sil||'rgba(255,255,255,.07)',mu=o.base||'rgba(255,255,255,.17)',ln=o.st||'rgba(255,255,255,.22)';
+ const mir=(p,cx)=>`<path d="${p}"/><path d="${p}" transform="translate(${2*cx} 0) scale(-1 1)"/>`;
+ const fig=cx=>{const dx=cx-50;return`<g transform="translate(${dx} 0)" fill="${sk}" stroke="${ln}" stroke-width=".6"><ellipse cx="50" cy="13.5" rx="8.2" ry="10"/>${mir(SILP,50)}</g>`},SILP=BDS.SIL;
+ const mus=BDS.L.map(([s,m,p])=>{const n=(mg||{})[m]||0,cx=s==='f'?50:150,f=n?hi:mu,op=n?(.5+.5*n/mx).toFixed(2):1;return`<g fill="${f}" fill-opacity="${op}" stroke="${ln}" stroke-width=".5"${n?` filter="url(#${id}g)"`:''}>${mir(p,cx)}</g>`}).join('');
  const L=Object.keys(mg||{}).filter(k=>mg[k]);
- return`<svg viewBox="10 0 180 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L.length?'Músculos trabalhados: '+esc(L.join(', ')):'Desenho do corpo'}">${BODY.map(sh).join('')}<text x="50" y="197" text-anchor="middle" font-size="9" fill="${tx}" font-family="system-ui,sans-serif">Frente</text><text x="150" y="197" text-anchor="middle" font-size="9" fill="${tx}" font-family="system-ui,sans-serif">Costas</text></svg>`}
+ return`<svg viewBox="10 0 180 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L.length?'Músculos trabalhados: '+esc(L.join(', ')):'Desenho do corpo'}"><defs><radialGradient id="${id}s" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient><filter id="${id}g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ ${fig(50)}${fig(150)}${mus}<g fill="url(#${id}s)" pointer-events="none"><ellipse cx="50" cy="13.5" rx="8.2" ry="10"/>${mir(SILP,50)}<g transform="translate(100 0)"><ellipse cx="50" cy="13.5" rx="8.2" ry="10"/>${mir(SILP,50)}</g></g>
+ <text x="50" y="198" text-anchor="middle" font-size="8.5" fill="${tx}" font-family="system-ui,sans-serif">Frente</text><text x="150" y="198" text-anchor="middle" font-size="8.5" fill="${tx}" font-family="system-ui,sans-serif">Costas</text></svg>`}
 const mgBars=mg=>{const L=MGO.filter(k=>mg&&mg[k]).concat(Object.keys(mg||{}).filter(k=>!MGO.includes(k)&&mg[k])),mx=Math.max(1,...L.map(k=>mg[k]));return L.map(k=>`<div class="mgr"><span>${esc(k)}</span><span>${mg[k]}</span><i aria-hidden="true"><b style="width:${Math.round(mg[k]/mx*100)}%"></b></i></div>`).join('')};
 const serTot=()=>{const A=S.act;return P.mesos[A.mi].ds[A.di].it.reduce((a,it)=>a+it.s[A.w-1],0)};
 function vSessao(){const A=S.act,me=P.mesos[A.mi],d=me.ds[A.di],g=A.mi*4+A.w,C=CG(),tot=serTot(),dn=Object.keys(A.dn).length;
@@ -647,7 +671,7 @@ function trBar(){let b=$('trb');if(!LS.g('ga_tr')){if(b)b.remove();return}if(!b)
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!window.claude)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612011638';
+const BUILD='202612012327';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';
