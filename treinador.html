@@ -95,6 +95,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 .vgt{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.vgt th{text-align:left;font-size:12px;color:var(--mu);font-weight:600;padding:4px 6px}.vgt td{padding:5px 6px;border-top:1px solid var(--bd)}.vgt td:nth-child(2){position:relative;font-weight:700}.vb{display:inline-block;height:8px;width:calc(var(--w) * .6);min-width:2px;border-radius:4px;background:var(--ac);margin-right:6px;vertical-align:middle}.vhs{border-top:1px solid var(--bd);padding:4px 0}.vhs summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;cursor:pointer}.vhs ul{margin:4px 0 8px;padding-left:18px;font-size:14px}
 .kv{display:grid;grid-template-columns:minmax(100px,max-content) 1fr;gap:6px 14px;margin:0}.kv dt{color:var(--mu);font-size:13px}.kv dd{margin:0;word-break:break-word}
 @media print{.tabs,.bn,#pA,#pM{display:none}#in,#bk,.mac,.chips.w2,.nop{display:none}.card{break-inside:avoid}}
+.lgw{position:relative;display:inline-block;line-height:0;max-width:100%}.lgw .gorro{position:absolute;left:31%;top:-3%;width:42%;height:auto;transform:rotate(8deg);pointer-events:none}#neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
@@ -105,7 +106,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 01/12 23h46</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 04/12 00h33</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div class="tl" id="hT" role="group" aria-label="Pendências"></div>
@@ -909,7 +910,22 @@ const waFmt=t=>{const d=waNum(t);if(d.startsWith('55')&&(d.length===12||d.length
 const waMsg=()=>{let m=null;try{m=ST.getItem(WAM)}catch(e){}return m===null?WAD:m};
 const waUrl=(nome,tel,msg)=>{const n=waNum(tel);if(!n)return'';const m=(msg===undefined?waMsg():msg).replace(/\{nome\}/g,String(nome).trim().split(/\s+/)[0]);return'https://wa.me/'+n+(m.trim()?'?text='+encodeURIComponent(m):'')};
 let ALE=null;
-function tab(k){$('pH').hidden=k!=='H';$('pT').hidden=k!=='T';$('pA').hidden=k!=='A';$('pM').hidden=k!=='M';$('tH').setAttribute('aria-selected',k==='H');$('tT').setAttribute('aria-selected',k==='T');$('tA').setAttribute('aria-selected',k==='A');$('tM').setAttribute('aria-selected',k==='M');if(k==='A')alList();if(k==='H')hRender();scrollTo(0,0)}
+/* ---- Natal: neve leve e gorrinho no logo, de 1º/12 a 6/1 (some sozinho depois) ---- */
+const NATAL=(()=>{try{if(/[?&]natal=1/.test(location.search))return true}catch(e){}const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()<=6)})();
+const GORRO='<svg class="gorro" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92"><path d="M16 66C19 40 37 15 64 9C86 4 103 15 108 36C111 47 109 58 104 64C101 52 96 43 88 39C93 49 94 58 92 66Z" fill="#d42a36"/><path d="M64 9C86 4 103 15 108 36C109 41 109 47 108 52C103 35 92 25 76 24C58 23 44 34 36 50L16 66C19 40 37 15 64 9Z" fill="#ef4450" opacity=".55"/><path d="M88 39C93 49 94 58 92 66L78 66C82 57 84 47 88 39Z" fill="#a81c28"/><rect x="6" y="60" width="98" height="22" rx="11" fill="#fff"/><path d="M12 66h86" stroke="#e7e2e4" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><circle cx="105" cy="66" r="11" fill="#fff"/><circle cx="102" cy="63" r="4" fill="#f3eff1"/></svg>';
+function natalLogo(){if(!NATAL)return;const im=document.querySelector('.br img');if(!im||im.parentNode.classList.contains('lgw'))return;const w=document.createElement('span');w.className='lgw';im.parentNode.insertBefore(w,im);w.appendChild(im);w.insertAdjacentHTML('beforeend',GORRO)}
+let NV=null;
+function neve(on){const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;on=on&&NATAL&&!rm;
+ if(!on){if(NV){cancelAnimationFrame(NV.raf);NV.cv.remove();NV=null}return}if(NV)return;
+ const cv=document.createElement('canvas');cv.id='neve';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);const c=cv.getContext('2d');let W=0,H=0,D=1;
+ const rs=()=>{D=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0)};rs();addEventListener('resize',rs);
+ const N=Math.round(Math.min(45,Math.max(18,innerWidth/14))),F=[];for(let i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.4,v:.25+Math.random()*.55,a:Math.random()*6.28,s:.004+Math.random()*.01,o:.35+Math.random()*.45});
+ let last=0;const st=NV={cv,raf:0};let col='255,255,255';try{const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);if(m&&(+m[0]*.3+ +m[1]*.59+ +m[2]*.11)>150)col='150,168,192'}catch(e){}
+ const tick=t=>{st.raf=requestAnimationFrame(tick);if(document.hidden||t-last<33)return;const dt=Math.min(3,(t-last)/16.7||1);last=t;c.clearRect(0,0,W,H);
+  for(const f of F){f.y+=f.v*dt;f.a+=f.s*dt;f.x+=Math.sin(f.a)*.35*dt;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}if(f.x<-6)f.x=W+6;if(f.x>W+6)f.x=-6;c.beginPath();c.arc(f.x,f.y,f.r,0,6.283);c.fillStyle='rgba('+col+','+f.o+')';c.fill()}};
+ st.raf=requestAnimationFrame(tick)}
+natalLogo();setTimeout(()=>{try{const h=$('pH');neve(h&&!h.hidden)}catch(e){}},400);
+function tab(k){try{neve(k==='H')}catch(e){}$('pH').hidden=k!=='H';$('pT').hidden=k!=='T';$('pA').hidden=k!=='A';$('pM').hidden=k!=='M';$('tH').setAttribute('aria-selected',k==='H');$('tT').setAttribute('aria-selected',k==='T');$('tA').setAttribute('aria-selected',k==='A');$('tM').setAttribute('aria-selected',k==='M');if(k==='A')alList();if(k==='H')hRender();scrollTo(0,0)}
 function walUpd(){const n=($('sv').value||$('nome').value||'').trim(),s=ld()[n],u=s&&!s.del?waUrl(n,s.tel):'',a=$('wal');a.hidden=!u;if(u)a.href=u}
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dn=(a,b)=>Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5),dfmt=d=>d?d.split('-').reverse().join('/'):'';
@@ -1719,7 +1735,7 @@ try{gate(!window.claude&&!SBS)}catch(e){}
 csInit();
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612012346';
+const BUILD='202612040033';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';
