@@ -106,6 +106,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .mgb{width:100%;background:none;border:0;padding:4px 6px;margin:2px -6px;border-radius:8px;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer;min-height:0}.mgb.on{background:rgba(255,215,47,.16);box-shadow:inset 0 0 0 1px #ffd72f}.mgh{display:block;margin-top:6px;opacity:.75;font-size:11px}.mgd{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.08);animation:fbin .2s ease-out}.mgd p{margin:4px 0 0;font-size:13px;opacity:.85}.mgd ul{list-style:none;margin:6px 0 0;padding:0}.mgd li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px}.mgd li:first-child{border-top:0}.mgd small{white-space:nowrap;opacity:.8}
 .lgw{position:relative;display:inline-block;line-height:0;max-width:100%}.lgw .gorro{position:absolute;left:31%;top:-3%;width:42%;height:auto;transform:rotate(8deg);pointer-events:none}#neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 .natl{margin:2px 0 0;color:#c42b37;font-weight:700}@media (prefers-color-scheme:dark){.natl{color:#ff8a93}}
+.lnk{background:none;border:0;padding:6px 2px;margin:0 0 6px;color:inherit;font-weight:600;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.ativo{background:#ffd72f;color:#2a0410;border:0;display:grid;gap:2px}.ativo small{font-weight:700;color:#5a1027;opacity:1;font-size:13px}.ativo b{font-size:18px}.ativo span{font-size:14px;margin-bottom:8px}.ativo button{background:#2a0410;color:#ffd72f;border:0}
 </style>
 </head>
 <body>
@@ -230,7 +231,7 @@ let PV='cal';
 function nav(){const n=$('nav');n.hidden=false;n.innerHTML=tabsNow().map(([k,l])=>`<button data-go="${k}" class="${V===k?'on':''}" aria-label="${l}"${V===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${l}</button>`).join('')}
 function go(v){V=v;nav();draw();scrollTo(0,0)}
 const vProg=()=>`<div class="seg" role="group" aria-label="Progresso"><button data-a="pv" data-v="cal" class="${PV==='cal'?'on':''}">Calendário</button><button data-a="pv" data-v="vol" class="${PV==='vol'?'on':''}">Volume</button><button data-a="pv" data-v="evo" class="${PV==='evo'?'on':''}">Cargas</button></div>`+(PV==='cal'?vCal():PV==='vol'?vVol():vEvo());
-function draw(){if(!P)return;try{neve(V==='treino'&&(!S.act||!!S.act.fin)&&!lgFalta())}catch(e){}if(lgFalta()){$('nav').hidden=true;tickStop();$('app').innerHTML=vTermo(0);scrollTo(0,0);return}if($('nav').hidden)nav();const f={treino:vTreino,prog:vProg,aval:vAval,dieta:vDieta,mais:vMais,fin:vFin,termo:()=>vTermo(1)}[V]||vTreino;$('app').innerHTML=f();if(V==='treino'&&S.act)tickStart();else tickStop();if(V==='prog'&&PV==='evo')evoDraw();if(V==='aval'&&AVT==='p')fotoHydrate()}
+function draw(){if(!P)return;try{neve(V==='treino'&&(!S.act||!!S.act.fin||LV)&&!lgFalta())}catch(e){}if(lgFalta()){$('nav').hidden=true;tickStop();$('app').innerHTML=vTermo(0);scrollTo(0,0);return}if($('nav').hidden)nav();const f={treino:vTreino,prog:vProg,aval:vAval,dieta:vDieta,mais:vMais,fin:vFin,termo:()=>vTermo(1)}[V]||vTreino;$('app').innerHTML=f();if(V==='treino'&&S.act)tickStart();else tickStop();if(V==='prog'&&PV==='evo')evoDraw();if(V==='aval'&&AVT==='p')fotoHydrate()}
 
 /* ---------- termo de uso e privacidade (LGPD) ---------- */
 const LGV=1,lgFalta=()=>!!(P&&S&&!LS.g('ga_tr')&&!(S.lg&&+S.lg.v>=LGV));
@@ -321,7 +322,12 @@ function ckSave(){const p=String(($('ckp')||{}).value||'').replace(',','.').trim
  if(!pv&&!CKQ.some(([k])=>CKD[k])){toast('Preencha o peso ou ao menos uma nota.');return}
  const l=ckLast(),w0=wkMon(tdy()),same=l&&wkMon(l.d)===w0,r={id:same?l.id:'ck|'+Date.now(),d:tdy(),peso:pv?Math.round(pv*10)/10:'',c:String(($('ckt')||{}).value||'').trim().slice(0,400),u:Date.now()};CKQ.forEach(([k])=>{r[k]=+CKD[k]||0});
  S.ck=S.ck||[];if(same)Object.assign(l,r);else S.ck.push(r);CKD=null;CKE=0;save();draw();autoEnv(300);toast('Check-in enviado ao seu treinador')}
-function vTreino(){if(P.pend)return vPend();if(S.act&&!S.act.fin&&!(P.mesos[S.act.mi]&&P.mesos[S.act.mi].ds[S.act.di])){S.act=null;save()}if(S.act&&S.act.fin)return vFim();if(S.act)return vSessao();if(naoLib())return vNaoLib();
+let LV=false;
+function vAtivo(){const A=S.act,d=P.mesos[A.mi]&&P.mesos[A.mi].ds[A.di];if(!d)return'';const dn=Object.keys(A.dn||{}).length,mn=Math.max(0,Math.round((Date.now()-A.t0)/60000));
+ return`<div class="card ativo" role="region" aria-label="Treino em andamento"><small>Treino em andamento</small><b>Dia ${A.di+1}: ${esc(d.nm)}</b><span>${dn}/${serTot()} séries · ${mn} min</span><button data-a="cont" type="button">Continuar treino</button></div>`}
+function vTreino(){const h=vTreino0();return S.act&&!S.act.fin&&LV?vAtivo()+h:h}
+function iniSel(di){if(S.act&&!S.act.fin){if(S.act.di===di){LV=false;draw();scrollTo(0,0);return}const d=P.mesos[S.act.mi]&&P.mesos[S.act.mi].ds[S.act.di];if(!confirm('Você tem um treino em andamento'+(d?' ('+d.nm+')':'')+'. Começar este vai descartar o que foi feito nele.\n\nPara guardar, toque em Cancelar, depois em Continuar treino e finalize.\n\nDescartar e começar este treino?'))return;S.act=null}LV=false;ini(di)}
+function vTreino0(){if(P.pend)return vPend();if(S.act&&!S.act.fin&&!(P.mesos[S.act.mi]&&P.mesos[S.act.mi].ds[S.act.di])){S.act=null;save()}if(S.act&&S.act.fin)return vFim();if(S.act&&!LV)return vSessao();if(naoLib())return vNaoLib();
  const g=semAtual(),{mi,w}=pos(g),me=P.mesos[mi],novos=sesOk().filter(x=>x.u>(S.sent||0)).length;
  const feitos=di=>sesOk().find(x=>x.mi===mi&&x.w===w&&x.di===di),n=me.ds.length,fd=me.ds.filter((_,i)=>feitos(i)).length,nx=me.ds.findIndex((_,i)=>!feitos(i)),ni=nx<0?0:nx,d=me.ds[ni];
  return homeHead()+(S.instX?'':instCard(1))+`
@@ -392,7 +398,7 @@ const mgWrap=mg=>`<div class="mus">${bodySvg(mg,{tap:1,sel:MGS})}<div><small>Sé
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-mg]');if(g&&$('mgw')&&$('mgw').contains(g)){e.stopPropagation();mgSel(g.dataset.mg)}},true);
 const serTot=()=>{const A=S.act;return P.mesos[A.mi].ds[A.di].it.reduce((a,it)=>a+it.s[A.w-1],0)};
 function vSessao(){const A=S.act,me=P.mesos[A.mi],d=me.ds[A.di],g=A.mi*4+A.w,C=CG(),tot=serTot(),dn=Object.keys(A.dn).length;
- return`<div class="top"><div class="tt"><small class="mu">Dia ${A.di+1} · Semana ${g}</small><br><b>${esc(d.nm)}</b></div><div class="tst"><div><small>Duração</small><b id="tm">00:00</b></div><div><small>Volume</small><b id="vl">${kgF(volAct())}</b></div><div><small>Séries</small><b id="sp">${dn}/${tot}</b></div></div><div id="rt" role="timer" aria-label="Descanso"></div></div>
+ return`<button class="s lnk" data-a="lista" type="button">‹ Ver outros treinos</button><div class="top"><div class="tt"><small class="mu">Dia ${A.di+1} · Semana ${g}</small><br><b>${esc(d.nm)}</b></div><div class="tst"><div><small>Duração</small><b id="tm">00:00</b></div><div><small>Volume</small><b id="vl">${kgF(volAct())}</b></div><div><small>Séries</small><b id="sp">${dn}/${tot}</b></div></div><div id="rt" role="timer" aria-label="Descanso"></div></div>
  ${d.wu||P.ob?`<details class="card"${P.ob?' open':''}><summary>${P.ob?'Aquecimento e mobilidade':'Aquecimento'}</summary>${d.wu?`<p class="mu" style="margin:6px 0 0">${esc(d.wu)}</p>`:''}${P.ob?`<p style="white-space:pre-line;margin:10px 0 0"><b>Orientação do treinador</b>
 ${esc(P.ob)}</p>`:''}</details>`:''}
  ${d.it.map((it,ii)=>{const key=exKey(it),cur=C[key]||[],pv=prev(it.n,g),N=it.s[A.w-1],pr=A.pv?(A.pv[ii]||[]):pv?pv.r:[],dica=[it.g,it.u?'Unilateral: comece pelo lado mais fraco.':'',it.l?'Exercício '+it.l+'.':'',pv?sug(it,A.w,pv):''].filter(Boolean);
@@ -644,7 +650,9 @@ const aa=b.dataset.a;if(aa==='fbsend'){fbSend();return}if(aa==='fnew'){const d=$
  const a=b.dataset.a;
  if(a==='sem'){const g=+b.dataset.g;S.sem=g===autoSem()?null:g;save();draw()}
  else if(a==='semauto'){S.sem=null;save();draw()}
- else if(a==='ini')ini(+b.dataset.d);
+ else if(a==='ini')iniSel(+b.dataset.d);
+ else if(a==='lista'){LV=true;draw();scrollTo(0,0)}
+ else if(a==='cont'){LV=false;draw();scrollTo(0,0)}
  else if(a==='ck')ckSet(+b.dataset.i,+b.dataset.k,b);
  else if(a==='rtx'){RT=null;clearTimeout(RN);RN=null;const r=$('rt');if(r)r.innerHTML=''}
  else if(a==='rtm'){if(RT){RT.end+=(+b.dataset.n)*1000;RT.tot=Math.max(RT.tot,RT.end-Date.now(),1000);rtArm()}}
@@ -683,7 +691,7 @@ function trBar(){let b=$('trb');if(!LS.g('ga_tr')){if(b)b.remove();return}if(!b)
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!window.claude)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612040033';
+const BUILD='202612041539';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';
