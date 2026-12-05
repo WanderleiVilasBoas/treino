@@ -93,6 +93,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 .vfs{font-size:12px;color:var(--mu);white-space:nowrap}.vfs.o{color:var(--ac);font-weight:700}.vfx{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:10px 0 4px;font-size:14px}.vfx small{flex:1 1 100%}.vfx .vfi{display:inline-flex;flex-direction:row;align-items:center;gap:6px;margin:0;width:auto;max-width:none}.vfi input{width:64px;min-height:40px;text-align:center}
 .cmp2{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:14px;align-items:center;margin:6px 0 10px;max-width:460px}.cmp2 svg{width:100%;height:auto;display:block}.cmp2 .cv{font-size:15px;font-weight:800;fill:var(--fg,currentColor)}.cmp2 .cl{font-size:8.5px;fill:var(--mu)}.cmp2 ul{list-style:none;margin:0;padding:0}.cmp2 li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:5px 0;border-top:1px solid var(--bd);font-size:14px}.cmp2 li:first-child{border-top:0}.cmp2 li i{width:12px;height:12px;border-radius:3px}.cmp2 li small{grid-column:2/-1;color:var(--mu);font-size:12px}@media(max-width:360px){.cmp2{grid-template-columns:1fr}.cmp2 svg{max-width:150px;margin:auto}}
 .vgt{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.vgt th{text-align:left;font-size:12px;color:var(--mu);font-weight:600;padding:4px 6px}.vgt td{padding:5px 6px;border-top:1px solid var(--bd)}.vgt td:nth-child(2){position:relative;font-weight:700}.vb{display:inline-block;height:8px;width:calc(var(--w) * .6);min-width:2px;border-radius:4px;background:var(--ac);margin-right:6px;vertical-align:middle}.vhs{border-top:1px solid var(--bd);padding:4px 0}.vhs summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;cursor:pointer}.vhs ul{margin:4px 0 8px;padding-left:18px;font-size:14px}
+#hL,#hE .enc{scroll-margin-top:74px}
 .kv .up{color:#2e8b57}.kv .dn{color:#c0392b}
 .kv{display:grid;grid-template-columns:minmax(100px,max-content) 1fr;gap:6px 14px;margin:0}.kv dt{color:var(--mu);font-size:13px}.kv dd{margin:0;word-break:break-word}
 @media print{.tabs,.bn,#pA,#pM{display:none}#in,#bk,.mac,.chips.w2,.nop{display:none}.card{break-inside:avoid}}
@@ -107,7 +108,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 05/12 10h15</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 05/12 10h40</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div class="tl" id="hT" role="group" aria-label="Pendências"></div>
@@ -1762,7 +1763,8 @@ function hRender(){try{
    return`<div class="hr"><div class="t"><b>${esc(x.n)}</b><small>${esc(x.t)}</small></div><div class="row">${ac?`<button class="btn s" data-h="${ac[1]}" data-n="${esc(x.n)}" data-m="${esc(x.m||'')}"${k==='fb'?` data-id="${esc(x.id)}" aria-expanded="false"`:''}>${ac[0]}</button>`:''}${k==='fb'?`<button class="btn s" data-h="rs" data-n="${esc(x.n)}" data-id="${esc(x.id)}">Resolver</button>`:''}${x.w?(u?`<a class="btn s" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="${esc(u)}">${k==='fb'?'Responder':'WhatsApp'}</a>`:'<small class="mu">Sem WhatsApp</small>'):''}</div></div>`}).join('')}
  if(!any)out=HF?`<p class="mu" style="margin:0">Nada em "${HN[HF]}" por enquanto.</p>`:tot?`<b>Tudo em dia</b><p class="mu" style="margin:4px 0 0">Nenhuma pendência agora. Avaliações atrasadas, planos vencendo, aniversários e cobranças aparecem aqui.</p>`:`<b>Comece cadastrando seu primeiro aluno</b><p class="mu" style="margin:4px 0 0">Depois disso, as pendências de cada aluno aparecem aqui.</p>`;
  L.innerHTML=(HF?`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${HN[HF]}</b><span class="row" style="margin:0">${HF==='fb'&&g.fb.length>1?'<button class="btn s" data-h="rsall">Resolver todos</button>':''}<button class="btn s" data-k="">Ver tudo</button></span></div>`:'<b>Precisa de atenção</b>')+out}catch(e){}}
-$('hT').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;HF=HF===b.dataset.k?'':b.dataset.k;hRender()};
+const hGo=el=>{if(!el)return;requestAnimationFrame(()=>{const r=el.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.45)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})};
+$('hT').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;HF=HF===b.dataset.k?'':b.dataset.k;hRender();if(HF)hGo($('hL'))};
 $('hL').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k!==undefined){HF='';hRender();return}const n=b.dataset.n;if(b.dataset.h==='tr')alPlan(n);else if(b.dataset.h==='pub'){tab('M');acPublish().then(hRender)}else if(b.dataset.h==='fi'){tab('A');afFicha(n,'r')}else if(b.dataset.h==='vp'){tab('A');afFicha(n,'g')}else if(b.dataset.h==='pg'){pgSet(n,b.dataset.m,1);hRender()}else if(b.dataset.h==='sv'){const r=b.closest('.hr'),nx=r.nextElementSibling;if(nx&&nx.classList.contains('svd')){nx.remove();b.setAttribute('aria-expanded','false');b.textContent='Ver treino';return}const d=document.createElement('div');d.className='svd';d.innerHTML=sesDet(n,b.dataset.id);r.after(d);b.setAttribute('aria-expanded','true');b.textContent='Fechar'}else if(b.dataset.h==='rs'){fbRes([[n,b.dataset.id]]);hRender()}else if(b.dataset.h==='rsall'){fbRes(hData().g.fb.map(x=>[x.n,x.id]));hRender()}};
 function sesDet(n,id){const x=(rd('gt_freq')[n]||[]).find(z=>z.id===id);if(!x)return'<p class="mu">Treino não encontrado.</p>';const C=(rd('gt_cargas')||{})[n]||{},f=x.fb||{},ex=Array.isArray(x.ex)?x.ex:[];
  const fk=v=>String(v).replace('.',',');
@@ -1787,7 +1789,7 @@ function eRender(){const el=$('hE');if(!el)return;try{const a=ld(),q=rd('gt_freq
  if(HE&&G[HE]){const L=G[HE];out+=`<p class="mu" style="margin:10px 0 0;font-size:13px">${END[HE]}</p>`+(L.length?L.map(x=>{const tel=(a[x.n]||{}).tel,u=waUrl(x.n,tel,ENW[HE]),fq=(Math.round(x.freq*10)/10).toLocaleString('pt-BR')+'x/semana'+(x.plan?' (combinado '+x.plan+'x)':''),t=x.k==='n'?'Sem treinos registrados':'Último treino '+(x.ult===0?'hoje':'há '+(x.ult===1?'1 dia':x.ult+' dias'))+' · '+fq;
   return`<div class="hr"><div class="t"><b>${esc(x.n)}</b><small>${esc(t)}</small></div><div class="row"><button class="btn s" data-ef="${esc(x.n)}">Ver ficha</button>${u?`<a class="btn s" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="${esc(u)}">WhatsApp</a>`:'<small class="mu">Sem WhatsApp</small>'}</div></div>`}).join(''):'<p class="mu">Ninguém aqui.</p>')}
  el.innerHTML=out}catch(e){el.innerHTML=''}}
-$('hE').onclick=e=>{const f=e.target.closest('button[data-ef]');if(f){tab('A');afFicha(f.dataset.ef,'r');return}const b=e.target.closest('button[data-e]');if(!b)return;HE=HE===b.dataset.e?'':b.dataset.e;eRender()};
+$('hE').onclick=e=>{const f=e.target.closest('button[data-ef]');if(f){tab('A');afFicha(f.dataset.ef,'r');return}const b=e.target.closest('button[data-e]');if(!b)return;HE=HE===b.dataset.e?'':b.dataset.e;eRender();if(HE)hGo($('hE').querySelector('.enc'))};
 $('hS').onclick=e=>{const b=e.target.closest('button[data-st]');if(!b)return;$('asf').value=b.dataset.st;tab('A');afList()};
 $('hA').onclick=()=>{tab('A');afOpen(null)};
 $('hM').onclick=()=>tab('T');
@@ -1799,7 +1801,7 @@ try{gate(!window.claude&&!SBS)}catch(e){}
 csInit();
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612051015';
+const BUILD='202612051040';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';
