@@ -100,6 +100,16 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 .kv{display:grid;grid-template-columns:minmax(100px,max-content) 1fr;gap:6px 14px;margin:0}.kv dt{color:var(--mu);font-size:13px}.kv dd{margin:0;word-break:break-word}
 @media print{.tabs,.bn,#pA,#pM{display:none}#in,#bk,.mac,.chips.w2,.nop{display:none}.card{break-inside:avoid}}
 .lgw{position:relative;display:inline-block;line-height:0;max-width:100%}.lgw .gorro{position:absolute;left:31%;top:-3%;width:42%;height:auto;transform:rotate(8deg);pointer-events:none}#neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.er{border-left:4px solid #c0392b}.er summary{cursor:pointer;list-style:none}.er summary::-webkit-details-marker{display:none}.er summary::before{content:'⚠ ';color:#c0392b}.erl{list-style:none;padding:0;margin:0 0 10px}.erl li{padding:8px 0;border-top:1px solid var(--bd)}.erl code{font-size:12px;word-break:break-word}
+
+/* movimento */
+@keyframes skl{0%{background-position:100% 0}100%{background-position:0 0}}
+.btn,.tb,.tl button,.hs button,.ft button,.fts button,.bn button,.seg button,.nav button{transition:transform .12s ease,background-color .2s ease,box-shadow .2s ease,color .2s ease}
+.btn:active,.tb:active,.tl button:active,.hs button:active,.ft button:active,.fts button:active,.bn button:active,.seg button:active,.nav button:active{transform:scale(.96)}
+details[open]>:not(summary){animation:dIn .22s ease}
+@keyframes dIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+img[data-fid]:not([src]),img[data-tfid]:not([src]){display:block;min-height:120px;aspect-ratio:3/4;width:100%;border-radius:12px;color:transparent;background:linear-gradient(90deg,var(--chip,#eee) 30%,var(--bg,#f6f6f6) 50%,var(--chip,#eee) 70%);background-size:300% 100%;animation:skl 1.2s linear infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 /* ===== Layout Premium (12/2026) ===== */
 :root{--bg:#f4f1f2;--bd:#ece6e9;--sf:#f7f2f4;--mu:#7a6f75;--sh:0 1px 2px rgba(35,26,30,.04),0 8px 24px rgba(35,26,30,.07);--navbg:rgba(255,255,255,.9);--chip:#f1e9ec;--inp:#f6f0f3}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh:0 1px 0 rgba(255,255,255,.04) inset,0 10px 26px rgba(0,0,0,.38);--navbg:rgba(32,18,26,.9);--chip:#2c1a23;--inp:#2a1820;--bd:#33212b}}
@@ -137,9 +147,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac)}
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 06/12 22h08</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 07/12 15h20</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
+<div id="hE" class="card er" hidden></div>
 <div class="tl" id="hT" role="group" aria-label="Pendências"></div>
 <div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>Seus alunos</b><span class="mu" id="hC"></span></div><div class="hs" id="hS"></div><div class="row"><button class="btn" id="hA" type="button">Adicionar aluno</button><button class="btn s" id="hM" type="button">Montar treino</button></div></div>
 <div class="card" id="hE"></div>
@@ -497,7 +508,7 @@ const bil=e=>{const b=BIL[e.n];if(!b)return e;const o={...e};if(!o.mv||/unilater
 const eff=()=>{EX=BASE.filter(e=>!DB.del.includes(e.n)).map(e=>bil({...e,...(DB.ed[e.n]||{})})).concat(DB.add)};eff();
 const sfx=e=>e.e==='h'?' Hammer Strength':'',YT=e=>'https://www.youtube.com/results?search_query='+encodeURIComponent(e.n+sfx(e)+' execução'),GI=e=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(e.n+sfx(e)),vu=e=>/^https?:\/\//i.test(e.vid||'')?e.vid:YT(e);
 const isMv=u=>/^https:\/\/[^\s"]+\.(mp4|webm)(\?|$)/i.test(u||''),okU=u=>/^(https:\/\/|data:image\/)/i.test(u||'');
-const thumb=e=>`<label class="th" title="Trocar foto, GIF ou vídeo">${isMv(e.mv)?`<video src="${esc(e.mv)}" muted loop autoplay playsinline preload="metadata"></video>`:okU(e.mv)?`<img src="${esc(e.mv)}" alt="" loading="lazy">`:okU(e.img)?`<img src="${esc(e.img)}" alt="" loading="lazy">`:'<span>Sem mídia<br>Adicionar</span>'}<input type="file" accept="image/*,video/mp4,video/webm" hidden onchange="up(${EX.indexOf(e)},this)"></label>`;
+const thumb=e=>`<label class="th" title="Trocar foto, GIF ou vídeo">${isMv(e.mv)?`<video src="${esc(e.mv)}" muted loop playsinline preload="none" data-lz></video>`:okU(e.mv)?`<img src="${esc(e.mv)}" alt="" loading="lazy">`:okU(e.img)?`<img src="${esc(e.img)}" alt="" loading="lazy">`:'<span>Sem mídia<br>Adicionar</span>'}<input type="file" accept="image/*,video/mp4,video/webm" hidden onchange="up(${EX.indexOf(e)},this)"></label>`;
 const lks=e=>`<a href="${esc(vu(e))}" target="_blank" rel="noopener">Vídeo</a>${HURL[e.n]?` <a href="${HURL[e.n]}" target="_blank" rel="noopener">Fabricante</a>`:''}`;
 const cell=(e,asm,di,ii,j)=>`<div class="ex">${thumb(e)}<div>${esc(e.n)}${e.e==='h'?'<span class="tg">Hammer</span>':''}${asm&&e.u?' (unilateral)':''}<br><small>${esc(e.f)}${e.l?', alongado':''}</small><div class="lk">${lks(e)}<button class="wk nop" onclick="trc(${di},${ii},${j})">Trocar</button></div></div></div>`;
 function sv(){try{ST.setItem(BK,JSON.stringify(DB))}catch(e){$('bm').textContent='Espaço do navegador cheio: a alteração vale só até fechar a página.'}
@@ -769,6 +780,32 @@ const sbQ=x=>encodeURIComponent(x),sbUp={method:'POST',headers:{Prefer:'resoluti
 const sbCol=()=>({doc:id=>({get:async()=>{const a=await sbF('docs?select=data&id=eq.'+sbQ(id));return{exists:!!(a&&a.length),data:()=>a[0].data}},
  set:async d=>{await sbF('docs?on_conflict=owner,id',{...sbUp,body:JSON.stringify({owner:SBS.uid,id,data:d,updated_at:new Date().toISOString()})})},
  delete:async()=>{await sbF('docs?id=eq.'+sbQ(id),{method:'DELETE'})}})});
+
+/* ---- registro de erros: manda para a tabela "erros" do Supabase (no máximo 5 por abertura do app) ---- */
+const ERQ={n:0,v:{}},erIgn=/ResizeObserver|^Script error\.?$|Load failed|Failed to fetch|NetworkError|AbortError/i;
+function erOn(){addEventListener('error',e=>{if(e.target&&e.target!==window)return;erLog(e.message,(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno+(e.error&&e.error.stack?' | '+e.error.stack.split('\n').slice(1,3).join(' ').trim():''))},true);
+ addEventListener('unhandledrejection',e=>{const r=e.reason;erLog('Promise: '+(r&&r.message||r),r&&r.stack?r.stack.split('\n').slice(1,3).join(' ').trim():'')})}
+async function erLog(msg,src){try{msg=String(msg||'').trim().slice(0,500);if(!msg||erIgn.test(msg)||ERQ.v[msg]||ERQ.n>=5||!SBS)return;ERQ.v[msg]=1;ERQ.n++;
+ await sbF('rpc/log_erro',{method:'POST',body:JSON.stringify({p_app:'treinador',p_k:null,p_ver:BUILD,p_msg:msg,p_src:String(src||'').slice(0,300),p_ua:navigator.userAgent.slice(0,200)})})}catch(e){}}
+erOn();
+let ERT=0,ERL=[];
+async function erCheck(f){if(!SBS||(!f&&Date.now()-ERT<3e5))return erDraw();ERT=Date.now();
+ try{const d=new Date(Date.now()-7*864e5).toISOString();ERL=await sbF('erros?select=id,created_at,app,k,ver,msg,src,n&order=created_at.desc&limit=30&created_at=gte.'+sbQ(d))||[];
+  const c=acCfg(),m={};for(const n of Object.keys(c.us||{})){try{m[await acLk(c.us[n])]=n}catch(e){}}ERL.forEach(r=>r.nm=r.app==='treinador'?'Seu app':(m[r.k]||'Aluno'))}catch(e){ERL=[]}erDraw()}
+function erDraw(){const el=$('hE');if(!el)return;if(!ERL.length){el.hidden=true;el.innerHTML='';return}
+ const tot=ERL.reduce((t,r)=>t+(r.n||1),0),dt=s=>new Date(s).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+ el.hidden=false;el.innerHTML=`<details><summary><b>Erros nos apps</b> <span class="mu">${tot} nos últimos 7 dias</span></summary>
+ <p class="mu" style="margin:8px 0">São falhas que aconteceram no app de alguém. Os dados dos alunos não são afetados. Se repetir, me mande print desta lista para eu corrigir.</p>
+ <ul class="erl">${ERL.map(r=>`<li><b>${esc(r.nm)}</b> <span class="mu">${dt(r.created_at)}${r.n>1?' · '+r.n+'×':''}${r.ver?' · versão '+esc(r.ver):''}</span><br><code>${esc(r.msg)}</code>${r.src?`<br><small class="mu">${esc(r.src)}</small>`:''}</li>`).join('')}</ul>
+ <button type="button" class="btn s" id="erX">Limpar lista</button></details>`;
+ $('erX').onclick=async()=>{if(!confirm('Apagar a lista de erros?'))return;try{await sbF('erros?id=gte.0',{method:'DELETE'});ERL=[];erDraw()}catch(e){alert('Não consegui limpar agora.')}}}
+
+/* ---- movimento: animações leves e vídeos que só tocam quando aparecem na tela ---- */
+const MOV=()=>{try{return!matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return true}};
+function entra(el){try{if(!el||!MOV()||!el.animate)return;el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.7,.2,1)'})}catch(e){}}
+const VIO=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==='none')v.preload='metadata';if(MOV())v.play().catch(()=>{})}else if(!v.paused)v.pause()}),{rootMargin:'150px'}):null;
+let VIOq=0;function vidObs(){VIOq=0;if(!VIO)return;document.querySelectorAll('video[data-lz]:not([data-ob])').forEach(v=>{v.dataset.ob=1;VIO.observe(v)})}
+try{new MutationObserver(()=>{if(!VIOq){VIOq=1;requestAnimationFrame(vidObs)}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 let SBPB=0;
 async function sbPull(){if(!SBS||SBPB)return;SBPB=1;try{const L=await sbF('prog?select=k,id,c');const ok=[];
  for(const r of L||[]){try{const x=await acImport(r.c);ok.push(x.nome+(x.ns?' (+'+x.ns+' treino'+(x.ns>1?'s':'')+')':'')+(x.an?' (anamnese nova)':'')+(x.ft?' (foto nova)':''));await sbF('prog?k=eq.'+sbQ(r.k)+'&id=eq.'+sbQ(r.id),{method:'DELETE'})}catch(e){}}
@@ -956,7 +993,7 @@ function neve(on){const rm=window.matchMedia&&matchMedia('(prefers-reduced-motio
   for(const f of F){f.y+=f.v*dt;f.a+=f.s*dt;f.x+=Math.sin(f.a)*.35*dt;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}if(f.x<-6)f.x=W+6;if(f.x>W+6)f.x=-6;c.beginPath();c.arc(f.x,f.y,f.r,0,6.283);c.fillStyle='rgba('+col+','+f.o+')';c.fill()}};
  st.raf=requestAnimationFrame(tick)}
 natalLogo();setTimeout(()=>{try{const h=$('pH');neve(h&&!h.hidden)}catch(e){}},400);
-function tab(k){try{neve(k==='H')}catch(e){}$('pH').hidden=k!=='H';$('pT').hidden=k!=='T';$('pA').hidden=k!=='A';$('pM').hidden=k!=='M';$('tH').setAttribute('aria-selected',k==='H');$('tT').setAttribute('aria-selected',k==='T');$('tA').setAttribute('aria-selected',k==='A');$('tM').setAttribute('aria-selected',k==='M');if(k==='A')alList();if(k==='H')hRender();scrollTo(0,0)}
+function tab(k){try{neve(k==='H')}catch(e){}$('pH').hidden=k!=='H';$('pT').hidden=k!=='T';$('pA').hidden=k!=='A';$('pM').hidden=k!=='M';$('tH').setAttribute('aria-selected',k==='H');$('tT').setAttribute('aria-selected',k==='T');$('tA').setAttribute('aria-selected',k==='A');$('tM').setAttribute('aria-selected',k==='M');if(k==='A')alList();if(k==='H')hRender();scrollTo(0,0);entra($('p'+k))}
 function walUpd(){const n=($('sv').value||$('nome').value||'').trim(),s=ld()[n],u=s&&!s.del?waUrl(n,s.tel):'',a=$('wal');a.hidden=!u;if(u)a.href=u}
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dn=(a,b)=>Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5),dfmt=d=>d?d.split('-').reverse().join('/'):'';
@@ -1396,7 +1433,7 @@ function afShow(v){$('alv').hidden=v!=='l';$('acad').hidden=v!=='f';$('afc').hid
 function afList(){FI=null;afShow('l');alList();scrollTo(0,0)}
 function afOpen(n){alForm(n);$('amg').textContent='';afShow('f');scrollTo(0,0);if(!n)$('an').focus()}
 function afBack(){const a=ld();if(FI&&a[FI]&&!a[FI].del)afFicha(FI,FT);else afList()}
-function afFicha(n,t,keep){FI=n;FT=t||'r';if(!keep){CM=null;FD=null;FYV=false;AVO=null;AVC=null;AVX=false;ANO=null;ANE=null;ANX=false}afShow('p');afRender();scrollTo(0,0)}
+function afFicha(n,t,keep){FI=n;FT=t||'r';if(!keep){CM=null;FD=null;FYV=false;AVO=null;AVC=null;AVX=false;ANO=null;ANE=null;ANX=false}afShow('p');afRender();scrollTo(0,0);entra($('afc'))}
 function fbAll(){const q=rd('gt_freq'),o=[];for(const n in q)(q[n]||[]).forEach(x=>{if(x&&!x.x&&((x.fb&&(x.fb.i||x.fb.c))||(!x.man&&x.dur>0)))o.push(Object.assign({n},x))});return o}
 const fbT=x=>{const f=x.fb||{},dy=fbDay(x.n,x);return[(FBL[f.i]||(f.c?'Comentário':'Treino concluído'))+(dy?' · '+dy:''),dfmt(x.d)+(x.dur?' · '+x.dur+' min':'')+(x.sr?' · '+x.sr+' séries':'')+(x.vl?' · '+Math.round(x.vl).toLocaleString('pt-BR')+' kg':'')+(f.c?' · “'+String(f.c).slice(0,100)+'”':'')]};
 const MES3=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -1809,7 +1846,7 @@ function hData(){const a=ld(),pl=rd(PLK),av=rd(AVK),D=864e5,hoje=new Date();hoje
  try{const K=rd('gt_ck'),w0=wkS(ymd(new Date()));acs.forEach(n=>{if(!a[n]||a[n].del||stOf(a[n])!=='a'||!pl[n])return;const L=((K[n]||{}).ck||[]).filter(x=>!x.x).sort((x,y)=>String(x.d).localeCompare(String(y.d))),u=L[L.length-1];if(u&&wkS(u.d)===w0){g.ck.push({n,t:'Check-in desta semana: '+(u.peso?String(u.peso).replace('.',',')+' kg':'sem peso')+(u.di?' · dieta '+u.di+'/5':'')+(u.c?' · "'+String(u.c).slice(0,60)+'"':''),k:1})}else{const sem=u?Math.floor((pa(w0)-pa(wkS(u.d)))/(7*D)):99;if(hoje.getDay()===0||hoje.getDay()>=5||sem>=2)g.ck.push({n,t:u?'Sem check-in há '+sem+' semana'+(sem>1?'s':''):'Nunca fez check-in',k:-sem,w:'Olá, {nome}! Quando puder, faça o check-in da semana no app (aba Treino). Leva 1 minuto e me ajuda a ajustar seu plano.'})}})}catch(e){}
  for(const k in g)g[k].sort((x,y)=>x.k-y.k||x.n.localeCompare(y.n,'pt-BR'));
  return{a,at,ina,g}}
-function hRender(){try{
+function hRender(){erCheck();try{
  const h=new Date().getHours();$('hG').textContent=h<12?'Bom dia,':h<18?'Boa tarde,':'Boa noite,';
  const{a,at,ina,g}=hData(),tot=Object.keys(a).filter(n=>!a[n].del).length;
  $('hT').innerHTML=Object.keys(HG).map(k=>{const c=HG[k][1].reduce((t,x)=>t+g[x].length,0);return`<button type="button" data-k="${k}" aria-pressed="${HF===k}" aria-label="${HG[k][0]}: ${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${HI[HG[k][2]]}</svg>${HG[k][0]}${c?`<span class="bd" aria-hidden="true">${c}</span>`:''}</button>`}).join('');
@@ -1861,7 +1898,7 @@ try{gate(!window.claude&&!SBS)}catch(e){}
 csInit();
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612062208';
+const BUILD='202612071520';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';
