@@ -100,6 +100,33 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 .kv{display:grid;grid-template-columns:minmax(100px,max-content) 1fr;gap:6px 14px;margin:0}.kv dt{color:var(--mu);font-size:13px}.kv dd{margin:0;word-break:break-word}
 @media print{.tabs,.bn,#pA,#pM{display:none}#in,#bk,.mac,.chips.w2,.nop{display:none}.card{break-inside:avoid}}
 .lgw{position:relative;display:inline-block;line-height:0;max-width:100%}.lgw .gorro{position:absolute;left:31%;top:-3%;width:42%;height:auto;transform:rotate(8deg);pointer-events:none}#neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+/* ===== Layout Premium (12/2026) ===== */
+:root{--bg:#f4f1f2;--bd:#ece6e9;--sf:#f7f2f4;--mu:#7a6f75;--sh:0 1px 2px rgba(35,26,30,.04),0 8px 24px rgba(35,26,30,.07);--navbg:rgba(255,255,255,.9);--chip:#f1e9ec;--inp:#f6f0f3}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh:0 1px 0 rgba(255,255,255,.04) inset,0 10px 26px rgba(0,0,0,.38);--navbg:rgba(32,18,26,.9);--chip:#2c1a23;--inp:#2a1820;--bd:#33212b}}
+:root[data-theme="dark"]{--sh:0 1px 0 rgba(255,255,255,.04) inset,0 10px 26px rgba(0,0,0,.38);--navbg:rgba(32,18,26,.9);--chip:#2c1a23;--inp:#2a1820;--bd:#33212b}
+.br{background:linear-gradient(135deg,#6b0d33 0%,#3d0418 100%);border-bottom:0;box-shadow:0 -1px 0 #ffd72f inset,0 6px 20px rgba(61,4,24,.25);border-radius:0 0 22px 22px;padding:12px 14px}
+.br img{max-height:58px;width:auto}
+.card{border:0;border-radius:18px;box-shadow:var(--sh)}
+.btn{border-radius:12px;padding:10px 16px}
+.btn:not(.s){box-shadow:0 4px 12px rgba(86,7,38,.18)}
+.btn.s,.wk{border:0;background:var(--chip)}
+.tb{border:0;border-radius:12px;box-shadow:var(--sh)}
+.tl button{border:0;border-radius:16px;box-shadow:var(--sh);padding:14px 6px 11px}
+.tl button svg{width:38px;height:38px;padding:8px;border-radius:12px;background:var(--chip)}
+.tl button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ac) inset,var(--sh)}
+.hs button,.ft button,.fts button{border-radius:999px}
+.hs button:not([aria-pressed=true]),.fts button:not([aria-pressed="true"]){border-color:transparent;background:var(--chip)}
+.ft button{border-radius:12px;border:0;box-shadow:var(--sh)}
+input,select,textarea{border-radius:10px;background:var(--inp);border-color:transparent}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.syb{border-radius:10px}
+.hh h1{font-size:28px}
+.hg{letter-spacing:.06em}
+.bn{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:4px;border:0;border-radius:22px;background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(35,26,30,.18)}
+.bn button{border-radius:18px}
+.bn button[aria-selected=true],.bn button[aria-current=page],.bn button[aria-pressed=true]{background:var(--chip);color:var(--ac)}
+.w{padding-bottom:110px}
+@media print{.card{box-shadow:none;border:1px solid #ddd}.br{border-radius:0}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
@@ -110,7 +137,7 @@ details.dt{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}summa
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 06/12 22h03</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 06/12 22h08</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div class="tl" id="hT" role="group" aria-label="Pendências"></div>
@@ -1834,7 +1861,7 @@ try{gate(!window.claude&&!SBS)}catch(e){}
 csInit();
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612062203';
+const BUILD='202612062208';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';
