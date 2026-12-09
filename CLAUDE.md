@@ -23,6 +23,7 @@ Dois apps de página única, publicados pelo GitHub Pages deste repositório:
 - `dev/smoke.sh` + `dev/smoke.js` + `dev/mock.py`: teste rápido com um Supabase simulado.
 - `dev/chk_syntax.py`: confere a sintaxe de todos os `<script>`.
 - `dev/supabase-config.sql`: tabelas e regras do banco (referência).
+- `dev/BASE.md`: regras de treino e nutrição extraídas dos livros do Wanderlei. **Leia antes de mexer no montador de treino ou na dieta.**
 
 Os scripts usam os caminhos do ambiente de trabalho original (`/home/claude/...`, `/mnt/user-data/outputs/...`). Num ambiente novo, recrie essa estrutura a partir de `dev/` antes de rodar.
 
