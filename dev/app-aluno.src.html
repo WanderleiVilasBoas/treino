@@ -227,6 +227,10 @@ async function fetchFile(){const r=await fetch(new URL('treinos.json',location.h
 const SBD={url:'https://cgaywmsyezaijnjifaaq.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNnYXl3bXN5ZXphaWpuamlmYWFxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0ODAxMjMsImV4cCI6MjExMTA1NjEyM30.SKsckNh0YZverEgf4ertSO8n4Pj11avT6ySKLZ46X3Y'},sbCfg=()=>{try{return JSON.parse(LS.g('ga_sb')||'null')||SBD}catch(e){return SBD}};
 async function sbRpc(c,fn,body){const r=await fetch(c.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign({apikey:c.key,'Content-Type':'application/json'},/^sb_/.test(c.key)?{}:{Authorization:'Bearer '+c.key}),body:JSON.stringify(body)});if(!r.ok)throw new Error('rpc '+r.status);const t=await r.text();return t?JSON.parse(t):null}
 
+/* ---- exercícios renomeados (nome antigo → nome do banco). Converte cargas e histórico antigos para não perder a evolução. ---- */
+const EXREN={'Elevação de quadril (máquina)':'Elevação pélvica','Pullover (máquina)':'Pullover (Hammer)'};
+function exRenCg(cg){if(!cg||typeof cg!=='object')return cg;const r={};for(const k in cg){const p=k.split('|'),n=p.slice(2).join('|'),nn=EXREN[n];if(!nn){r[k]=cg[k];continue}const kk=p[0]+'|'+p[1]+'|'+nn;if(!(kk in cg)&&!(kk in r))r[kk]=cg[k]}return r}
+function exRenSes(L){(L||[]).forEach(x=>{if(x&&Array.isArray(x.ex))x.ex.forEach(e=>{if(Array.isArray(e)&&EXREN[e[0]])e[0]=EXREN[e[0]]})});return L}
 /* ---- exercícios com carga de ajuda (flexão nórdica, graviton, "assistido"): quanto MENOS carga, melhor.
    O peso do corpo (0 kg de ajuda) é a meta. A pontuação compara séries: (70 − ajuda) × (1 + reps/30). ---- */
 const INVX=n=>/n[óo]rdica|assistid|graviton/i.test(n||'');
@@ -278,7 +282,7 @@ async function tryLogin(us,pw,keep){const b=$('lb'),e=$('le');b.disabled=true;e.
   AUTH.n=0;await start(r.obj,str,keep?r.raw:null,user)}
  catch(err){AUTH.n++;b.disabled=false;const m=err&&err.message;e.textContent=m==='zip'?'Este navegador é antigo demais. Atualize o navegador.':m==='nouser'?'Usuário não encontrado. Confira com seu treinador.':m==='net'?'Não consegui carregar seu treino agora. Confira a internet e tente de novo.':'Senha incorreta. Confira e tente de novo.';const lp=$('lp');if(lp)lp.select()}}
 async function start(obj,str,raw,user){P=obj;trBar();LS.s('ga_blob',str);LS.d('ga_pend');if(raw)LS.s('ga_key',raw);else LS.d('ga_key');if(user)LS.s('ga_user',user);else LS.d('ga_user');LS.s('ga_hint',String(P.nome||'').split(/\s+/)[0]);
- S=Object.assign(newS(),js(LS.g(sk()),{}));S.ses=S.ses||[];S.cg=S.cg||{};S.ck=S.ck||[];S.dm=S.dm||{};if(S.tema)document.documentElement.dataset.theme=S.tema;hsMerge();auMergeP();save();V='treino';nav();draw();LR=Date.now();stSync()}
+ S=Object.assign(newS(),js(LS.g(sk()),{}));S.ses=exRenSes(S.ses||[]);S.cg=exRenCg(S.cg||{});S.ck=S.ck||[];S.dm=S.dm||{};if(S.tema)document.documentElement.dataset.theme=S.tema;hsMerge();auMergeP();save();V='treino';nav();draw();LR=Date.now();stSync()}
 async function autoLogin(){const blob=LS.g('ga_blob'),raw=LS.g('ga_key'),pend=LS.g('ga_pend');
  if(pend||!blob||!raw){loginView();return}
  try{const r=await openBlob(blob,null,raw);await start(r.obj,blob,raw,fUS());refresh(true)}catch(e){LS.d('ga_key');loginView()}}

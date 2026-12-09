@@ -801,6 +801,10 @@ const VIO=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=
 let VIOq=0;function vidObs(){VIOq=0;if(!VIO)return;document.querySelectorAll('video[data-lz]:not([data-ob])').forEach(v=>{v.dataset.ob=1;VIO.observe(v)})}
 try{new MutationObserver(()=>{if(!VIOq){VIOq=1;requestAnimationFrame(vidObs)}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 
+/* ---- exercícios renomeados (nome antigo → nome do banco). Converte cargas e histórico antigos para não perder a evolução. ---- */
+const EXREN={'Elevação de quadril (máquina)':'Elevação pélvica','Pullover (máquina)':'Pullover (Hammer)'};
+function exRenCg(cg){if(!cg||typeof cg!=='object')return cg;const r={};for(const k in cg){const p=k.split('|'),n=p.slice(2).join('|'),nn=EXREN[n];if(!nn){r[k]=cg[k];continue}const kk=p[0]+'|'+p[1]+'|'+nn;if(!(kk in cg)&&!(kk in r))r[kk]=cg[k]}return r}
+function exRenSes(L){(L||[]).forEach(x=>{if(x&&Array.isArray(x.ex))x.ex.forEach(e=>{if(Array.isArray(e)&&EXREN[e[0]])e[0]=EXREN[e[0]]})});return L}
 /* ---- exercícios com carga de ajuda (flexão nórdica, graviton, "assistido"): quanto MENOS carga, melhor.
    O peso do corpo (0 kg de ajuda) é a meta. A pontuação compara séries: (70 − ajuda) × (1 + reps/30). ---- */
 const INVX=n=>/n[óo]rdica|assistid|graviton/i.test(n||'');
@@ -1711,6 +1715,7 @@ if($('xaL'))$('xaL').onclick=async()=>{const m=$('xaM'),n=ACN,pw=$('xaS').value;
 async function acDecP(c){const u=aub(c.replace(/^GP1\./,'')),body=u.slice(1);return JSON.parse(new TextDecoder().decode(u[0]===1?await aunzip(body):body))}
 async function acImport(txt){const m=String(txt||'').match(/GP1\.[A-Za-z0-9_-]{20,}/);if(!m)throw new Error('Não encontrei o código GP1 na mensagem.');
  let o;try{o=await acDecP(m[0])}catch(e){throw new Error('O código está incompleto ou corrompido. Peça para o aluno enviar de novo.')}
+ o.cg=exRenCg(o.cg);exRenSes(o.ses);
  const a=ld(),nome=Object.keys(a).find(n=>!a[n].del&&acSlug(n)===o.id);if(!nome)throw new Error('Não achei o aluno deste código ('+String(o.id||'?')+') no cadastro.');
  const c=lgl();c[nome]=c[nome]||{};let nc=0;for(const k in(o.cg||{})){const rows=(o.cg[k]||[]).filter(r=>r&&(r[0]!==''||r[1]!==''));if(rows.length){c[nome][k]=o.cg[k];nc++}}ST.setItem(LK,JSON.stringify(c));
  const q=rd('gt_freq');q[nome]=q[nome]||[];let ns=0;(o.ses||[]).filter(x=>!(x&&x.sr===0&&!x.man&&Array.isArray(x.ex)&&!x.ex.length)).forEach(x=>{const y=q[nome].find(z=>z.id===x.id);if(!y){q[nome].push(x);if(!x.x)ns++}else if((x.u||0)>(y.u||0)){const f0=JSON.stringify(y.fb);Object.assign(y,x);if(JSON.stringify(y.fb)!==f0)delete y.rs}});ST.setItem('gt_freq',JSON.stringify(q));
