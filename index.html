@@ -289,9 +289,11 @@ async function autoLogin(){const blob=LS.g('ga_blob'),raw=LS.g('ga_key'),pend=LS
 function logout(){LS.d('ga_tr');const tb=$('trb');if(tb)tb.remove();if(TI)clearInterval(TI);['ga_key','ga_user','ga_blob','ga_pend','ga_hint'].forEach(k=>LS.d(k));P=null;S=null;loginView()}
 let LR=0;
 async function refresh(force){const us=fUS(),raw=LS.g('ga_key');if(!us||!raw||!P||!S||S.act)return;if(!force&&Date.now()-LR<120000)return;LR=Date.now();stSync();
- try{const x=await viaFile(us,null,raw),nu=x.r.obj;if(nu.rev===P.rev&&!!nu.pend===!!P.pend){if(nu.tk&&nu.tk!==P.tk){P.tk=nu.tk;LS.s('ga_blob',x.str);autoEnv(500)}return}if(S.act)return;
+ try{const x=await viaFile(us,null,raw),nu=x.r.obj;if(INAT){location.reload();return}if(nu.rev===P.rev&&!!nu.pend===!!P.pend){if(nu.tk&&nu.tk!==P.tk){P.tk=nu.tk;LS.s('ga_blob',x.str);autoEnv(500)}return}if(S.act)return;
   const was=!!P.pend;P=nu;LS.s('ga_blob',x.str);LS.s('ga_hint',String(P.nome||'').split(/\s+/)[0]);hsMerge();auMergeP();if(V==='prog'&&P.pend)V='treino';nav();draw();toast(was&&!P.pend?'Seu treino chegou!':'Seu treino foi atualizado')}
- catch(e){if(e&&e.name==='OperationError')toast('Seu acesso mudou. Toque em Sair e entre com a nova senha.')}}
+ catch(e){if(e&&e.name==='OperationError')toast('Seu acesso mudou. Toque em Sair e entre com a nova senha.');else if(e&&(e.message==='nouser'||e.message==='http'))inatView()}}
+/* acesso inativado pelo treinador: bloqueia a tela, mas guarda tudo no celular para voltar se ele reativar */
+let INAT=0;function inatView(){INAT=1;tickStop&&tickStop();$('nav').hidden=true;const nm=esc(String((P&&P.nome)||'').split(/\s+/)[0]);$('app').innerHTML=`<div class="card" style="margin-top:24px;text-align:center"><h2>Acesso inativo</h2><p>${nm?nm+', seu':'Seu'} acesso ao app está inativo no momento. Fale com seu personal para voltar a treinar por aqui.</p><p class="mu"><small>Seus treinos e cargas continuam guardados neste celular.</small></p><div class="row" style="justify-content:center"><button onclick="location.reload()">Tentar de novo</button><button class="s" onclick="logout()">Sair</button></div></div>`}
 
 /* ---------- navegação ---------- */
 const IC={treino:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',prog:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',aval:'<path d="M5 20V10M12 20V4M19 20v-7"/>',dieta:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2.2 1.2-3.5 3.6-3.5 7v3H17"/>',mais:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/>'};
@@ -872,7 +874,7 @@ function trBar(){let b=$('trb');if(!LS.g('ga_tr')){if(b)b.remove();return}if(!b)
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!window.claude)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612091458';
+const BUILD='202612091515';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';

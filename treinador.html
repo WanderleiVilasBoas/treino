@@ -147,7 +147,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac)}
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 09/12 14h58</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 09/12 15h15</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div id="hE" class="card er" hidden></div>
@@ -1518,7 +1518,7 @@ function afRender(){avFix();const n=FI,a=ld(),s=a[n];if(!s||s.del){afList();retu
  else{b=kv([['Início',s.ci?dfmt(s.ci):''],['Fim',s.cf?dfmt(s.cf):''],['Valor',moeda(s.val)],['Vencimento',s.ven?'dia '+s.ven:'']])+`<div class="row"><button class="btn" data-f="ct">Gerar contrato (PDF)</button></div>`}
  $('afc').innerHTML=`<div class="card"><button class="btn s" data-f="back" type="button">‹ Alunos</button>
  <div class="fh" style="margin-top:12px"><button type="button" class="av" data-f="foto" aria-label="${fotoOf(n)?'Trocar':'Adicionar'} foto de ${esc(n)}">${avHtml(n)}</button><div style="min-width:0;flex:1"><h2 style="word-break:break-word">${esc(n)}</h2><small class="mu">${esc([s.mod||'',STS[stOf(s)]].filter(Boolean).join(' · '))}</small><small class="mu" style="display:block">Toque na foto para ${fotoOf(n)?'trocar':'adicionar'}. Ela fica só neste navegador.</small></div>${u?`<a class="wi" href="${u}" target="_blank" rel="noopener noreferrer" aria-label="Abrir o WhatsApp de ${esc(n)}">${WAI}</a>`:''}</div>
- <div class="row"><button class="btn" data-f="edit" type="button">Editar cadastro</button>${(()=>{const m=acMsg(n),w=m&&waUrl(n,s.tel,m);return w?`<a class="btn a" style="text-decoration:none" href="${esc(w)}" target="_blank" rel="noopener noreferrer">Enviar acesso no WhatsApp</a>`:''})()}${acViewBtn(n)}<button class="btn s" data-f="del" type="button">Excluir</button>${fotoOf(n)?'<button class="btn s" data-f="fotox" type="button">Remover foto</button>':''}</div>
+ <div class="row"><button class="btn" data-f="edit" type="button">Editar cadastro</button>${(()=>{const m=acMsg(n),w=m&&waUrl(n,s.tel,m);return w?`<a class="btn a" style="text-decoration:none" href="${esc(w)}" target="_blank" rel="noopener noreferrer">Enviar acesso no WhatsApp</a>`:''})()}${acViewBtn(n)}${stOf(s)==='e'?'<button class="btn" data-f="reat" type="button">Reativar aluno</button>':'<button class="btn s" data-f="inat" type="button">Inativar aluno</button>'}<button class="btn s" data-f="del" type="button">Excluir</button>${fotoOf(n)?'<button class="btn s" data-f="fotox" type="button">Remover foto</button>':''}</div>
  ${avDraft(n)?'<div class="wn"><p><b>Medidas sem avaliação salva.</b> Este aluno tem medidas preenchidas, mas nenhuma avaliação no histórico. O app do aluno só mostra avaliações salvas.</p><button class="btn" data-f="avs" type="button">Salvar avaliação agora</button></div>':''}
  <div id="afm" class="mu" role="status"></div>
  <div class="hs ft" role="group" aria-label="Seções da ficha">${FTG.map(([k,l,sub])=>`<button type="button" data-f="t_${k}" aria-pressed="${sub.includes(FT)}">${l}</button>`).join('')}</div>${(()=>{const gr=FTG.find(x=>x[2].includes(FT));return gr&&gr[2].length>1?`<div class="fts" role="group" aria-label="${esc(gr[1])}">${gr[2].map(k=>`<button type="button" data-f="t_${k}" aria-pressed="${FT===k}">${FTS[k]}</button>`).join('')}</div>`:''})()}
@@ -1549,6 +1549,8 @@ $('afc').onclick=e=>{const b=e.target.closest('button[data-f]');if(!b)return;con
  else if(k==='avs'){const pl=rd(PLK)[n],c=avDraft(n);if(c){setProf(Object.assign({},c,{nome:n}));rf();$('sv').value=n;avSave();const m=$('avm').textContent;afRender();$('afm').textContent=/salva no histórico/.test(m)?m+' Publique em Mais > App do aluno para o aluno ver.':m}}
  else if(k==='edit')afOpen(n);else if(k==='tr')alPlan(n);else if(k==='ac')acOpen(n);else if(k==='ct')ctPdf(n);
  else if(k==='av'){alOpen(n);try{const d=$('av').closest('details');d.open=true;d.scrollIntoView()}catch(x){}}
+ else if(k==='inat'){if(b.dataset.c)alSts(n,'e');else{b.dataset.c='1';b.textContent='Confirmar: inativar';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Inativar aluno'}},4000)}}
+ else if(k==='reat')alSts(n,'a')
  else if(k==='del'){if(b.dataset.c){alDel(n);afList()}else{b.dataset.c='1';b.textContent='Confirmar exclusão';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Excluir'}},4000)}}};
 $('afc').onchange=e=>{if(e.target.id==='apx'){PGX=+e.target.value;afRender()}else if(e.target.id==='rmsel'){RMT.ym=e.target.value;afRender()}else if(e.target.id==='avcb'&&AVC){AVC.b=e.target.value;afRender()}};
 $('afc').oninput=e=>{if(e.target.id!=='afn')return;const n=FI,v=e.target.value;clearTimeout(NT);NT=setTimeout(()=>ntSave(n,v),600)};
@@ -1579,6 +1581,10 @@ function alSave(gen){const m=$('amg'),nome=$('an').value.trim(),v=i=>$(i).value.
   a[nome]=Object.assign({pri:[],les:[]},ex,d);delete a[nome].del;ST.setItem(KEY,JSON.stringify(a));rf();if($('aac').checked)acEnsure(nome);else{const cc=acCfg();if(cc.us&&cc.us[nome]){delete cc.us[nome];cc.u=Date.now();ST.setItem('gt_acesso',JSON.stringify(cc))}}
   const ed=!!ALE;alForm(null);alList();walUpd();m.textContent='';afFicha(nome,ed?FT:'r');$('afm').textContent=ed?'Alterações salvas.':'Aluno cadastrado.';if(gen===true)ctPdf(nome)}catch(e){m.textContent='Não foi possível salvar neste navegador.'}}
 function alOpen(n){const p=ld()[n];if(!p)return;setProf(p);rf();$('sv').value=n;tab('T');$('msg').textContent='Aluno '+n+' carregado.';avH();walUpd();$('in').scrollIntoView()}
+function alSts(n,st){try{const a=ld();if(!a[n])return;a[n]=Object.assign({},a[n],{sts:st,u:Date.now()});ST.setItem(KEY,JSON.stringify(a));rf();alList();walUpd();try{if(FI===n)afRender()}catch(e){}
+ const nm=n.split(' ')[0],m=st==='e'?'Aluno inativado: '+nm+'. O app para de abrir o treino; os dados continuam guardados.':'Aluno reativado: '+nm+'. O app volta a funcionar com o mesmo usuário e senha.',us=(acCfg().us||{})[n],say=x=>{const el=$('afm');if(el)el.textContent=x};
+ if(!SBS||!us){say(m);return}say(m+' Atualizando o app...');
+ (async()=>{if(st==='e')await sbF('pub?k=eq.'+sbQ(await acLk(us)),{method:'DELETE'});else await acPublish()})().then(()=>say(m)).catch(()=>say(m+' Não consegui atualizar o app agora: toque em "Forçar publicação".'))}catch(e){const el=$('afm');if(el)el.textContent='Não foi possível mudar a situação do aluno.'}}
 function alDel(n){try{const a=ld();if(!a[n])return;a[n]=Object.assign({},a[n],{del:1,u:Date.now()});ST.setItem(KEY,JSON.stringify(a));rf();if(ALE===n)alForm(null);alList();walUpd();$('alm').textContent='Aluno excluído da lista. Planos, cargas e avaliações continuam guardados com o mesmo nome.'}catch(e){$('alm').textContent='Não foi possível excluir.'}}
 $('tT').onclick=()=>tab('T');$('tA').onclick=()=>{if($('tA').getAttribute('aria-selected')==='true')afList();else tab('A')};$('tM').onclick=()=>tab('M');$('mnv').onclick=e=>{const b=e.target.closest('button[data-m]');if(b)$(b.dataset.m).scrollIntoView({block:'start'})};
 const autoFim=()=>{const a=$('aci').value,f=$('acf');if(a&&(!f.value||f.dataset.auto===f.value)){f.value=addM(a,{'':3,t:3,s:6,a:12}[$('apl').value]);f.dataset.auto=f.value}};$('aci').onchange=autoFim;$('apl').onchange=autoFim;$('asf').onchange=alList;$('asv').onclick=()=>alSave();$('acg').onclick=()=>alSave(true);$('acn').onclick=()=>{alForm(null);$('amg').textContent='';afBack()};$('aq').oninput=alList;
@@ -1908,7 +1914,7 @@ try{gate(!window.claude&&!SBS)}catch(e){}
 csInit();
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612091458';
+const BUILD='202612091515';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';
