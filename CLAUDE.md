@@ -31,6 +31,7 @@ Os scripts usam os caminhos do ambiente de trabalho original (`/home/claude/...`
 - Tabela `docs` (owner, id, data, updated_at): dados do treinador. Cada chave `gt_*` fica em pedaços `c_<chave>_<n>` com `{s: texto JSON}` e um metadado `m_<chave>` com `{n,t}`. Ao mudar dados pelo SQL, atualize `m_<chave>.t` com o horário atual em ms, senão o app não percebe.
 - Chaves: `gt_alunos`, `gt_planos`, `gt_aval`, `gt_cargas`, `gt_anam`, `gt_acesso`, `gt_banco`, `gt_dieta`, `gt_ck`, `gt_freq`.
 - `gt_banco`: `ed` guarda ajustes (vídeo `mv`, foto etc.) **só dos exercícios que vêm no app**. Exercícios criados pelo Wanderlei ficam em `add`, e o ajuste vai **dentro do próprio item de `add`**: um `ed` com o nome deles é ignorado.
+- Renomear exercício: troque o nome em `gt_planos`, nas chaves `mi|w|nome` de `gt_cargas` e nos `ex` de `gt_freq`, e acrescente `nome antigo → novo` em `EXREN` nos dois apps (converte o que o aluno ainda tem guardado com o nome antigo). Antes, confira se algum aluno usa os dois nomes na mesma fase: aí são exercícios diferentes.
 - `pub`: plano publicado de cada aluno, **criptografado no navegador** com a senha do aluno (PBKDF2, 200 mil rodadas). `tk` guarda só o hash do código de acesso.
 - `prog` / `estado`: progresso que o aluno envia. `fotos`: fotos de evolução. `erros`: falhas capturadas nos apps (aparecem na tela inicial do treinador).
 - Funções públicas `aluno_*` e `log_erro`: o aluno não tem conta, então elas exigem o código de acesso, exceto `aluno_get`, que só devolve o texto criptografado.
