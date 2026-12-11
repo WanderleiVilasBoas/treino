@@ -525,8 +525,8 @@ function fimSessao(){const A=S.act,me=P.mesos[A.mi],d=me.ds[A.di],C=CG();let set
   if(ns){const mm=mgRef(it);exs.push([it.n,ns,Math.round(ev),mm]);if(mm)mg[mm]=(mg[mm]||0)+ns}
   if(best>0){let old=0;for(const k in C){const[a,b,...r]=k.split('|');if(r.join('|')!==it.n||k===key)continue;(C[k]||[]).forEach(x=>{old=Math.max(old,exE(it.n,x&&x[0],x&&x[1]))})}if(old>0&&best>old*1.005)prs.push(it.n)}if(A.pr&&!prs.includes(it.n)&&Object.keys(A.pr).some(z=>+z.split('|')[0]===ii))prs.push(it.n)});
  if(!sets&&!confirm('Você não marcou nenhuma série. Registrar o treino mesmo assim?'))return;
- const id=tdy()+'|'+A.di+'|'+A.t0,ses={id,d:tdy(),mi:A.mi,w:A.w,di:A.di,dur:Math.max(1,Math.round((Date.now()-A.t0)/60000)),sr:sets,vl:Math.round(vol),ex:exs,mg,u:Date.now()};
- S.ses=S.ses.filter(x=>x.id!==id);S.ses.push(ses);const rec=Object.keys(A.pr||{}).length;S.act={fin:1,res:{rec,sets,vol:Math.round(vol),prs,dur:ses.dur,nm:d.nm,sid:id,ex:exs,mg,n:sesOk().filter(x=>!x.man).length,di:A.di}};RT=null;save();draw();scrollTo(0,0);autoEnv(500)}
+ const id=tdy()+'|'+A.di+'|'+A.t0,ses={id,d:tdy(),mi:A.mi,w:A.w,di:A.di,dur:Math.max(1,Math.round((Date.now()-A.t0)/60000)),sr:sets,vl:Math.round(vol),ex:exs,mg,u:Date.now()};if(prs.length)ses.pr=prs.slice(0,8);
+ S.ses=S.ses.filter(x=>x.id!==id);S.ses.push(ses);const rec=Object.keys(A.pr||{}).length;S.act={fin:1,res:{d:tdy(),rec,sets,vol:Math.round(vol),prs,dur:ses.dur,nm:d.nm,sid:id,ex:exs,mg,n:sesOk().filter(x=>!x.man).length,di:A.di}};RT=null;save();draw();scrollTo(0,0);autoEnv(500)}
 /* ---------- cartões em formato de story (foto do treino e retrospectiva) ---------- */
 const RIG='@wanderleipersonal',RF='system-ui,-apple-system,Segoe UI,Roboto,sans-serif',RC={bg:'#1d0711',vi:'#560725',yl:'#ffd72f',mu:'#e6d3da',wh:'#fff'};
 const rvMov=()=>!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -536,7 +536,8 @@ function rTxt(c,t,x,y,o){o=o||{};const e=o.fix?1:rStep();c.save();c.globalAlpha*
  const max=o.mw||960,lh=o.lh||Math.round((o.s||40)*1.22),L=[];String(t).split('\n').forEach(par=>{let ln='';par.split(' ').forEach(w=>{const q=ln?ln+' '+w:w;if(c.measureText(q).width>max&&ln){L.push(ln);ln=w}else ln=q});L.push(ln)});
  L.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.restore();return y+(L.length-1)*lh}
 function rCorta(c,t,max){t=String(t);if(c.measureText(t).width<=max)return t;while(t.length>3&&c.measureText(t+'…').width>max)t=t.slice(0,-1);return t.trim()+'…'}
-function rLogo(c,x,y,h){const lg=document.querySelector('.br img');try{if(lg&&lg.complete&&lg.naturalWidth){const w=lg.naturalWidth*h/lg.naturalHeight;c.drawImage(lg,x,y,w,h);return w}}catch(e){}return 0}
+const LGT=new Image();LGT.src='__LOGOT__';const lgT=()=>LGT.complete&&LGT.naturalWidth?LGT:document.querySelector('.br img');
+function rLogo(c,x,y,h){const lg=lgT();try{if(lg&&lg.complete&&lg.naturalWidth){const w=lg.naturalWidth*h/lg.naturalHeight;c.drawImage(lg,x,y,w,h);return w}}catch(e){}return 0}
 function rMoldura(c,top,o){o=o||{};c.fillStyle=o.bg||RC.bg;c.fillRect(0,0,1080,1920);
  if(!o.liso){const g=c.createRadialGradient(540,-200,100,540,-200,1400);g.addColorStop(0,'rgba(86,7,37,.95)');g.addColorStop(1,'rgba(86,7,37,0)');c.fillStyle=g;c.fillRect(0,0,1080,1920)}
  rTxt(c,top,70,96,{s:30,w:600,c:'rgba(230,211,218,.85)',a:'left',fix:1});
@@ -551,21 +552,30 @@ const rKg=v=>{v=Math.round(v||0);return v>=1e6?fm(v/1e6,1).replace(/,0$/,'')+' m
 
 /* fotos do treino: ficam só neste aparelho (miniatura), nunca são enviadas ao treinador */
 const wfK=()=>'ga_wf_'+fUS(),wfAll=()=>{try{return JSON.parse(LS.g(wfK())||'[]')||[]}catch(e){return[]}};
-function wfGuarda(sid,d,img){try{const cv=document.createElement('canvas'),s=Math.min(1,360/Math.min(img.width,img.height));cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
- const L=wfAll().filter(x=>x.sid!==sid);L.push({sid,d,t:cv.toDataURL('image/jpeg',.72)});while(L.length>24)L.shift();LS.s(wfK(),JSON.stringify(L))}catch(e){}}
+function wfGuarda(sid,d,img){try{const cv=document.createElement('canvas'),s=Math.min(1,540/Math.min(img.width,img.height));cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+ const L=wfAll().filter(x=>x.sid!==sid);L.push({sid,d,t:cv.toDataURL('image/jpeg',.7)});while(L.length>24)L.shift();LS.s(wfK(),JSON.stringify(L))}catch(e){}}
 function wfImg(src){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src})}
 let WF=null;
+let WR=null;
 function wfPick(){let i=$('wfin');if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.id='wfin';i.hidden=true;document.body.appendChild(i);
- i.addEventListener('change',async()=>{const f=i.files&&i.files[0];i.value='';if(!f)return;const u=URL.createObjectURL(f);try{const img=await wfImg(u);const r=S.act&&S.act.res;if(!r)return;WF={img,st:WF&&WF.st||'f'};wfGuarda(r.sid,tdy(),img);rvAbre([{k:'wf',alt:'Foto do treino com o resumo',draw:c=>wfDraw(c,r,WF)}],{foto:1})}catch(e){toast('Não foi possível abrir a foto.')}finally{setTimeout(()=>URL.revokeObjectURL(u),3000)}})}i.click()}
-function wfDraw(c,r,W){const tr=P.tr||{},img=W.img;
- if(W.st==='p'){rMoldura(c,(r.di!=null?'Dia '+(r.di+1)+' · ':'')+dfmt(tdy()));rPolaroid(c,img,150,250,780,-3,rDia(tdy()),r.n?'Treino nº '+r.n:'');
+ i.addEventListener('change',async()=>{const f=i.files&&i.files[0];i.value='';if(!f)return;const u=URL.createObjectURL(f);try{const img=await wfImg(u);const r=WR||(S.act&&S.act.res);if(!r)return;WR=r;WF={img,st:WF&&WF.st||'f'};wfGuarda(r.sid,r.d||tdy(),img);rvAbre([{k:'wf',alt:'Foto do treino com o resumo',draw:c=>wfDraw(c,WR,WF)}],{foto:1})}catch(e){toast('Não foi possível abrir a foto.')}finally{setTimeout(()=>URL.revokeObjectURL(u),3000)}})}i.click()}
+/* reabre o cartão de um treino já feito (pelo calendário) */
+function resDe(x){const L=sesOk().filter(z=>!z.man).sort((a,b)=>String(a.d).localeCompare(String(b.d))||(a.u||0)-(b.u||0)),nm=(P.mesos[x.mi]&&P.mesos[x.mi].ds[x.di]||{}).nm||'Treino';return{rec:0,sets:x.sr||0,vol:x.vl||0,prs:Array.isArray(x.pr)?x.pr:[],dur:x.dur||0,nm,sid:x.id,ex:x.ex||[],mg:x.mg||{},n:L.indexOf(x)+1,di:x.di,d:x.d}}
+async function cardAbre(id){const x=sesOk().find(z=>z.id===id);if(!x)return;WR=resDe(x);const t=(wfAll().find(z=>z.sid===id)||{}).t;let img=null;if(t)try{img=await wfImg(t)}catch(e){}WF={img,st:WF&&WF.st||'f'};rvAbre([{k:'wf',alt:'Cartão do treino de '+dfmt(x.d),draw:c=>wfDraw(c,WR,WF)}],{foto:1})}
+function wfDraw(c,r,W){const tr=P.tr||{},img=W.img,dd=r.d||tdy();
+ if(!img){rMoldura(c,(r.di!=null?'Dia '+(r.di+1)+' · ':'')+dfmt(dd));{const e=rP(0,.3);c.save();c.globalAlpha=e;const lg=lgT();try{if(lg&&lg.naturalWidth){const h=380,w=lg.naturalWidth*h/lg.naturalHeight;c.drawImage(lg,540-w/2,260,w,h)}}catch(er){}c.restore()}
+  let y=820;rTxt(c,(r.n?'TREINO Nº '+r.n+' · ':'')+rDia(dd).toUpperCase(),540,y,{s:34,w:800,c:RC.yl});y+=110;c.font='800 84px '+RF;rTxt(c,rCorta(c,r.nm||'Treino',940),540,y,{s:84,w:800,mw:2000});y+=150;
+  if(r.vol){rTxt(c,'Você levantou',540,y,{s:40,w:600,c:RC.mu});y+=150;rTxt(c,kgF(rN(r.vol)),540,y,{s:140,w:900,c:RC.yl});y+=90;const cm=cmpFrase(r.vol,r.sid);if(cm){rTxt(c,cm,540,y,{s:42,w:700,mw:900});y+=60}}y+=60;
+  const K=[[r.dur+' min','Duração'],[String(r.sets),'Séries'],[String((r.ex||[]).length),'Exercícios']];K.forEach((k,i)=>{const x=70+i*318,e=rP(.35+i*.08,.25);c.save();c.globalAlpha=e;c.translate(0,(1-e)*50);c.fillStyle='rgba(255,255,255,.1)';rrect(c,x,y,300,150,22);c.fill();rTxt(c,k[0],x+150,y+78,{s:54,w:800,fix:1});rTxt(c,k[1],x+150,y+122,{s:28,w:500,c:RC.mu,fix:1});c.restore()});y+=220;
+  if(r.prs&&r.prs.length){c.font='700 36px '+RF;rTxt(c,'🏆 '+rCorta(c,'Recorde'+(r.prs.length>1?'s':'')+' em '+r.prs.join(', '),900),540,y,{s:36,w:700})}return}
+ if(W.st==='p'){rMoldura(c,(r.di!=null?'Dia '+(r.di+1)+' · ':'')+dfmt(dd));rPolaroid(c,img,150,250,780,-3,rDia(dd),r.n?'Treino nº '+r.n:'');
   let y=1420;rTxt(c,r.nm||'Treino',540,y,{s:64,w:800});y+=96;if(r.vol){rTxt(c,kgF(r.vol)+' levantados',540,y,{s:54,w:800,c:RC.yl});y+=76}
   rTxt(c,r.dur+' min · '+r.sets+' séries'+(r.prs&&r.prs.length?' · 🏆 '+r.prs.length+' recorde'+(r.prs.length>1?'s':''):''),540,y,{s:38,w:600,c:RC.mu});return}
  const s=Math.max(1080/img.width,1920/img.height),sw=1080/s,sh=1920/s,kz=1.08-.08*rP(0,1);c.save();c.translate(540,960);c.scale(kz,kz);c.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,-540,-960,1080,1920);c.restore();
  let g=c.createLinearGradient(0,0,0,360);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,1080,360);
  g=c.createLinearGradient(0,1050,0,1920);g.addColorStop(0,'rgba(29,7,17,0)');g.addColorStop(.45,'rgba(29,7,17,.78)');g.addColorStop(1,'rgba(29,7,17,.96)');c.fillStyle=g;c.fillRect(0,1050,1080,870);
  {const e=rP(0,.2);c.save();c.globalAlpha=e;rLogo(c,70,70,96);c.restore()}
- let y=1390;rTxt(c,(r.n?'TREINO Nº '+r.n+' · ':'')+dfmt(tdy()),70,y,{s:32,w:800,c:RC.yl,a:'left'});y+=88;
+ let y=1390;rTxt(c,(r.n?'TREINO Nº '+r.n+' · ':'')+dfmt(dd),70,y,{s:32,w:800,c:RC.yl,a:'left'});y+=88;
  c.font='800 76px '+RF;rTxt(c,rCorta(c,r.nm||'Treino',940),70,y,{s:76,w:800,a:'left'});y+=40;
  const K=[[r.vol?rKg(r.vol):'-','Volume'],[r.dur+' min','Duração'],[String(r.sets),'Séries']];K.forEach((k,i)=>{const x=70+i*318,e=rP(.3+i*.08,.25);c.save();c.globalAlpha=e;c.translate(0,(1-e)*50);c.fillStyle='rgba(255,255,255,.12)';rrect(c,x,y,300,140,22);c.fill();rTxt(c,k[0],x+26,y+70,{s:k[0].length>9?40:50,w:800,a:'left',fix:1});rTxt(c,k[1],x+26,y+114,{s:28,w:500,c:RC.mu,a:'left',fix:1});c.restore()});y+=200;
  if(r.prs&&r.prs.length){c.font='700 34px '+RF;rTxt(c,'🏆 '+rCorta(c,'Recorde'+(r.prs.length>1?'s':'')+' em '+r.prs.join(', '),900),70,y,{s:34,w:700,a:'left'})}
@@ -654,9 +664,9 @@ async function rvSalva(blob,fn,type){try{const f=new File([blob],fn,{type});if(n
 function rvAbre(L,o){o=o||{};RV={L,i:0,o};let d=$('rv');if(!d){d=document.createElement('div');d.id='rv';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Cartões para compartilhar');document.body.appendChild(d)}
  const sh=navigator.share?'Compartilhar':'Baixar',vd=rvVidOk()&&rvMime();
  d.innerHTML=`<div id="rvp" class="rvp" aria-hidden="true"></div><div id="rvb" class="rvb"></div><button class="rvz rvl" data-r="ant" type="button" aria-label="Cartão anterior"></button><button class="rvz rvr" data-r="prox" type="button" aria-label="Próximo cartão"></button>
- <div class="rvf">${o.foto?`<div class="seg" role="group" aria-label="Estilo do cartão"><button type="button" data-r="st" data-v="f" class="${WF.st==='f'?'on':''}" aria-pressed="${WF.st==='f'}">Foto inteira</button><button type="button" data-r="st" data-v="p" class="${WF.st==='p'?'on':''}" aria-pressed="${WF.st==='p'}">Polaroid</button></div>`:''}<span id="rvn" class="rvn" aria-live="polite"></span>
+ <div class="rvf">${o.foto&&WF&&WF.img?`<div class="seg" role="group" aria-label="Estilo do cartão"><button type="button" data-r="st" data-v="f" class="${WF.st==='f'?'on':''}" aria-pressed="${WF.st==='f'}">Foto inteira</button><button type="button" data-r="st" data-v="p" class="${WF.st==='p'?'on':''}" aria-pressed="${WF.st==='p'}">Polaroid</button></div>`:''}<span id="rvn" class="rvn" aria-live="polite"></span>
  <div class="row"><button type="button" data-r="sh">${sh} imagem</button>${vd?`<button type="button" data-r="vd">${sh} vídeo</button>`:''}</div>
- <div class="row">${vd&&L.length>1?'<button type="button" class="s" data-r="va">Vídeo com todos</button>':''}${o.foto?'<button type="button" class="s" data-r="tf">Trocar foto</button>':''}<button type="button" class="s" data-r="x">Fechar</button></div></div>`;
+ <div class="row">${vd&&L.length>1?'<button type="button" class="s" data-r="va">Vídeo com todos</button>':''}${o.foto?`<button type="button" class="s" data-r="tf">${WF&&WF.img?'Trocar foto':'📷 Adicionar foto'}</button>`:''}<button type="button" class="s" data-r="x">Fechar</button></div></div>`;
  d.hidden=false;document.body.style.overflow='hidden';d.onclick=rvClick;document.addEventListener('keydown',rvKey);rvRender();setTimeout(()=>{const f=d.querySelector('[data-r="sh"]');f&&f.focus()},50)}
 function rvFecha(){if(RV&&RV.rec)return;const d=$('rv');if(d){d.hidden=true;d.innerHTML=''}document.body.style.overflow='';document.removeEventListener('keydown',rvKey);RV=null}
 function rvVai(k){if(!RV||RV.rec)return;const j=RV.i+k;if(j<0||j>=RV.L.length)return;RV.i=j;rvRender()}
@@ -754,7 +764,7 @@ function vCal(){const hj=pd(tdy());if(!CALM)CALM={y:hj.getFullYear(),m:hj.getMon
  <div id="dsel">${selView()}</div>
  <div class="kpi"><div><b>${mk(T).length}</b><span>Treinos neste mês</span></div><div><b>${st}</b><span>Semanas seguidas</span></div><div><b>${ad}%</b><span>Presença nas últimas 4 semanas</span></div></div>`}
 function selView(){if(!SEL)return'';const L=sesOk().filter(x=>x.d===SEL),fut=SEL>tdy(),g=autoWeekFor(SEL),{mi,w}=pos(g);
- return`<div class="card"><h3 style="margin-top:0">${dfmt(SEL)}</h3>${L.length?L.map(x=>{const nm=(P.mesos[x.mi]&&P.mesos[x.mi].ds[x.di]||{}).nm||'Treino';return`<div class="row sp" style="margin:6px 0"><span>${esc(nm)}${x.man?' <small class="mu">(marcado por você)</small>':x.dur?' <small class="mu">· '+x.dur+' min</small>':''}</span><button class="d" data-a="rm" data-id="${esc(x.id)}">Remover</button></div>`}).join(''):'<p class="mu" style="margin:0 0 8px">Nenhum treino marcado neste dia.</p>'}
+ return`<div class="card"><h3 style="margin-top:0">${dfmt(SEL)}</h3>${L.length?L.map(x=>{const nm=(P.mesos[x.mi]&&P.mesos[x.mi].ds[x.di]||{}).nm||'Treino';return`<div class="row sp" style="margin:6px 0"><span>${esc(nm)}${x.man?' <small class="mu">(marcado por você)</small>':x.dur?' <small class="mu">· '+x.dur+' min</small>':''}</span><button class="d" data-a="rm" data-id="${esc(x.id)}">Remover</button></div>${x.man?'':`<div class="row" style="margin:0 0 8px"><button class="s" data-a="vcard" data-id="${esc(x.id)}" type="button">${wfAll().some(z=>z.sid===x.id)?'📷 ':''}Ver cartão do treino</button></div>`}`}).join(''):'<p class="mu" style="margin:0 0 8px">Nenhum treino marcado neste dia.</p>'}
  ${fut?'<small class="mu">Dia futuro: só dá para marcar depois que o treino acontecer.</small>':`<div class="row m"><select id="msel" aria-label="Qual treino você fez">${P.mesos[mi].ds.map((d,di)=>`<option value="${di}">Dia ${di+1}: ${esc(d.nm)}</option>`).join('')}</select><button data-a="marcar">Marcar que treinei</button></div>`}</div>`}
 function autoWeekFor(s){if(typeof P.lw==='number')return semAtual();const b=S.ini||P.ini;if(!b)return semAtual();const n=Math.floor((pd(s)-pd(b))/864e5/7)+1;return Math.max(1,Math.min(NS(),n))}
 
@@ -1005,7 +1015,8 @@ const aa=b.dataset.a;if(aa==='fbsend'){fbSend();return}if(aa==='fnew'){const d=$
  else if(a==='reiniciar'){if(confirm('Reiniciar este treino? O cronômetro volta a zero e as cargas anotadas neste treino são apagadas.')){const A=S.act;P.mesos[A.mi].ds[A.di].it.forEach(it=>{delete S.cg[exKey(it)]});S.act={di:A.di,mi:A.mi,w:A.w,t0:Date.now(),dn:{}};RT=null;save();draw()}}
  else if(a==='volta'){S.act=null;save();draw()}
  else if(a==='img'){b.disabled=true;fimImg().catch(()=>toast('Não foi possível gerar a imagem.')).finally(()=>{b.disabled=false})}
- else if(a==='wf'){wfPick()}
+ else if(a==='wf'){WR=S.act&&S.act.res;wfPick()}
+ else if(a==='vcard'){cardAbre(b.dataset.id)}
  else if(a==='retro'){retroAbre()}
  else if(a==='mesv'){mesAbre(b.dataset.v||RMY)}
  else if(a==='fb'){const x=S.act&&S.act.res&&S.ses.find(z=>z.id===S.act.res.sid);if(x){const v=b.dataset.v,f=x.fb=x.fb||{};f.i=f.i===v?'':v;x.u=Date.now();fbEdit();save();autoEnv(1500);b.parentNode.querySelectorAll('button').forEach(q=>q.classList.toggle('on',q.dataset.v===f.i))}}

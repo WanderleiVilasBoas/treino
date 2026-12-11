@@ -13,7 +13,7 @@ cd treino && git pull -q
 cp /mnt/user-data/outputs/treinador.html treinador.html && cp /mnt/user-data/outputs/app-aluno.html index.html
 echo "{\"t\":\"$BID\"}" > versao.json
 # cópia dos fontes e ferramentas, para não depender deste ambiente
-mkdir -p dev && cp /home/claude/al/app-aluno.src.html /home/claude/al/mk_aluno.py /home/claude/al/logo.b64 /mnt/user-data/outputs/gerador-treino.html /home/claude/sa/mk.py /mnt/user-data/outputs/logo-colorido.jpg /mnt/user-data/outputs/timbrado.jpg /mnt/user-data/outputs/supabase-config.sql /home/claude/deploy.sh /home/claude/smoke.sh /home/claude/chk_syntax.py /home/claude/sbm/mock.py dev/ && cp /home/claude/imp/smoke.js dev/smoke.js && cp /home/claude/BASE.md dev/BASE.md
+mkdir -p dev && cp /home/claude/al/app-aluno.src.html /home/claude/al/mk_aluno.py /home/claude/al/logo.b64 /home/claude/al/logo-t.b64 /home/claude/al/logo-transparente.png /mnt/user-data/outputs/gerador-treino.html /home/claude/sa/mk.py /mnt/user-data/outputs/logo-colorido.jpg /mnt/user-data/outputs/timbrado.jpg /mnt/user-data/outputs/supabase-config.sql /home/claude/deploy.sh /home/claude/smoke.sh /home/claude/chk_syntax.py /home/claude/sbm/mock.py dev/ && cp /home/claude/imp/smoke.js dev/smoke.js && cp /home/claude/BASE.md dev/BASE.md
 git add -A && git commit -qm "${1:-Atualização dos apps}
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
