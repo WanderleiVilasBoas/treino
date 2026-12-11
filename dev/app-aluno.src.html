@@ -312,7 +312,7 @@ let PV='cal';
 function nav(){const n=$('nav');n.hidden=false;n.innerHTML=tabsNow().map(([k,l])=>`<button data-go="${k}" class="${V===k?'on':''}" aria-label="${l}"${V===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${l}</button>`).join('')}
 function go(v){const m=V!==v;V=v;nav();draw();scrollTo(0,0);if(m)entra($('app'))}
 const vProg=()=>retroCard()+`<div class="seg" role="group" aria-label="Progresso"><button data-a="pv" data-v="cal" class="${PV==='cal'?'on':''}">Calendário</button><button data-a="pv" data-v="vol" class="${PV==='vol'?'on':''}">Volume</button><button data-a="pv" data-v="evo" class="${PV==='evo'?'on':''}">Cargas</button><button data-a="pv" data-v="mes" class="${PV==='mes'?'on':''}">Mês</button></div>`+(PV==='cal'?vCal():PV==='vol'?vVol():PV==='mes'?vMes():vEvo());
-function draw(){if(!P)return;try{document.body.classList.toggle('hc',!(V==='treino'&&(!S.act||(LV&&!S.act.fin))))}catch(e){}try{neve(V==='treino'&&(!S.act||!!S.act.fin||LV)&&!lgFalta())}catch(e){}if(lgFalta()){$('nav').hidden=true;tickStop();$('app').innerHTML=vTermo(0);scrollTo(0,0);return}if($('nav').hidden)nav();const f={treino:vTreino,prog:vProg,aval:vAval,dieta:vDieta,mais:vMais,fin:vFin,aus:vAus,termo:()=>vTermo(1)}[V]||vTreino;$('app').innerHTML=f();if(V==='treino'&&S.act)tickStart();else tickStop();if(V==='prog'&&PV==='evo')evoDraw();if(V==='aval'&&AVT==='p')fotoHydrate()}
+function draw(){if(!P)return;try{document.body.classList.toggle('hc',!(V==='treino'&&(!S.act||(LV&&!S.act.fin))))}catch(e){}try{neve(V==='treino'&&(!S.act||!!S.act.fin||LV)&&!lgFalta())}catch(e){}if(lgFalta()){$('nav').hidden=true;tickStop();$('app').innerHTML=vTermo(0);scrollTo(0,0);return}if($('nav').hidden)nav();const f={treino:vTreino,cart:vCart,prog:vProg,aval:vAval,dieta:vDieta,mais:vMais,fin:vFin,aus:vAus,termo:()=>vTermo(1)}[V]||vTreino;$('app').innerHTML=f();if(V==='treino'&&S.act)tickStart();else tickStop();if(V==='prog'&&PV==='evo')evoDraw();if(V==='aval'&&AVT==='p')fotoHydrate()}
 
 /* ---------- termo de uso e privacidade (LGPD) ---------- */
 const LGV=1,lgFalta=()=>!!(P&&S&&!LS.g('ga_tr')&&!(S.lg&&+S.lg.v>=LGV));
@@ -472,11 +472,11 @@ function bodySvg(mg,o){o=o||{};const S=BDI[(o.sx||(typeof P!=='undefined'&&P&&P.
  ${S.f.map(g=>`<text x="${g.cx}" y="${vy+vh+9}" text-anchor="middle" font-size="${Math.round(vw*.048)}" font-weight="600" fill="${tx}" font-family="system-ui,sans-serif">${g.t}</text>`).join('')}</g></svg>`}
 const mgBars=(mg,tap)=>{const L=MGO.filter(k=>mg&&mg[k]).concat(Object.keys(mg||{}).filter(k=>!MGO.includes(k)&&mg[k])),mx=Math.max(1,...L.map(k=>mg[k]));return L.map(k=>tap?`<button type="button" class="mgr mgb${MGS===k?' on':''}" data-mg="${esc(k)}" aria-pressed="${MGS===k}" aria-controls="mgd"><span>${esc(k)}</span><span>${mg[k]}</span><i aria-hidden="true"><b style="width:${Math.round(mg[k]/mx*100)}%"></b></i></button>`:`<div class="mgr"><span>${esc(k)}</span><span>${mg[k]}</span><i aria-hidden="true"><b style="width:${Math.round(mg[k]/mx*100)}%"></b></i></div>`).join('')};
 /* tocar no músculo: mostra os exercícios do treino que trabalharam aquele grupo */
-let MGS='',MGL='';
-function mgDet(){const r=S.act&&S.act.res;if(!r||!MGS)return'';const ex=(r.ex||[]).filter(e=>e[3]===MGS),n=(r.mg||{})[MGS]||0,old=(r.ex||[]).length&&!(r.ex||[]).some(e=>e.length>3);
+let MGS='',MGL='';const MR=()=>V==='cart'&&WR?WR:(S.act&&S.act.res);
+function mgDet(){const r=MR();if(!r||!MGS)return'';const ex=(r.ex||[]).filter(e=>e[3]===MGS),n=(r.mg||{})[MGS]||0,old=(r.ex||[]).length&&!(r.ex||[]).some(e=>e.length>3);
  if(!n)return`<div class="mgd"><b>${esc(MGS)}</b><p>Nenhuma série para ${esc(MGS.toLowerCase())} neste treino.</p></div>`;
  return`<div class="mgd"><b>${esc(MGS)} · ${n} série${n===1?'':'s'}</b>${ex.length?`<ul>${ex.map(e=>`<li><span>${esc(e[0])}</span><small>${e[1]} série${e[1]===1?'':'s'}${e[2]?' · '+kgF(e[2]):''}</small></li>`).join('')}</ul>`:old?'<p>Os exercícios por músculo aparecem a partir dos próximos treinos.</p>':''}</div>`}
-function mgSel(m){MGS=MGS===m?'':m;const r=S.act&&S.act.res;const w=$('mgw');if(!w||!r)return;w.innerHTML=mgWrap(r.mg||{})}
+function mgSel(m){MGS=MGS===m?'':m;const r=MR();const w=$('mgw');if(!w||!r)return;w.innerHTML=mgWrap(r.mg||{})}
 const mgWrap=mg=>`<div class="mus">${bodySvg(mg,{tap:1,sel:MGS})}<div><small>Séries por grupo muscular</small>${mgBars(mg,1)}<small class="mgh">Toque em um músculo para ver os exercícios.</small></div></div><div id="mgd" aria-live="polite">${mgDet()}</div>`;
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-mg]');if(g&&$('mgw')&&$('mgw').contains(g)){e.stopPropagation();mgSel(g.dataset.mg)}},true);
 const serTot=()=>{const A=S.act;return P.mesos[A.mi].ds[A.di].it.reduce((a,it)=>a+it.s[A.w-1],0)};
@@ -561,7 +561,8 @@ function wfPick(){let i=$('wfin');if(!i){i=document.createElement('input');i.typ
  i.addEventListener('change',async()=>{const f=i.files&&i.files[0];i.value='';if(!f)return;const u=URL.createObjectURL(f);try{const img=await wfImg(u);const r=WR||(S.act&&S.act.res);if(!r)return;WR=r;WF={img,st:WF&&WF.st||'f'};wfGuarda(r.sid,r.d||tdy(),img);rvAbre([{k:'wf',alt:'Foto do treino com o resumo',draw:c=>wfDraw(c,WR,WF)}],{foto:1})}catch(e){toast('Não foi possível abrir a foto.')}finally{setTimeout(()=>URL.revokeObjectURL(u),3000)}})}i.click()}
 /* reabre o cartão de um treino já feito (pelo calendário) */
 function resDe(x){const L=sesOk().filter(z=>!z.man).sort((a,b)=>String(a.d).localeCompare(String(b.d))||(a.u||0)-(b.u||0)),nm=(P.mesos[x.mi]&&P.mesos[x.mi].ds[x.di]||{}).nm||'Treino';return{rec:0,sets:x.sr||0,vol:x.vl||0,prs:Array.isArray(x.pr)?x.pr:[],dur:x.dur||0,nm,sid:x.id,ex:x.ex||[],mg:x.mg||{},n:L.indexOf(x)+1,di:x.di,d:x.d}}
-async function cardAbre(id){const x=sesOk().find(z=>z.id===id);if(!x)return;WR=resDe(x);const t=(wfAll().find(z=>z.sid===id)||{}).t;let img=null;if(t)try{img=await wfImg(t)}catch(e){}WF={img,st:WF&&WF.st||'f'};rvAbre([{k:'wf',alt:'Cartão do treino de '+dfmt(x.d),draw:c=>wfDraw(c,WR,WF)}],{foto:1})}
+function cardAbre(id){const x=sesOk().find(z=>z.id===id);if(!x)return;WR=resDe(x);MGS='';MGL=WR.sid;go('cart')}
+async function cardFoto(){if(!WR)return;const id=WR.sid;const t=(wfAll().find(z=>z.sid===id)||{}).t;let img=null;if(t)try{img=await wfImg(t)}catch(e){}WF={img,st:WF&&WF.st||'f'};rvAbre([{k:'wf',alt:'Cartão do treino de '+dfmt(WR.d),draw:c=>wfDraw(c,WR,WF)}],{foto:1})}
 function wfDraw(c,r,W){const tr=P.tr||{},img=W.img,dd=r.d||tdy();
  if(!img){rMoldura(c,(r.di!=null?'Dia '+(r.di+1)+' · ':'')+dfmt(dd));{const e=rP(0,.3);c.save();c.globalAlpha=e;const lg=lgT();try{if(lg&&lg.naturalWidth){const h=380,w=lg.naturalWidth*h/lg.naturalHeight;c.drawImage(lg,540-w/2,260,w,h)}}catch(er){}c.restore()}
   let y=820;rTxt(c,(r.n?'TREINO Nº '+r.n+' · ':'')+rDia(dd).toUpperCase(),540,y,{s:34,w:800,c:RC.yl});y+=110;c.font='800 84px '+RF;rTxt(c,rCorta(c,r.nm||'Treino',940),540,y,{s:84,w:800,mw:2000});y+=150;
@@ -668,7 +669,7 @@ function rvAbre(L,o){o=o||{};RV={L,i:0,o};let d=$('rv');if(!d){d=document.create
  <div class="row"><button type="button" data-r="sh">${sh} imagem</button>${vd?`<button type="button" data-r="vd">${sh} vídeo</button>`:''}</div>
  <div class="row">${vd&&L.length>1?'<button type="button" class="s" data-r="va">Vídeo com todos</button>':''}${o.foto?`<button type="button" class="s" data-r="tf">${WF&&WF.img?'Trocar foto':'📷 Adicionar foto'}</button>`:''}<button type="button" class="s" data-r="x">Fechar</button></div></div>`;
  d.hidden=false;document.body.style.overflow='hidden';d.onclick=rvClick;document.addEventListener('keydown',rvKey);rvRender();setTimeout(()=>{const f=d.querySelector('[data-r="sh"]');f&&f.focus()},50)}
-function rvFecha(){if(RV&&RV.rec)return;const d=$('rv');if(d){d.hidden=true;d.innerHTML=''}document.body.style.overflow='';document.removeEventListener('keydown',rvKey);RV=null}
+function rvFecha(){if(RV&&RV.rec)return;if(V==='cart')setTimeout(draw,0);const d=$('rv');if(d){d.hidden=true;d.innerHTML=''}document.body.style.overflow='';document.removeEventListener('keydown',rvKey);RV=null}
 function rvVai(k){if(!RV||RV.rec)return;const j=RV.i+k;if(j<0||j>=RV.L.length)return;RV.i=j;rvRender()}
 function rvKey(e){if(!RV)return;if(e.key==='Escape')rvFecha();else if(e.key==='ArrowRight')rvVai(1);else if(e.key==='ArrowLeft')rvVai(-1)}
 async function rvClick(e){const b=e.target.closest('[data-r]');if(!b||!RV)return;const r=b.dataset.r;if(RV.rec)return;
@@ -685,10 +686,10 @@ function mesCard(){const h=tdy();if(+h.slice(8,10)>14)return'';const ym=rmAdd(h.
 function retroCard(){const n=sesOk().length,m=mesCard(),r=n<RETMIN?'':`<button class="rtc" data-a="retro" type="button" aria-label="Sua retrospectiva: ${n} treinos. Ver e compartilhar"><span aria-hidden="true">✨</span><span><b>Retrospectiva</b><small>${n} treinos</small></span></button>`;return m||r?`<div class="rtw">${m}${r}</div>`:''}
 
 function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-async function fimImg(){const r=S.act&&S.act.res;if(!r)return;const ex=r.ex||[],mg=r.mg||{},tr=P.tr||{},W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),F='system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+async function fimImg(r0){const r=r0||(S.act&&S.act.res);if(!r)return;const ex=r.ex||[],mg=r.mg||{},tr=P.tr||{},W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),F='system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
  c.fillStyle='#1d0711';c.fillRect(0,0,W,H);c.fillStyle='#560725';c.fillRect(0,0,W,190);c.fillStyle='#ffd72f';c.fillRect(0,190,W,10);
  const lg=document.querySelector('.br img');try{if(lg&&lg.complete&&lg.naturalWidth){const h=140,w=Math.min(W-120,lg.naturalWidth*h/lg.naturalHeight),lx=(W-w)/2;c.drawImage(lg,lx,25,w,h);if(NATAL){const g=new Image(),sv=document.querySelector('.lgw .gorro');if(sv){g.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(sv));await new Promise(r=>{g.onload=r;g.onerror=r});if(g.naturalWidth){const gw=w*.42,gh=gw*92/120;c.save();c.translate(lx+w*.31+gw*.2,25-h*.03+gh*.8);c.rotate(8*Math.PI/180);c.drawImage(g,-gw*.2,-gh*.8,gw,gh);c.restore()}}}}}catch(e){}
- c.textAlign='left';c.fillStyle='#e6d3da';c.font='500 34px '+F;c.fillText((r.di!=null?'Dia '+(r.di+1)+' · ':'')+dfmt(tdy()),70,275);if(NATAL){c.textAlign='right';c.fillStyle='#ffd72f';c.font='700 36px '+F;c.fillText('Feliz Natal! 🎄',W-70,275);c.textAlign='left'}
+ c.textAlign='left';c.fillStyle='#e6d3da';c.font='500 34px '+F;c.fillText((r.di!=null?'Dia '+(r.di+1)+' · ':'')+dfmt((r.d||tdy())),70,275);if(NATAL){c.textAlign='right';c.fillStyle='#ffd72f';c.font='700 36px '+F;c.fillText('Feliz Natal! 🎄',W-70,275);c.textAlign='left'}
  c.fillStyle='#fff';c.font='800 62px '+F;let nm=String(r.nm||'Treino');while(c.measureText(nm).width>W-140&&nm.length>4)nm=nm.slice(0,-2);if(nm!==String(r.nm||'Treino'))nm=nm.trim()+'…';c.fillText(nm,70,350);
  let y=430;if(r.vol){c.fillStyle='#e6d3da';c.font='500 34px '+F;c.fillText('Você levantou um total de',70,y);c.fillStyle='#ffd72f';c.font='800 120px '+F;c.fillText(kgF(r.vol),70,y+120);const cm=cmpFrase(r.vol,r.sid);y+=175;if(cm){c.fillStyle='#fff';c.font='600 38px '+F;const wd=cm.split(' ');let ln='';const out=[];wd.forEach(w=>{const t=ln?ln+' '+w:w;if(c.measureText(t).width>940&&ln){out.push(ln);ln=w}else ln=t});out.push(ln);out.forEach((l,i)=>{c.fillText(l,70,y+i*48)});y+=40+(out.length-1)*48}}
  const K=[[r.dur+' min','Duração'],[ex.length||'-','Exercícios'],[r.sets,'Séries']];K.forEach((k,i)=>{const x=70+i*320;c.fillStyle='rgba(255,255,255,.08)';rrect(c,x,y+20,300,130,20);c.fill();c.fillStyle='#fff';c.font='800 52px '+F;c.fillText(String(k[0]),x+26,y+90);c.fillStyle='#e6d3da';c.font='500 28px '+F;c.fillText(k[1],x+26,y+132)});y+=200;
@@ -696,17 +697,23 @@ async function fimImg(){const r=S.act&&S.act.res;if(!r)return;const ex=r.ex||[],
  if(ex.length>9){c.fillStyle='#e6d3da';c.font='500 30px '+F;c.fillText('+ '+(ex.length-9)+' exercício'+(ex.length-9===1?'':'s'),70,y+30+9*58)}
  if(Object.keys(mg).length){await new Promise(ok=>{const im=new Image();im.onload=()=>{try{c.drawImage(im,bx,by,300,333)}catch(e){}ok()};im.onerror=ok;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(bodySvg(mg))})}
  c.fillStyle='rgba(255,255,255,.15)';c.fillRect(70,H-120,W-140,2);c.fillStyle='#e6d3da';c.font='600 32px '+F;c.textAlign='left';c.fillText(tr.n||'',70,H-60);c.textAlign='right';c.fillText(tr.cref?'CREF '+String(tr.cref).replace(/^CREF\s*/i,''):'',W-70,H-60);
- const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));if(!blob){toast('Não foi possível gerar a imagem.');return}const fn='treino-'+tdy()+'.png';
+ const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));if(!blob){toast('Não foi possível gerar a imagem.');return}const fn='treino-'+(r.d||tdy())+'.png';
  try{const f=new File([blob],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Imagem salva')}
 function fbOf(){const x=S.act&&S.act.res&&S.ses.find(z=>z.id===S.act.res.sid);return(x&&x.fb)||{}}
-function vFim(){if(S.act.res&&S.act.res.sid!==MGL){MGS='';MGL=S.act.res.sid}const r=S.act.res,novos=sesOk().filter(x=>x.u>(S.sent||0)).length,ex=r.ex||[],mg=r.mg||{},cm=cmpFrase(r.vol,r.sid),tr=P.tr||{};
- return`<div class="card fimc"><div class="cf" aria-hidden="true">${NATAL?'🎄':'🎉'}</div><h1>Bom trabalho!</h1>${NATAL?'<p class="natl">Feliz Natal!</p>':''}${r.n?`<p class="mu" style="margin:4px 0 0">Esse é o seu ${r.n}º treino no app</p>`:''}
- <div class="shc"><small>${r.di!=null?'Dia '+(r.di+1)+' · ':''}${esc(dfmt(tdy()))}</small><h2>${esc(r.nm)}</h2>
+function shcHtml(r){const ex=r.ex||[],mg=r.mg||{},cm=cmpFrase(r.vol,r.sid),tr=P.tr||{};return`<div class="shc"><small>${r.di!=null?'Dia '+(r.di+1)+' · ':''}${esc(dfmt(r.d||tdy()))}</small><h2>${esc(r.nm)}</h2>
  ${r.vol?`<small>Você levantou um total de</small><div class="big">${kgF(r.vol)}</div>${cm?`<p class="cmp">${esc(cm)}</p>`:''}`:''}
  <div class="k4"><div><b>${r.dur} min</b><span>Duração</span></div><div><b>${r.vol?kgF(r.vol):'-'}</b><span>Volume</span></div><div><b>${ex.length||'-'}</b><span>Exercício${ex.length===1?'':'s'}</span></div><div><b>${r.sets}</b><span>Séries</span></div></div>
- ${ex.length||Object.keys(mg).length?`<details class="fexd"><summary>Ver exercícios e músculos</summary>${ex.length?`<ul class="exl">${ex.map(x=>`<li><b>${x[1]}x</b> ${esc(x[0])}</li>`).join('')}</ul>`:''}${Object.keys(mg).length?`<div id="mgw">${mgWrap(mg)}</div>`:''}</details>`:''}
- <div class="shf"><span>${esc(tr.n||'')}</span><span>${tr.cref?'CREF '+esc(String(tr.cref).replace(/^CREF\s*/i,'')):''}</span></div></div>
+ ${ex.length?`<ul class="exl">${ex.map(x=>`<li><b>${x[1]}x</b> ${esc(x[0])}</li>`).join('')}</ul>`:''}
+ ${Object.keys(mg).length?`<div id="mgw">${mgWrap(mg)}</div>`:''}
+ <div class="shf"><span>${esc(tr.n||'')}</span><span>${tr.cref?'CREF '+esc(String(tr.cref).replace(/^CREF\s*/i,'')):''}</span></div></div>`}
+function vCart(){const r=WR;if(!r)return vProg();const tem=wfAll().some(z=>z.sid===r.sid);
+ return`<div class="row" style="margin:0"><button class="s" data-go="prog" type="button">‹ Voltar</button></div><div class="card fimc"><h1 style="margin-top:0">Treino de ${esc(dfmt(r.d))}</h1>${r.n?`<p class="mu" style="margin:4px 0 0">Seu ${r.n}º treino no app</p>`:''}${shcHtml(r)}
+ <div class="row" style="justify-content:center;margin-bottom:4px">${tem?'<button data-a="vcfoto" type="button">📷 Ver cartão com foto</button>':'<button data-a="wf" type="button">📷 Foto com o treino</button>'}<button class="s" data-a="img">${navigator.share?'Compartilhar imagem':'Baixar imagem'}</button></div>
+ ${r.prs&&r.prs.length?`<p><b>🏆 Recorde${r.prs.length>1?'s':''} em:</b><br>${r.prs.map(esc).join(', ')}</p>`:''}</div>`}
+function vFim(){if(S.act.res&&S.act.res.sid!==MGL){MGS='';MGL=S.act.res.sid}const r=S.act.res,novos=sesOk().filter(x=>x.u>(S.sent||0)).length,ex=r.ex||[],mg=r.mg||{},cm=cmpFrase(r.vol,r.sid),tr=P.tr||{};
+ return`<div class="card fimc"><div class="cf" aria-hidden="true">${NATAL?'🎄':'🎉'}</div><h1>Bom trabalho!</h1>${NATAL?'<p class="natl">Feliz Natal!</p>':''}${r.n?`<p class="mu" style="margin:4px 0 0">Esse é o seu ${r.n}º treino no app</p>`:''}
+ ${shcHtml(r)}
  ${r.dur>=90?`<div class="card" style="text-align:left;margin:0 0 10px"><label for="fdur"><b>Esqueceu de finalizar na hora?</b> Corrija a duração (minutos)</label><input id="fdur" type="number" inputmode="numeric" min="1" max="300" value="${r.dur}" style="max-width:120px;margin-top:6px"></div>`:''}
  <div class="row" style="justify-content:center;margin-bottom:8px"><button data-a="wf" type="button">📷 Foto com o treino</button><button class="s" data-a="img">${navigator.share?'Compartilhar imagem':'Baixar imagem'}</button></div>
  ${r.prs.length?`<p><b>🏆 Recorde${r.prs.length>1?'s':''} em:</b><br>${r.prs.map(esc).join(', ')}</p>`:''}
@@ -1014,8 +1021,9 @@ const aa=b.dataset.a;if(aa==='fbsend'){fbSend();return}if(aa==='fnew'){const d=$
  else if(a==='cancel'){if(confirm('Sair sem registrar este treino? As cargas anotadas continuam salvas.')){S.act=null;RT=null;save();draw()}}
  else if(a==='reiniciar'){if(confirm('Reiniciar este treino? O cronômetro volta a zero e as cargas anotadas neste treino são apagadas.')){const A=S.act;P.mesos[A.mi].ds[A.di].it.forEach(it=>{delete S.cg[exKey(it)]});S.act={di:A.di,mi:A.mi,w:A.w,t0:Date.now(),dn:{}};RT=null;save();draw()}}
  else if(a==='volta'){S.act=null;save();draw()}
- else if(a==='img'){b.disabled=true;fimImg().catch(()=>toast('Não foi possível gerar a imagem.')).finally(()=>{b.disabled=false})}
- else if(a==='wf'){WR=S.act&&S.act.res;wfPick()}
+ else if(a==='img'){b.disabled=true;fimImg(MR()).catch(()=>toast('Não foi possível gerar a imagem.')).finally(()=>{b.disabled=false})}
+ else if(a==='wf'){WR=MR();wfPick()}
+ else if(a==='vcfoto'){cardFoto()}
  else if(a==='vcard'){cardAbre(b.dataset.id)}
  else if(a==='retro'){retroAbre()}
  else if(a==='mesv'){mesAbre(b.dataset.v||RMY)}
