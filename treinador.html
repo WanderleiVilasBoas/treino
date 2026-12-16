@@ -141,6 +141,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac)}
 .w{padding-bottom:110px}
 @media print{.card{box-shadow:none;border:1px solid #ddd}.br{border-radius:0}}
 #pvd{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}#pvd[hidden]{display:none}.pvx{background:var(--cd,#fff);border-radius:18px;padding:12px;width:100%;max-width:460px;max-height:96vh;display:flex;flex-direction:column}.pvh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}.pvh small{display:block}.pvx iframe{flex:1;width:100%;min-height:62vh;border:1px solid var(--bd,#ddd);border-radius:14px;background:#fff}.pvw{margin:0 0 8px;font-size:13px}.pvw ul{margin:6px 0;padding-left:18px;max-height:120px;overflow:auto}.pvok{margin:0 0 8px;font-size:13px;color:#1b7a3a}#cpd{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}#cpd[hidden]{display:none}#cpd label{display:block;font-weight:600}#cpd select{width:100%;margin-top:4px}#htst{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));z-index:9999;background:#2a0413;color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:14px}#htst[hidden]{display:none}#htst button{background:none;border:0;color:#ffd72f;font-weight:800;text-decoration:underline;cursor:pointer;min-height:36px}#pzdl{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}#pzdl[hidden]{display:none}#pzdl label{display:block;font-weight:600}#pzdl .pzc{display:flex!important;flex-direction:row;gap:10px;align-items:flex-start;margin-top:10px;font-weight:400}#pzdl .pzc input{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0}#pzdl input:not([type=checkbox]){width:100%;margin-top:4px}.rkt{list-style:none;margin:8px 0 0;padding:0}.rkt li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}.rkt .rn{flex:1;min-width:0}.rkt small{display:inline}.cdt{width:48px;height:48px;object-fit:cover;border-radius:8px;margin-right:10px;cursor:zoom-in}.cdt.big{width:100%;height:auto;max-height:70vh;object-fit:contain;cursor:zoom-out}#hR .hr .t{display:flex;align-items:center;flex-wrap:wrap}
+.dst{border-bottom:1px solid var(--bd);padding-bottom:12px;margin-bottom:12px}.dst .dsb{height:10px;border-radius:8px;background:var(--bd);overflow:hidden;margin:8px 0 4px}.dst .dsb i{display:block;height:100%;background:linear-gradient(90deg,#8a1238,#ffd72f)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
@@ -151,7 +152,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac)}
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 16/12 16h11</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 16/12 17h07</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div id="hE" class="card er" hidden></div>
@@ -1893,7 +1894,7 @@ function acMark(){if(!ACX)return;const c=acCfg();c.pub=c.pub||{};c.pub.h=ACX.h;c
 /* publica sozinho ao abrir/sincronizar se algum treino, avaliação ou carga mudou desde a última publicação */
 async function acSyncPub(){try{if(!SBS||acSyncPub.on)return;const L=acList();if(!L.length)return;const c=acCfg(),H=(c.pub&&c.pub.h)||{};
  const ch=L.some(n=>{const p=acPayload(n,{aval:true,cargas:true}),q={...p};delete q.rev;return H[n]!==h53(JSON.stringify(q))});if(!ch)return;acSyncPub.on=1;await acPublish()}catch(e){}finally{acSyncPub.on=0}}
-async function acPublish(q){const say=t=>{$('xaPm').textContent=t;if(!q)$('msg').textContent=t},L=acList(),fb=$('xaFb');fb.hidden=true;if(!SBS){say('Entre na nuvem (aba Nuvem) para publicar os treinos.');return}ACB='';ACX=null;
+async function acPublish(q){const PN=(()=>{try{return acPend()}catch(e){return[]}})(),say=t=>{$('xaPm').textContent=t;if(!q)$('msg').textContent=t},L=acList(),fb=$('xaFb');fb.hidden=true;if(!SBS){say('Entre na nuvem (aba Nuvem) para publicar os treinos.');return}ACB='';ACX=null;
  if(!L.length){say('Nenhum aluno com acesso ao app. Dê acesso no cadastro do aluno.');return}
  say('Preparando...');$('xaPb').disabled=true;let nT=0,nP=0;
  try{const cr={};L.forEach(n=>{cr[n]=acEnsure(n)});const c=acCfg(),H={...((c.pub&&c.pub.h)||{})},R={...((c.pub&&c.pub.r)||{})},ent=[];
@@ -1903,7 +1904,7 @@ async function acPublish(q){const say=t=>{$('xaPm').textContent=t;if(!q)$('msg')
  catch(e){say('Não foi possível gerar o arquivo ('+(e&&(e.code||e.message)||'erro')+').');$('xaPb').disabled=false;return}
  if(SBS){try{say('Publicando online...');const t=Date.now();await sbF('pub?on_conflict=k',{...sbUp,body:JSON.stringify(ACE.map(e=>({k:e.k,d:e.d,tk:e.h,owner:SBS.uid,t})))});
   const keep=new Set(ACE.map(e=>e.k)),ex=await sbF('pub?select=k')||[];for(const x of ex)if(!keep.has(x.k))await sbF('pub?k=eq.'+sbQ(x.k),{method:'DELETE'});
-  acMark();say('Publicado online: '+nT+' com treino'+(nP?' e '+nP+' aguardando treino':'')+'. O aluno já vê ao abrir o app.')}
+  acMark();ntTreino(PN);say('Publicado online: '+nT+' com treino'+(nP?' e '+nP+' aguardando treino':'')+'. O aluno já vê ao abrir o app.')}
  catch(e){say(navigator.onLine===false||/fetch|network/i.test(String(e&&e.message))?'Sem internet: nada foi enviado. Os alunos continuam com a ficha anterior e a sua alteração ficou salva aqui. Publique de novo quando a conexão voltar.':'Não consegui publicar online ('+(e&&e.message||'erro')+'). Os alunos continuam com a ficha anterior e a sua alteração ficou salva aqui. Tente de novo.')}
  $('xaPb').disabled=false;return}
  const ok='Arquivo treinos.json pronto: '+nT+' com treino'+(nP?' e '+nP+' aguardando treino':'')+'. Agora suba esse arquivo no mesmo lugar do app-aluno.html, substituindo o antigo.';
@@ -1982,19 +1983,34 @@ function hData(){const a=ld(),pl=rd(PLK),av=rd(AVK),D=864e5,hoje=new Date();hoje
  for(const k in g)g[k].sort((x,y)=>x.k-y.k||x.n.localeCompare(y.n,'pt-BR'));
  return{a,at,ina,g}}
 
+
+/* ---- notificações: avisa os alunos que tiveram o app atualizado (no máximo 1 aviso a cada 6 h por aluno) ---- */
+async function ntTreino(ns){try{if(!SBS||!ns||!ns.length)return;const cu=acCfg().us||{},ks=[],PL=rd('gt_planos')||{};let M={};try{M=JSON.parse(localStorage.getItem('nt_pu')||'{}')}catch(e){}
+ // só avisa quando o TREINO do aluno mudou agora (não por avaliação, cargas importadas etc.)
+ ns=ns.filter(n=>{const u=+(PL[n]&&PL[n].u)||0;return u>Date.now()-6e5&&u>(+M[n]||0)});if(!ns.length)return;ns.forEach(n=>{M[n]=+PL[n].u});try{localStorage.setItem('nt_pu',JSON.stringify(M))}catch(e){}
+ for(const n of ns)if(cu[n])try{ks.push(await acLk(cu[n]))}catch(e){}
+ if(!ks.length)return;await fetch(SBS.url+'/functions/v1/notificar',{method:'POST',headers:{apikey:SBS.key,Authorization:'Bearer '+await sbTok(),'Content-Type':'application/json'},body:JSON.stringify({tipo:'treino',ks})})}catch(e){}}
+/* ---- desafio da turma ---- */
+let DSD=null;const dsMes=()=>{const h=new Date(),m=h.getFullYear()+'-'+String(h.getMonth()+1).padStart(2,'0');return m<'2027-01'?'2027-01':m};
+async function dsLoad(){try{DSD=await sbF('rpc/treinador_desafio',{method:'POST',body:JSON.stringify({p_mes:dsMes()})})||null}catch(e){DSD=null}}
+function dsHtml(){const m=dsMes(),nm=MESN[+m.slice(5)-1],at=Object.keys(ld()).filter(n=>!ld()[n].del&&(ld()[n].st||'a')==='a').length,sug=Math.max(20,Math.round(at*10/10)*10);
+ if(DSD&&DSD.meta&&!DSE){const pc=Math.min(100,Math.round(DSD.feito/DSD.meta*100));return`<div class="dst"><b>Desafio da turma · ${nm}</b><div class="dsb"><i style="width:${pc}%"></i></div><small class="mu">${DSD.feito} de ${DSD.meta} treinos (${pc}%)</small><div class="row"><button class="btn s" data-ds="ed" type="button">Mudar meta</button></div></div>`}
+ return`<div class="dst"><b>Desafio da turma · ${nm}</b><small class="mu" style="display:block;margin:4px 0 8px">Uma meta de treinos para a turma toda bater junta no mês. Sugestão: ${sug} (cerca de 10 por aluno ativo).</small><div class="row"><input id="dsm" type="number" inputmode="numeric" min="1" max="100000" value="${DSD&&DSD.meta||sug}" style="max-width:120px" aria-label="Meta de treinos"><button class="btn" data-ds="sv" type="button">${DSD&&DSD.meta?'Salvar meta':'Criar desafio'}</button>${DSE?'<button class="btn s" data-ds="x" type="button">Cancelar</button>':''}</div></div>`}
+let DSE=0;
 /* ---- ranking dos alunos e cardios registrados (desde 1º/1/2027) ---- */
 let RKT=0,RKD=null;const MESN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 async function rkTr(force){const el=$('hR');if(!el)return;if(!SBS){el.hidden=true;return}if(!force&&RKD&&Date.now()-RKT<60000){rkTrDraw();return}RKT=Date.now();
  try{const h=new Date(),ymdL=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),de=ymdL(new Date(h.getFullYear(),h.getMonth(),1)),ate=ymdL(h),c14=ymdL(new Date(h.getFullYear(),h.getMonth(),h.getDate()-14));
-  const [L,C]=await Promise.all([sbF('rpc/treinador_rank',{method:'POST',body:JSON.stringify({p_de:de,p_ate:ate})}),sbF('cardio?select=k,d,min,anul,img&d=gte.'+c14+'&order=d.desc')]);
+  const [L,C,NT]=await Promise.all([sbF('rpc/treinador_rank',{method:'POST',body:JSON.stringify({p_de:de,p_ate:ate})}),sbF('cardio?select=k,d,min,anul,img&d=gte.'+c14+'&order=d.desc'),sbF('push_sub?select=k').catch(()=>[]),dsLoad()]);
   const KN={},cu=acCfg().us||{};for(const n of Object.keys(cu)){try{KN[await acLk(cu[n])]=n}catch(e){}}
-  RKD={mes:h.getMonth(),ano:h.getFullYear(),antes:ate<'2027-01-01',L:(L||[]).map(r=>({...r,nm:KN[r.k]||'Aluno'})).filter(r=>r.p>0||r.part).sort((a,b)=>b.p-a.p),C:(C||[]).map(r=>({...r,nm:KN[r.k]||'Aluno'}))};rkTrDraw()}catch(e){}}
-function rkTrDraw(){const el=$('hR'),D=RKD;if(!el||!D)return;const op=!!el.querySelector('details[open]');if(D.antes&&!D.L.length&&!D.C.length){el.hidden=false;el.innerHTML='<b>Ranking e conquistas</b><p class="mu" style="margin:6px 0 0">Começam a contar em 1º de janeiro de 2027. Aqui você vai ver o ranking do mês e os cardios que os alunos registrarem.</p>';return}
+  RKD={nt:new Set((NT||[]).map(x=>x.k)).size,mes:h.getMonth(),ano:h.getFullYear(),antes:ate<'2027-01-01',L:(L||[]).map(r=>({...r,nm:KN[r.k]||'Aluno'})).filter(r=>r.p>0||r.part).sort((a,b)=>b.p-a.p),C:(C||[]).map(r=>({...r,nm:KN[r.k]||'Aluno'}))};rkTrDraw()}catch(e){}}
+function rkTrDraw(){const el=$('hR'),D=RKD;if(!el||!D)return;const op=!!el.querySelector('details[open]');const NTL=`<p class="mu" style="margin:10px 0 0">🔔 ${D.nt?D.nt+' aluno'+(D.nt>1?'s':'')+' com notificações ativas':'Nenhum aluno ativou as notificações ainda'}</p>`;
+ if(D.antes&&!D.L.length&&!D.C.length){el.hidden=false;el.innerHTML=dsHtml()+'<b>Ranking e conquistas</b><p class="mu" style="margin:6px 0 0">Começam a contar em 1º de janeiro de 2027. Aqui você vai ver o ranking do mês e os cardios que os alunos registrarem.</p>'+NTL;return}
  el.hidden=false;const M=['🥇','🥈','🥉'];
- let h=`<b>Ranking de ${MESN[D.mes]}</b>`+(D.L.length?`<ol class="rkt">`+D.L.map((r,i)=>`<li><span>${M[i]||(i+1)+'º'}</span><span class="rn">${esc(r.nm)}<small class="mu">${r.part?' · aparece como '+esc(r.apelido||'Aluno'):' · não participa'}</small></span><b>${r.p} pts</b></li>`).join('')+`</ol>`:`<p class="mu" style="margin:6px 0 0">Ninguém pontuou ainda este mês.</p>`);
+ let h=dsHtml()+`<b>Ranking de ${MESN[D.mes]}</b>`+(D.L.length?`<ol class="rkt">`+D.L.map((r,i)=>`<li><span>${M[i]||(i+1)+'º'}</span><span class="rn">${esc(r.nm)}<small class="mu">${r.part?' · aparece como '+esc(r.apelido||'Aluno'):' · não participa'}</small></span><b>${r.p} pts</b></li>`).join('')+`</ol>`:`<p class="mu" style="margin:6px 0 0">Ninguém pontuou ainda este mês.</p>`);
  if(D.C.length)h+=`<details class="dt" style="margin-top:10px"><summary>Cardios dos últimos 14 dias (${D.C.length})</summary>`+D.C.map(c=>`<div class="hr"><div class="t">${c.img?`<img src="${esc(c.img)}" alt="Foto do cardio de ${esc(c.nm)}" class="cdt" data-cz="1">`:''}<div><b>${esc(c.nm)}</b><small>${esc(c.d.split('-').reverse().join('/'))} · ${c.min} min${c.anul?' · <b style="color:var(--ng,#b00020)">anulado</b>':''}</small></div></div><div class="row"><button class="btn s" data-cd="${esc(c.k)}|${esc(c.d)}" data-v="${c.anul?0:1}" type="button">${c.anul?'Desfazer':'Anular'}</button></div></div>`).join('')+`<small class="mu">Anule um cardio se a foto ou o tempo não baterem: ele deixa de valer pontos.</small></details>`;
- el.innerHTML=h;if(op){const d=el.querySelector('details');if(d)d.open=true}}
-$('hR').addEventListener('click',async e=>{const im=e.target.closest('[data-cz]');if(im){im.classList.toggle('big');return}const b=e.target.closest('[data-cd]');if(!b)return;const[k,d]=b.dataset.cd.split('|'),v=b.dataset.v==='1';
+ el.innerHTML=h+NTL;if(op){const d=el.querySelector('details');if(d)d.open=true}}
+$('hR').addEventListener('click',async e=>{const ds=e.target.closest('[data-ds]');if(ds){const a=ds.dataset.ds;if(a==='ed'){DSE=1;rkTrDraw();return}if(a==='x'){DSE=0;rkTrDraw();return}if(a==='sv'){const v=Math.round(+($('dsm')||{}).value||0);if(!(v>=1&&v<=100000)){hToast('Informe uma meta de 1 a 100000 treinos.');return}ds.disabled=true;try{await sbF('desafio?on_conflict=owner,mes',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({owner:SBS.uid,mes:dsMes(),meta:v})});DSE=0;await dsLoad();rkTrDraw();hToast('Desafio salvo: '+v+' treinos.')}catch(er){ds.disabled=false;hToast('Não foi possível salvar agora.')}}return}const im=e.target.closest('[data-cz]');if(im){im.classList.toggle('big');return}const b=e.target.closest('[data-cd]');if(!b)return;const[k,d]=b.dataset.cd.split('|'),v=b.dataset.v==='1';
  b.disabled=true;try{await sbF('cardio?k=eq.'+encodeURIComponent(k)+'&d=eq.'+encodeURIComponent(d),{method:'PATCH',body:JSON.stringify({anul:v})});const c=RKD.C.find(x=>x.k===k&&x.d===d);if(c)c.anul=v;rkTr(1);hToast(v?'Cardio anulado: não vale mais pontos.':'Anulação desfeita.')}catch(e){b.disabled=false;hToast('Não foi possível agora. Verifique a internet.')}});
 
 function hRender(){erCheck();try{rkTr()}catch(e){}try{
@@ -2051,7 +2067,7 @@ try{gate(!window.claude&&!SBS)}catch(e){}
 csInit();
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612161611';
+const BUILD='202612161707';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';

@@ -9,5 +9,8 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
   e.respondWith((async()=>{const c=await caches.open(V);try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),6000);const n=await fetch(r,{signal:ctl.signal,cache:'no-store'});clearTimeout(t);if(n.ok)c.put(u.pathname.endsWith('/')?'./':r,n.clone());return n}catch(err){return(await c.match(r,{ignoreSearch:true}))||(await c.match(u.pathname.endsWith('/')?'./':'./index.html'))||Response.error()}})());return}
  e.respondWith(caches.match(r).then(h=>h||fetch(r).then(n=>{if(n.ok){const cl=n.clone();caches.open(V).then(c=>c.put(r,cl))}return n})))});
 
+/* notificações enviadas pelo servidor (treino atualizado, lembrete da semana, ranking) */
+self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){d={b:e.data?e.data.text():''}}
+ e.waitUntil(self.registration.showNotification(d.t||'Wanderlei Personal',{body:d.b||'',icon:'./icons/icon-192.png',badge:'./icons/icon-192.png',tag:d.tag||'aviso',renotify:!!d.tag,data:{u:d.u||'./'}}))});
 /* aviso de descanso: tocar na notificação volta para o app */
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{const c=L.find(x=>/\/(index\.html)?(\?|#|$)/.test(new URL(x.url).pathname+new URL(x.url).search)&&!/treinador/.test(x.url))||L[0];return c?c.focus():self.clients.openWindow('./')}))});
