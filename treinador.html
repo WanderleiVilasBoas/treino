@@ -150,7 +150,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac)}
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 16/12 14h45</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 16/12 14h50</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div id="hE" class="card er" hidden></div>
@@ -1914,9 +1914,9 @@ function alPlan(n){const p=ld()[n];if(!p)return;setProf(p);rf();$('sv').value=n;
  if(rd(PLK)[n]){$('bo').onclick()}else{$('msg').textContent=n+' ainda não tem treino. Confira o perfil, clique em Gerar plano e depois em Salvar plano.';$('in').scrollIntoView()}}
 
 /* ---- segurança dos dados: backup, lixeira, voltar no tempo ---- */
-const BKS=['gt_alunos','gt_planos','gt_aval','gt_freq','gt_cargas','gt_acesso','gt_modelo','gt_banco','gt_anam','gt_fotos','gt_dieta','gt_ck'];
+const BKS=['gt_alunos','gt_planos','gt_aval','gt_freq','gt_cargas','gt_acesso','gt_modelo','gt_banco','gt_anam','gt_fotos','gt_dieta','gt_ck','gt_wamsg'];
 function bkApply(){rf();alList();walUpd();avH();bkUi();const b=rd(BK);DB.ed=b.ed||{};DB.add=b.add||[];DB.del=b.del||[];eff();rb()}
-$('bkD').onclick=async()=>{const m=$('bkM');try{const d={};BKS.forEach(k=>{d[k]=rd(k)});await fsave('backup-gerador-treino-'+tdy()+'.json',new Blob([JSON.stringify({app:'gerador-treino',v:21,t:Date.now(),d})],{type:'application/json'}));m.textContent='Backup baixado. Ele tem dados de saúde e as senhas dos alunos: guarde com cuidado.'}catch(e){m.textContent=e&&e.code==='declined'?'Download cancelado.':'Não foi possível baixar o backup.'}};
+$('bkD').onclick=async()=>{const m=$('bkM');try{const d={};BKS.forEach(k=>{d[k]=rd(k)});await fsave('backup-gerador-treino-'+tdy()+'.json',new Blob([JSON.stringify({app:'gerador-treino',v:21,t:Date.now(),d})],{type:'application/json'}));m.textContent='Backup baixado. Ele tem dados de saúde e as senhas dos alunos: guarde com cuidado.';try{localStorage.setItem('bk_t',String(Date.now()))}catch(e){}try{hRender()}catch(e){}}catch(e){m.textContent=e&&e.code==='declined'?'Download cancelado.':'Não foi possível baixar o backup.'}};
 $('bkR').onclick=()=>$('bkF').click();
 $('bkF').onchange=async e=>{const f=e.target.files[0];e.target.value='';const m=$('bkM');if(!f)return;
  try{const j=JSON.parse(await f.text());if(!j||j.app!=='gerador-treino'||!isO(j.d))throw 0;
@@ -1987,6 +1987,8 @@ function hRender(){erCheck();try{
  try{eRender()}catch(e){}
  $('hS').innerHTML=`<button type="button" data-st="a">Ativos: ${at.length}</button><button type="button" data-st="i">Inativos: ${ina.length}</button>`;
  const ks=HF&&HG[HF]?HG[HF][1]:['pub',...Object.values(HG).flatMap(x=>x[1])],act={ck:['Ver check-in','ck'],aus:['Ver ficha','fi'],st:['Ver ficha','fi'],vq:['Ver volume','vp'],cob:['Marcar pago','pg'],fb:['Ver treino','sv'],pub:[SBS?'Enviar agora':'Publicar','pub'],sem:['Montar treino','tr'],fim:['Ver treino','tr'],ava:['Abrir','tr']},L=$('hL');let out='',any=0;
+ if(!HF&&tot){let bt=0;try{bt=+localStorage.getItem('bk_t')||0}catch(e){}const bd=bt?Math.floor((Date.now()-bt)/864e5):-1;
+  if(bd<0||bd>=7){any=1;out+=`<div class="hg">Cópia de segurança</div><div class="hr"><div class="t"><b>${bd<0?'Você ainda não baixou um backup':'Último backup há '+bd+' dias'}</b><small>Guarde uma cópia dos dados dos alunos no seu computador. Leva 1 segundo.</small></div><div class="row"><button class="btn s" data-h="bk" data-n="">Baixar agora</button></div></div>`}}
  for(const k of ks){const it=g[k];if(!it.length)continue;any=1;
   out+=`<div class="hg">${HN[k]} (${it.length})</div>`+it.map(x=>{const tel=(a[x.n]||{}).tel,u=x.w?waUrl(x.n,tel,x.w):'',ac=act[k];
    return`<div class="hr"><div class="t"><b>${esc(x.n)}</b><small>${esc(x.t)}</small></div><div class="row">${ac?`<button class="btn s" data-h="${ac[1]}" data-n="${esc(x.n)}" data-m="${esc(x.m||'')}"${k==='fb'?` data-id="${esc(x.id)}" aria-expanded="false"`:''}>${ac[0]}</button>`:''}${k==='fb'?`<button class="btn s" data-h="rs" data-n="${esc(x.n)}" data-id="${esc(x.id)}">Resolver</button>`:''}${HVK.includes(k)&&x.s?`<button class="btn s" data-h="hv" data-n="${esc(x.n)}" data-g="${k}" data-s="${esc(x.s)}" aria-label="Marcar como visto: ${esc(x.n)}, ${esc(HN[k])}">Visto</button>`:''}${x.w?(u?`<a class="btn s" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="${esc(u)}">${k==='fb'?'Responder':'WhatsApp'}</a>`:'<small class="mu">Sem WhatsApp</small>'):''}</div></div>`}).join('')}
@@ -1995,7 +1997,7 @@ function hRender(){erCheck();try{
 const hGo=el=>{if(!el)return;requestAnimationFrame(()=>{const r=el.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.45)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})};
 if(HF&&!HG[HF])HF='';
 $('hT').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;HF=HF===b.dataset.k?'':b.dataset.k;hRender();if(HF)hGo($('hL'))};
-$('hL').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k!==undefined){HF='';hRender();return}const n=b.dataset.n;if(b.dataset.h==='ck'){tab('A');afFicha(n,'d');return}if(b.dataset.h==='hv'){const g=b.dataset.g,sg=b.dataset.s;hVisto(n,g,sg);hRender();hToast('Saiu da lista: '+n.split(' ')[0]+' ('+HN[g].toLowerCase()+'). Volta se acontecer algo novo.',()=>{const L=ld();if(L[n]&&L[n].hv){delete L[n].hv[g];L[n].u=Date.now();ST.setItem(KEY,JSON.stringify(L))}hRender()});return}if(b.dataset.h==='tr')alPlan(n);else if(b.dataset.h==='pub'){tab('M');acPublish().then(hRender)}else if(b.dataset.h==='fi'){tab('A');afFicha(n,'r')}else if(b.dataset.h==='vp'){tab('A');afFicha(n,'g')}else if(b.dataset.h==='pg'){pgSet(n,b.dataset.m,1);hRender()}else if(b.dataset.h==='sv'){const r=b.closest('.hr'),nx=r.nextElementSibling;if(nx&&nx.classList.contains('svd')){nx.remove();b.setAttribute('aria-expanded','false');b.textContent='Ver treino';return}const d=document.createElement('div');d.className='svd';d.innerHTML=sesDet(n,b.dataset.id);r.after(d);b.setAttribute('aria-expanded','true');b.textContent='Fechar'}else if(b.dataset.h==='rs'){fbRes([[n,b.dataset.id]]);hRender()}else if(b.dataset.h==='rsall'){fbRes(hData().g.fb.map(x=>[x.n,x.id]));hRender()}};
+$('hL').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k!==undefined){HF='';hRender();return}const n=b.dataset.n;if(b.dataset.h==='ck'){tab('A');afFicha(n,'d');return}if(b.dataset.h==='hv'){const g=b.dataset.g,sg=b.dataset.s;hVisto(n,g,sg);hRender();hToast('Saiu da lista: '+n.split(' ')[0]+' ('+HN[g].toLowerCase()+'). Volta se acontecer algo novo.',()=>{const L=ld();if(L[n]&&L[n].hv){delete L[n].hv[g];L[n].u=Date.now();ST.setItem(KEY,JSON.stringify(L))}hRender()});return}if(b.dataset.h==='tr')alPlan(n);else if(b.dataset.h==='pub'){tab('M');acPublish().then(hRender)}else if(b.dataset.h==='bk'){$('bkD').click()}else if(b.dataset.h==='fi'){tab('A');afFicha(n,'r')}else if(b.dataset.h==='vp'){tab('A');afFicha(n,'g')}else if(b.dataset.h==='pg'){pgSet(n,b.dataset.m,1);hRender()}else if(b.dataset.h==='sv'){const r=b.closest('.hr'),nx=r.nextElementSibling;if(nx&&nx.classList.contains('svd')){nx.remove();b.setAttribute('aria-expanded','false');b.textContent='Ver treino';return}const d=document.createElement('div');d.className='svd';d.innerHTML=sesDet(n,b.dataset.id);r.after(d);b.setAttribute('aria-expanded','true');b.textContent='Fechar'}else if(b.dataset.h==='rs'){fbRes([[n,b.dataset.id]]);hRender()}else if(b.dataset.h==='rsall'){fbRes(hData().g.fb.map(x=>[x.n,x.id]));hRender()}};
 function sesDet(n,id){const x=(rd('gt_freq')[n]||[]).find(z=>z.id===id);if(!x)return'<p class="mu">Treino não encontrado.</p>';const C=(rd('gt_cargas')||{})[n]||{},f=x.fb||{},ex=Array.isArray(x.ex)?x.ex:[];
  const fk=v=>String(v).replace('.',',');
  let h=(f.i||f.c)?`<p style="margin:0 0 8px">${f.i?'<b>Intensidade: '+esc(FBL[f.i]||f.i)+'</b>':''}${f.c?(f.i?'<br>':'')+'“'+esc(f.c)+'”':''}</p>`:'';
@@ -2031,7 +2033,7 @@ try{gate(!window.claude&&!SBS)}catch(e){}
 csInit();
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612161445';
+const BUILD='202612161450';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';
