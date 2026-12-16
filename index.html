@@ -180,6 +180,8 @@ button.s,.btn.s{border:0;background:var(--s2)}
 .plat img{display:block}.plat i{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(midia/conq/camp.webp) center/contain no-repeat;mask:url(midia/conq/camp.webp) center/contain no-repeat;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.85) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0}
 @media (prefers-reduced-motion:no-preference){.plat i{animation:plb 2.8s ease-in-out infinite}}@keyframes plb{0%,55%{background-position:150% 0}100%{background-position:-60% 0}}
 .plat::before,.plat::after{content:'✦';position:absolute;color:#e9f4ff;text-shadow:0 0 6px #9cc8ff;font-size:12px;line-height:1}.plat::before{top:2%;right:6%}.plat::after{bottom:10%;left:2%;font-size:9px}
+.cqi .cqe{position:relative;display:inline-block;align-self:flex-start}.cqx{position:absolute;right:-8px;bottom:2px;line-height:1.4;font-style:normal;font-weight:800;font-size:12px;background:var(--ac);color:var(--on);border-radius:10px;padding:1px 6px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.tit{list-style:none;margin:8px 0 0;padding:0}.tit li{display:flex;gap:10px;align-items:center;padding:8px 0}.tit li+li{border-top:1px solid var(--bd)}.tit span{font-size:22px}.tit small{display:block;color:var(--mu)}.tit li.ta b{color:var(--fg)}
 </style>
 </head>
 <body>
@@ -669,9 +671,10 @@ const BGD={p1:['flag','b'],t3:['fire','b'],sc1:['check','b'],
  n10:['dumb','b','10','TREINOS'],n25:['dumb','p','25','TREINOS'],n50:['dumb','p','50','TREINOS'],n100:['dumb','o','100','TREINOS'],n200:['dumb','o','200','TREINOS'],
  q2:['bolt','b','2','SEMANAS'],q4:['bolt','p','4','SEMANAS'],q8:['bolt','o','8','SEMANAS'],q12:['bolt','o','12','SEMANAS'],mf:['star','o'],
  c1:['heart','b'],c5:['heart','p','5h','CARDIO'],c20:['heart','o','20h','CARDIO'],k1:['clip','b'],k10:['clip','p','10','CHECK-INS'],
- mad:['sun','p'],cor:['moon','p'],fds:['wknd','b'],pod:['trophy','o'],camp:['crown','x']};
+ mad:['sun','p'],cor:['moon','p'],fds:['wknd','b'],pod:['trophy','o'],camp:['crown','x'],ano:['trophy','x']};
 const BGP={p1:2,t3:2,sc1:2,'1s':2,'1m':2,'2m':2,'3m':2,'6m':2,'1a':2,n10:2,n25:2,n50:2,n100:2,n200:2,q2:2,q4:2,q8:2,q12:2,mf:2,c1:2,c5:2,c20:2,k1:2,k10:2,mad:2,cor:2,fds:2,pod:2,camp:2}; /* medalhas em imagem (midia/conq/<id>.png) substituem o desenho */
-function badgeSvg(id,ok,sz){const S=sz||64;if(BGP[id]){const im=`<img src="midia/conq/${id}.webp?v=${BGP[id]}" width="${S}" height="${S}" alt="" loading="lazy" decoding="async"${ok?'':' style="filter:grayscale(1);opacity:.45"'}>`;return id==='camp'&&ok?`<span class="plat" style="width:${S}px;height:${S}px">${im}<i aria-hidden="true"></i></span>`:im}
+function badgeSvg(id,ok,sz){const S=sz||64;if(id==='ano'&&ok&&!BGP.ano)return`<span class="plat" style="width:${S}px;height:${S}px">${badgeSvg0(id,1,S)}</span>`;return badgeSvg0(id,ok,sz)}
+function badgeSvg0(id,ok,sz){const S=sz||64;if(BGP[id]){const im=`<img src="midia/conq/${id}.webp?v=${BGP[id]}" width="${S}" height="${S}" alt="" loading="lazy" decoding="async"${ok?'':' style="filter:grayscale(1);opacity:.45"'}>`;return id==='camp'&&ok?`<span class="plat" style="width:${S}px;height:${S}px">${im}<i aria-hidden="true"></i></span>`:im}
  const d=BGD[id]||['star','b'],t=ok?BGT[d[1]]:['#e9e4e6','#b7adb1','#857a7f'],u='bg'+id+(ok?1:0),num=d[2],lab=d[3],F='system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
  const hx=s=>{const r=50*s,c=60,pts=[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i-Math.PI/2;return[c+r*Math.cos(a),c+r*Math.sin(a)]});let p='';pts.forEach((q,i)=>{const n=pts[(i+1)%6],m=pts[(i+5)%6],k=.14;const a=[q[0]+(m[0]-q[0])*k,q[1]+(m[1]-q[1])*k],b=[q[0]+(n[0]-q[0])*k,q[1]+(n[1]-q[1])*k];p+=(i?'L':'M')+a[0].toFixed(1)+' '+a[1].toFixed(1)+'Q'+q[0].toFixed(1)+' '+q[1].toFixed(1)+' '+b[0].toFixed(1)+' '+b[1].toFixed(1)});return p+'Z'};
  const ic=num?`<g transform="translate(45.5 24) scale(1.2)" fill="none" stroke="url(#${u}m)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${BGI[d[0]]}</g><text x="60" y="${lab?80:84}" text-anchor="middle" font-family="${F}" font-weight="900" font-size="${num.length>2?25:29}" fill="#fff" filter="url(#${u}s)">${num}</text>${lab?`<text x="60" y="94" text-anchor="middle" font-family="${F}" font-weight="700" font-size="${lab.length>7?6.8:8.5}" letter-spacing="${lab.length>7?.8:1.2}" fill="#fff">${lab}</text>`:''}`
@@ -695,23 +698,30 @@ function cqSemanas(D,meta){const W={};D.forEach(d=>{const k=wkMon(d);(W[k]=W[k]|
  Object.keys(W).sort().forEach(k=>{mx=Math.max(mx,W[k].length);if(W[k].length>=meta){const ant=ok[ok.length-1];seq=ant&&ant.k===prev&&addD(prev,7)===k?seq+1:1;ok.push({k,d:W[k][meta-1],seq});best=Math.max(best,seq)}else seq=0;prev=k});return{ok,best,mx}}
 const cqCardio=()=>((RK&&RK.cardio)||S.cdl||[]).filter(x=>!x.anul&&x.d>=CQ0).slice().sort((a,b)=>a.d.localeCompare(b.d));
 function cqLista(){const D=cqDias(),SW=cqSemanas(D,cqMeta()),n=D.length,hj=tdy(),L=[],d0=D[0],ses=sesOk().filter(x=>x.d>=CQ0);
- const add=(g,id,ic,t,s,ok,pr)=>L.push({g,id,ic,t,s,ok:ok||null,pr:ok?'':(pr||'')});
+ const add=(g,id,ic,t,s,ok,pr,n)=>L.push({g,id,ic,t,s,ok:ok||null,pr:ok?'':(pr||''),n:ok?(n||1):0});
  add('Começo','p1','👟','Primeiro treino','Fez o primeiro treino pelo app',D[0],'0/1');
  let t3=null;{const W={};for(const d of D){const k=wkMon(d);W[k]=(W[k]||0)+1;if(W[k]===3){t3=d;break}}}
  add('Começo','t3','🔥','Três na semana','Treinou 3 vezes na mesma semana',t3,Math.min(3,SW.mx)+'/3');
- add('Começo','sc1','✅','Semana completa','Fez todos os treinos previstos na semana',SW.ok[0]&&SW.ok[0].d,'0/1');
+ add('Começo','sc1','✅','Semana completa','Fez todos os treinos previstos na semana',SW.ok[0]&&SW.ok[0].d,'0/1',SW.ok.length);
  [[7,'1s','Uma semana','1 semana treinando'],[30,'1m','Um mês','1 mês treinando'],[60,'2m','Dois meses','2 meses treinando'],[90,'3m','Três meses','3 meses treinando'],[180,'6m','Seis meses','6 meses treinando'],[365,'1a','Um ano','1 ano treinando']].forEach(([dd,id,t,s])=>{const lim=d0?addD(d0,dd):null,hit=lim?D.find(x=>x>=lim):null;add('Tempo de treino',id,'📅',t,s,hit,d0?Math.min(dd,Math.max(0,cqDif(d0,hj)))+'/'+dd+' dias':'')});
  [10,25,50,100,200].forEach(k=>add('Treinos feitos','n'+k,'💪',k+' treinos',k+' treinos concluídos no app',D[k-1],Math.min(n,k)+'/'+k));
  [2,4,8,12].forEach(k=>{const x=SW.ok.find(o=>o.seq>=k);add('Constância','q'+k,'⚡',k+' semanas seguidas',k+' semanas completas sem falhar',x&&x.d,Math.min(SW.best,k)+'/'+k)});
- {const M={};let hit=null;for(const o of SW.ok){const m=o.d.slice(0,7);M[m]=(M[m]||0)+1;if(M[m]===4){hit=o.d;break}}add('Constância','mf','🌟','Mês forte','4 semanas completas no mesmo mês',hit,'')}
+ {const M={};let hit=null,nm=0;for(const o of SW.ok){const m=o.d.slice(0,7);M[m]=(M[m]||0)+1;if(M[m]===4){nm++;if(!hit)hit=o.d}}add('Constância','mf','🌟','Mês forte','4 semanas completas no mesmo mês',hit,'',nm)}
  {const C=cqCardio();let s=0,h5=null,h20=null;for(const c of C){s+=c.min;if(!h5&&s>=300)h5=c.d;if(!h20&&s>=1200)h20=c.d}const hr=x=>Math.floor(x/60)+'h'+String(x%60).padStart(2,'0');
   add('Cardio','c1','🏃','Primeiro cardio','Registrou o primeiro cardio',C[0]&&C[0].d,'0/1');add('Cardio','c5','🚴','5 horas de cardio','Somou 5 horas de cardio',h5,hr(Math.min(s,300))+'/5h');add('Cardio','c20','🏅','20 horas de cardio','Somou 20 horas de cardio',h20,hr(Math.min(s,1200))+'/20h')}
  {const K=[...new Set((S.ck||[]).map(x=>x.d).filter(d=>d&&d>=CQ0))].sort();add('Check-in','k1','📝','Primeiro check-in','Respondeu o primeiro check-in',K[0],'0/1');add('Check-in','k10','📒','10 check-ins','Respondeu 10 check-ins',K[9],Math.min(K.length,10)+'/10')}
  {const hr=x=>{const t=+String(x.id||'').split('|')[2];return t?new Date(t).getHours():-1},m=ses.find(x=>{const h=hr(x);return h>=0&&h<7}),c=ses.find(x=>hr(x)>=21),f=D.find(d=>[0,6].includes(pd(d).getDay()));
   add('Especiais','mad','🌅','Madrugador','Começou um treino antes das 7h',m&&m.d,'');add('Especiais','cor','🌙','Coruja','Começou um treino depois das 21h',c&&c.d,'');add('Especiais','fds','🎯','Fim de semana','Treinou num sábado ou domingo',f,'')}
- if(S.rk&&S.rk.part){const p=RK?(RK.podio||[]).findIndex(x=>x.eu):-1;add('Especiais','pod','🏆','Pódio do mês','Ficou entre os 3 primeiros do ranking de um mês',p>=0?(S.podD=S.podD||RK.mes+'-01'):S.podD,'');add('Especiais','camp','👑','Campeão do mês','Ficou em 1º lugar no ranking de um mês',p===0?(S.campD=S.campD||RK.mes+'-01'):S.campD,'')}
+ {const H=(RK&&RK.hist)||S.hist||[],fm=m=>addD(m+'-01',32).slice(0,7)+'-01',ms=H.filter(x=>x.m),P3=ms.filter(x=>x.pos<=3),P1=ms.filter(x=>x.pos===1),A1=H.filter(x=>x.a&&x.pos===1);
+  if(S.rk&&S.rk.part||H.length){add('Ranking','pod','🏆','Pódio do mês','Ficou entre os 3 primeiros do ranking de um mês',P3[0]&&fm(P3[0].m),'',P3.length);
+   add('Ranking','camp','👑',campT(P1.length),'Ficou em 1º lugar no ranking de um mês',P1[0]&&fm(P1[0].m),'',P1.length);
+   add('Ranking','ano','🏆',A1.length>1?A1.length+'× campeão do ano':'Campeão do ano','Fez mais pontos no ano inteiro',A1[0]&&(+A1[0].a+1)+'-01-01','',A1.length)}}
  return L}
-async function rkSync(){if(!sbOn()||RKB||!P||!P.tk)return;RKB=1;const sg=rkSig();try{const r=S.rk||{};await fRpc('aluno_rank_put',{p_apelido:r.ap||'',p_part:!!r.part,p_meta:cqMeta(),p_dias:cqDias(),p_ck:[...new Set((S.ck||[]).map(x=>x.d).filter(d=>d&&d>=CQ0))]});RKS=sg;RK=await fRpc('aluno_rank_get');RKt=Date.now();if(RK&&RK.cardio){S.cdl=RK.cardio.map(x=>({d:x.d,min:x.min,anul:!!x.anul}));save()}
+const campT=n=>n<=1?'Campeão do mês':['','','Bicampeão','Tricampeão','Tetracampeão','Pentacampeão','Hexacampeão'][n]||n+'× campeão';
+const MESX=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function titCard(){const H=((RK&&RK.hist)||S.hist||[]).slice().reverse();if(!H.length)return'';const M=['🥇','🥈','🥉'];
+ return`<div class="card"><b>Seus títulos</b><ul class="tit">`+H.map(x=>x.a?`<li class="ta"><span>${x.pos===1?'🏆':M[x.pos-1]}</span><div><b>${x.pos===1?'Campeão do ano':x.pos+'º lugar no ano'} ${esc(x.a)}</b><small>${x.p} pontos</small></div></li>`:`<li><span>${M[x.pos-1]}</span><div><b>${x.pos===1?'Campeão':x.pos+'º lugar'} de ${MESX[+x.m.slice(5)-1]}/${x.m.slice(0,4)}</b><small>${x.p} pontos</small></div></li>`).join('')+`</ul></div>`}
+async function rkSync(){if(!sbOn()||RKB||!P||!P.tk)return;RKB=1;const sg=rkSig();try{const r=S.rk||{};await fRpc('aluno_rank_put',{p_apelido:r.ap||'',p_part:!!r.part,p_meta:cqMeta(),p_dias:cqDias(),p_ck:[...new Set((S.ck||[]).map(x=>x.d).filter(d=>d&&d>=CQ0))]});RKS=sg;RK=await fRpc('aluno_rank_get');RKt=Date.now();if(RK&&RK.hist){S.hist=RK.hist;save()}if(RK&&RK.cardio){S.cdl=RK.cardio.map(x=>({d:x.d,min:x.min,anul:!!x.anul}));save()}
  const ae=document.activeElement;if(V==='conq'&&!(ae&&/INPUT|TEXTAREA/.test(ae.tagName)))draw()}catch(e){}RKB=0;if(V==='conq'&&rkSig()!==RKS)setTimeout(rkSync,300)}
 const MED=['🥇','🥈','🥉'];
 function rkCard(){const r=S.rk||{};if(!sbOn())return`<div class="card"><b>Ranking do mês</b><p class="mu" style="margin:6px 0 0">O ranking precisa de internet. Abra o app conectado para ver.</p></div>`;
@@ -729,10 +739,10 @@ function vConq(){if(sbOn()&&!RKB&&(Date.now()-RKt>60000||rkSig()!==RKS))setTimeo
  if(antes)h+=`<div class="card cqa"><b>Começa em 1º de janeiro de 2027</b><p style="margin:6px 0 0">Conquistas, pontos e ranking contam os treinos a partir dessa data. Todo mundo começa do zero.</p></div>`;
  h+=`<div class="card"><div class="cqn"><div><small class="mu">Pontos no mês</small><b>${eu?eu.p:0}</b></div><div><small class="mu">Nesta semana</small><b>${eu?eu.s:0}</b></div><div><small class="mu">Conquistas</small><b>${nok}/${L.length}</b></div></div>
  <button data-a="cdo" type="button" style="width:100%;margin-top:12px"${antes?' disabled':''}>🏃 Registrar cardio</button>${antes?'<small class="mu" style="display:block;margin-top:6px">O cardio passa a contar em 1º de janeiro.</small>':''}</div>`;
- h+=rkCard();
+ h+=rkCard()+titCard();
  h+=`<details class="card"><summary><b>Como ganhar pontos</b></summary><ul class="cqr"><li><b>+10</b> treino concluído (1 por dia)</li><li><b>+5</b> check-in respondido</li><li><b>+1</b> a cada 3 minutos de cardio (até 20 por dia)</li><li><b>+20</b> semana completa: fez todos os treinos previstos</li><li><b>+10</b> por semana completa seguida (até +30)</li></ul></details>`;
  let g='';L.forEach(x=>{if(x.g!==g){if(g)h+=`</div></div>`;g=x.g;h+=`<div class="card"><b>${esc(g)}</b><div class="cqg">`}
-  h+=`<div class="cqi${x.ok?' ok':''}"><span class="cqe">${badgeSvg(x.id,!!x.ok,60)}</span><b>${esc(x.t)}</b><small>${esc(x.s)}</small><small class="cqd">${x.ok?'✓ '+dm(x.ok):esc(x.pr)}</small></div>`});
+  h+=`<div class="cqi${x.ok?' ok':''}"><span class="cqe">${badgeSvg(x.id,!!x.ok,60)}${x.n>1?`<em class="cqx">×${x.n}</em>`:''}</span><b>${esc(x.t)}</b><small>${esc(x.s)}</small><small class="cqd">${x.ok?'✓ '+dm(x.ok):esc(x.pr)}</small></div>`});
  if(g)h+=`</div></div>`;
  const C=((RK&&RK.cardio)||S.cdl||[]).filter(x=>x.d>=CQ0).slice(0,10);
  if(C.length)h+=`<div class="card"><b>Seus cardios</b>`+C.map(x=>`<div class="mr"><div><b>${x.min} min</b><br><small class="mu">${dfmt(x.d)}${x.anul?' · não contou (anulado pelo treinador)':' · +'+cdPts(x.min)+' pts'}</small></div><button class="s" data-a="cddel" data-d="${esc(x.d)}" type="button" aria-label="Apagar cardio de ${dfmt(x.d)}">Apagar</button></div>`).join('')+`</div>`;
@@ -1327,7 +1337,7 @@ function trBar(){let b=$('trb');if(!LS.g('ga_tr')){if(b)b.remove();return}if(!b)
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!window.claude)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612161542';
+const BUILD='202612161551';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';
