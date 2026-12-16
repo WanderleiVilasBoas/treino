@@ -176,6 +176,10 @@ button.s,.btn.s{border:0;background:var(--s2)}
 #cdd .pdk button[data-a="cds"]{background:var(--ac);color:var(--on)}
 .cdim{width:64px;height:64px;object-fit:cover;border-radius:8px}
 .nav button{font-size:10px}
+.plat{position:relative;display:inline-block;border-radius:50%;filter:drop-shadow(0 0 6px rgba(170,215,255,.95)) drop-shadow(0 0 14px rgba(140,190,255,.6))}
+.plat img{display:block}.plat i{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(midia/conq/camp.webp) center/contain no-repeat;mask:url(midia/conq/camp.webp) center/contain no-repeat;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.85) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0}
+@media (prefers-reduced-motion:no-preference){.plat i{animation:plb 2.8s ease-in-out infinite}}@keyframes plb{0%,55%{background-position:150% 0}100%{background-position:-60% 0}}
+.plat::before,.plat::after{content:'✦';position:absolute;color:#e9f4ff;text-shadow:0 0 6px #9cc8ff;font-size:12px;line-height:1}.plat::before{top:2%;right:6%}.plat::after{bottom:10%;left:2%;font-size:9px}
 </style>
 </head>
 <body>
@@ -666,8 +670,8 @@ const BGD={p1:['flag','b'],t3:['fire','b'],sc1:['check','b'],
  q2:['bolt','b','2','SEMANAS'],q4:['bolt','p','4','SEMANAS'],q8:['bolt','o','8','SEMANAS'],q12:['bolt','o','12','SEMANAS'],mf:['star','o'],
  c1:['heart','b'],c5:['heart','p','5h','CARDIO'],c20:['heart','o','20h','CARDIO'],k1:['clip','b'],k10:['clip','p','10','CHECK-INS'],
  mad:['sun','p'],cor:['moon','p'],fds:['wknd','b'],pod:['trophy','o'],camp:['crown','x']};
-const BGP={n100:1}; /* medalhas em imagem (midia/conq/<id>.png) substituem o desenho */
-function badgeSvg(id,ok,sz){const S=sz||64;if(BGP[id])return`<img src="midia/conq/${id}.png?v=${BGP[id]}" width="${S}" height="${S}" alt="" loading="lazy" decoding="async"${ok?'':' style="filter:grayscale(1);opacity:.45"'}>`;
+const BGP={p1:2,t3:2,sc1:2,'1s':2,'1m':2,'2m':2,'3m':2,'6m':2,'1a':2,n10:2,n25:2,n50:2,n100:2,n200:2,q2:2,q4:2,q8:2,q12:2,mf:2,c1:2,c5:2,c20:2,k1:2,k10:2,mad:2,cor:2,fds:2,pod:2,camp:2}; /* medalhas em imagem (midia/conq/<id>.png) substituem o desenho */
+function badgeSvg(id,ok,sz){const S=sz||64;if(BGP[id]){const im=`<img src="midia/conq/${id}.webp?v=${BGP[id]}" width="${S}" height="${S}" alt="" loading="lazy" decoding="async"${ok?'':' style="filter:grayscale(1);opacity:.45"'}>`;return id==='camp'&&ok?`<span class="plat" style="width:${S}px;height:${S}px">${im}<i aria-hidden="true"></i></span>`:im}
  const d=BGD[id]||['star','b'],t=ok?BGT[d[1]]:['#e9e4e6','#b7adb1','#857a7f'],u='bg'+id+(ok?1:0),num=d[2],lab=d[3],F='system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
  const hx=s=>{const r=50*s,c=60,pts=[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i-Math.PI/2;return[c+r*Math.cos(a),c+r*Math.sin(a)]});let p='';pts.forEach((q,i)=>{const n=pts[(i+1)%6],m=pts[(i+5)%6],k=.14;const a=[q[0]+(m[0]-q[0])*k,q[1]+(m[1]-q[1])*k],b=[q[0]+(n[0]-q[0])*k,q[1]+(n[1]-q[1])*k];p+=(i?'L':'M')+a[0].toFixed(1)+' '+a[1].toFixed(1)+'Q'+q[0].toFixed(1)+' '+q[1].toFixed(1)+' '+b[0].toFixed(1)+' '+b[1].toFixed(1)});return p+'Z'};
  const ic=num?`<g transform="translate(45.5 24) scale(1.2)" fill="none" stroke="url(#${u}m)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${BGI[d[0]]}</g><text x="60" y="${lab?80:84}" text-anchor="middle" font-family="${F}" font-weight="900" font-size="${num.length>2?25:29}" fill="#fff" filter="url(#${u}s)">${num}</text>${lab?`<text x="60" y="94" text-anchor="middle" font-family="${F}" font-weight="700" font-size="${lab.length>7?6.8:8.5}" letter-spacing="${lab.length>7?.8:1.2}" fill="#fff">${lab}</text>`:''}`
@@ -1323,7 +1327,7 @@ function trBar(){let b=$('trb');if(!LS.g('ga_tr')){if(b)b.remove();return}if(!b)
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!window.claude)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612161539';
+const BUILD='202612161542';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';
