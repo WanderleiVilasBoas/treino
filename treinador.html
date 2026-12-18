@@ -145,7 +145,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac)}
 .avch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.avch .chip{min-height:36px;padding:6px 12px;border-radius:18px;border:1px solid var(--bd);background:var(--chip,var(--sf));color:var(--fg);font:inherit;font-size:14px;cursor:pointer}.avch .chip.on{background:var(--ac);border-color:var(--ac);color:var(--on)}.avch .chip.on::before{content:'✓ '}
 .avct table{border-collapse:separate;border-spacing:0;min-width:100%}.avct th,.avct td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--bd)}
 .avct thead th{position:sticky;top:0;background:var(--cd,#fff);font-size:13px}.avct tbody th,.avct thead th:first-child{position:sticky;left:0;background:var(--cd,#fff);text-align:left;font-weight:600;z-index:1;white-space:normal;min-width:120px}
-.avct td small{display:block;font-size:11px;font-weight:600}.cdu{color:#1f7a3f}.cdd{color:#b3261e}.cdz,.cdn{color:var(--mu)}.avct td.cdt{background:var(--sf)}.avct td.cdt small{font-size:12.5px}
+.avct td small{display:block;font-size:11px;font-weight:600}.cdu{color:#1f7a3f}.cdd{color:#b3261e}.cdz,.cdn{color:var(--mu)}.avct tr.cgh th{position:sticky;left:0;background:var(--sf);text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--mu);padding:10px}.avct td.cdt{background:var(--sf)}.avct td.cdt small{font-size:12.5px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
@@ -156,7 +156,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac)}
 <span id="gtM" role="status" class="mu" style="display:block;margin-top:8px"></span></div></div></div>
 <div class="w">
 <div id="syb" class="syb nop" role="status" aria-live="polite"></div>
-<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 18/12 06h46</small></h1>
+<h1>Gerador de treino periodizado <small class="mu" style="font-size:12px;font-weight:400">versão 18/12 06h58</small></h1>
 <div id="pH" role="tabpanel" aria-labelledby="tH">
 <div class="hh"><small id="hG"></small><h1 id="hN">Wanderlei</h1></div>
 <div id="hE" class="card er" hidden></div>
@@ -1115,12 +1115,13 @@ function avTab(n){const all=(rd(AVK)[n]||[]).slice().sort((a,b)=>String(b.d).loc
  if(AVO){const e=all.find(x=>x.id===AVO);if(e)return avReport(n,e);AVO=null}
  let h=`<div class="row" style="margin-top:0"><button class="btn" data-f="avn" type="button">+ Nova avaliação</button>${X.length?`<button class="btn s" data-f="avx" type="button" aria-pressed="${AVX}">${AVX?'‹ Voltar':'Excluídas ('+X.length+')'}</button>`:''}</div>`;
  if(AVC&&!AVX){const S=(AVC.s||[]).filter(id=>L.some(x=>x.id===id)),E=L.filter(x=>S.includes(x.id)).sort((x,y)=>String(x.d).localeCompare(String(y.d))||(x.u||0)-(y.u||0)),Lo=L.slice().sort((x,y)=>String(y.d).localeCompare(String(x.d))||(y.u||0)-(x.u||0));
-   const BX=['g','mg','pm_cin','pm_abd','rcq','S'],BM=['mlg','mm'],dv=(a,b,k)=>{if(a==null||b==null)return'';const d=b-a;if(Math.abs(d)<.005)return'<small class="cdz">=</small>';const bom=BX.includes(k)?d<0:BM.includes(k)?d>0:null;return`<small class="${bom==null?'cdn':bom?'cdu':'cdd'}">${d>0?'▲ +':'▼ −'}${fn1(Math.abs(d))}</small>`};
+   const BX=['g','mg','pm_cin','pm_abd','rcq','S','ds_sub','ds_tri','ds_bic','ds_pei','ds_axi','ds_sup','ds_abd','ds_cox','ds_pan'],BM=['mlg','mm'],dv=(a,b,k)=>{if(a==null||b==null)return'';const d=b-a;if(Math.abs(d)<.005)return'<small class="cdz">=</small>';const bom=BX.includes(k)?d<0:BM.includes(k)?d>0:null;return`<small class="${bom==null?'cdn':bom?'cdu':'cdd'}">${d>0?'▲ +':'▼ −'}${fn1(Math.abs(d))}</small>`};
    h+=`<div class="ac2"><b>Comparar avaliações</b><p class="mu" style="margin:4px 0 8px">Toque nas datas para escolher quais entram (2 ou mais).</p><div class="avch" role="group" aria-label="Avaliações na comparação">${Lo.map(x=>`<button type="button" class="chip${S.includes(x.id)?' on':''}" data-f="avct" data-id="${esc(x.id)}" aria-pressed="${S.includes(x.id)}">${esc(dfmt(x.d))}</button>`).join('')}</div>`;
    if(E.length<2)h+=`<p class="mu">Escolha pelo menos 2 avaliações.</p>`;
-   else{const rows=AVR.filter(([k])=>E.some(e=>e.r&&e.r[k]!=null)),f=E[0],l=E[E.length-1];
-    h+=`<div class="sc avct"><table><thead><tr><th>Medida</th>${E.map(e=>`<th>${esc(dfmt(e.d))}</th>`).join('')}<th>Total</th></tr></thead><tbody>${rows.map(([k,lb,u])=>`<tr><th scope="row">${lb}${u?' <small class="mu">('+u+')</small>':''}</th>${E.map((e,ix)=>{const v=e.r&&e.r[k];return`<td>${fn1(v)}${ix?dv(E[ix-1].r&&E[ix-1].r[k],v,k):''}</td>`}).join('')}<td class="cdt">${dv(f.r&&f.r[k],l.r&&l.r[k],k)||'-'}</td></tr>`).join('')}</tbody></table></div>
-    <small class="mu">Embaixo de cada número: a diferença para a avaliação anterior. "Total": da primeira para a última escolhida. Verde é melhora e vermelho é piora em gordura, cintura, abdômen e massa magra. Nas outras medidas a seta fica neutra.</small>`}
+   else{const gv=(e,k)=>{const r=e.r&&e.r[k];if(r!=null)return r;const v=parseFloat(String(e.s&&e.s[k]!=null?e.s[k]:'').replace(',','.'));return isFinite(v)?v:null},
+     G=[['Composição corporal',AVR.filter(([k])=>!/^pm_/.test(k))],['Perimetria',[['pm_pes','Pescoço','cm'],['pm_omb','Ombro','cm'],['pm_tor','Tórax','cm'],['pm_bd','Braço D','cm'],['pm_be','Braço E','cm'],['pm_ad','Antebraço D','cm'],['pm_ae','Antebraço E','cm'],['pm_cin','Cintura','cm'],['pm_abd','Abdômen','cm'],['pm_qua','Quadril','cm'],['pm_cd','Coxa D','cm'],['pm_ce','Coxa E','cm'],['pm_pd','Panturrilha D','cm'],['pm_pe','Panturrilha E','cm']]],['Dobras cutâneas',[['ds_sub','Subescapular','mm'],['ds_tri','Tricipital','mm'],['ds_bic','Bicipital','mm'],['ds_pei','Peitoral','mm'],['ds_axi','Axilar média','mm'],['ds_sup','Supra-ilíaca','mm'],['ds_abd','Abdominal','mm'],['ds_cox','Coxa','mm'],['ds_pan','Panturrilha','mm'],['S','Soma das dobras','mm']]]].map(([t,rs])=>[t,rs.filter(([k])=>E.some(e=>gv(e,k)!=null))]).filter(x=>x[1].length),f=E[0],l=E[E.length-1],rows=[];
+    h+=`<div class="sc avct"><table><thead><tr><th>Medida</th>${E.map(e=>`<th>${esc(dfmt(e.d))}</th>`).join('')}<th>Total</th></tr></thead><tbody>${G.map(([t,rs])=>`<tr class="cgh"><th scope="rowgroup" colspan="${E.length+2}">${t}</th></tr>`+rs.map(([k,lb,u])=>`<tr><th scope="row">${lb}${u?' <small class="mu">('+u+')</small>':''}</th>${E.map((e,ix)=>{const v=gv(e,k);return`<td>${fn1(v)}${ix?dv(gv(E[ix-1],k),v,k):''}</td>`}).join('')}<td class="cdt">${dv(gv(f,k),gv(l,k),k)||'-'}</td></tr>`).join('')).join('')}</tbody></table></div>
+    <small class="mu">Embaixo de cada número: a diferença para a avaliação anterior. "Total": da primeira para a última escolhida. Verde é melhora e vermelho é piora em gordura, dobras, cintura, abdômen e massa magra. Nas outras medidas a seta fica neutra.</small>`}
    h+=`<div class="row"><button class="btn s" data-f="avcx" type="button">Fechar comparação</button></div></div>`}
  const src=AVX?X:L;
  if(!AVX&&L.length)h+=avEvo(L);
@@ -2074,7 +2075,7 @@ try{gate(!window.claude&&!SBS)}catch(e){}
 csInit();
 
 /* aviso de versão nova: compara com versao.json publicado junto dos apps */
-const BUILD='202612180646';
+const BUILD='202612180658';
 function verBar(){if(document.getElementById('verb'))return;const b=document.createElement('div');b.id='verb';b.setAttribute('role','status');
  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#560726;color:#fff;border:2px solid #ffd62e;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px/1.3 system-ui,sans-serif;max-width:560px;margin:0 auto';
  b.innerHTML='<span>Nova versão do app disponível.</span><button type="button" style="background:#ffd62e;color:#3a0719;border:0;border-radius:10px;padding:8px 14px;font:700 14px system-ui,sans-serif;cursor:pointer">Atualizar</button>';
